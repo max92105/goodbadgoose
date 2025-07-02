@@ -11,8 +11,13 @@ config_version=5
 [application]
 
 config/name="GoodbadGoose"
+run/main_scene="uid://bnqvm7c3dir08"
 config/features=PackedStringArray("4.4", "GL Compatibility")
-config/icon="res://icon.svg"
+
+[autoload]
+
+GameManager="*res://scripts/game_manager.gd"
+MapManager="*res://scripts/maps/map_manager.gd"
 
 [dotnet]
 
