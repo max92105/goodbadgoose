@@ -11,7 +11,10 @@ func _ready():
 func _on_body_entered(body):
 	if body.name == "Player":
 		print("[MapTransitionArea] →", target_map, "@", spawn_point)
-		MapManager.request_map_transition(target_map, spawn_point)
+		call_deferred("trigger_transition")
+		
+func trigger_transition():
+	MapManager.request_map_transition(target_map, spawn_point)
 
 func enable():
 	self.monitoring = true

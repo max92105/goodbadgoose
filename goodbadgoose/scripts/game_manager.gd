@@ -4,6 +4,7 @@ var current_scene: Node = null
 
 func _ready():
 	print("[GameManager] Main scene loaded.")
+	randomize()
 	change_scene("res://scenes/TitleScreen.tscn")
 
 func change_scene(path: String):

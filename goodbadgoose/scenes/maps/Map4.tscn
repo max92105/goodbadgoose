@@ -26,3 +26,10 @@ position = Vector2(818, 582)
 
 [node name="StartFromMap3" type="Node2D" parent="."]
 position = Vector2(271, 580)
+
+[node name="MapLabel" type="Label" parent="."]
+offset_left = 532.78
+offset_top = 337.863
+offset_right = 572.78
+offset_bottom = 360.863
+text = "Map 4"
