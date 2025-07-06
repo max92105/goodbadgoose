@@ -3,69 +3,67 @@ extends Node
 var current_map: Node = null
 var player: Node = null
 
-var current_map_path := ""
-var player_spawn_name := ""
-
-var current_region: EncounterRegion = null  # 👈 NEW: reference to active region
+var current_region: EncounterRegion = null
 
 @export var player_scene: PackedScene = preload("res://scenes/Player.tscn")
 
 func _ready():
 	print("[MapManager] Ready")
 
-func request_map_transition(map_path: String, spawn_point_name: String = "Start"):
-	current_map_path = map_path
-	player_spawn_name = spawn_point_name
-	
-	print("[MapManager] Loading:", map_path, "→", spawn_point_name)
+func enter_new_map(target_map_scene_path: String, spawn_point_name: String):
+	_cleanup_current_map()
 
-	# Clean up previous map
-	if current_map:
-		current_map.queue_free()
-	current_region = null  # reset region reference
-
-	# Load new map
-	current_map = load(map_path).instantiate()
+	current_map = load(target_map_scene_path).instantiate()
 	GameManager.get_main_root().add_child(current_map)
 
-	# Create player once
-	if not player:
-		player = player_scene.instantiate()
-		GameManager.get_main_root().add_child(player)
-		
-	# Get region if present in the new map
+	_setup_region()
+	_setup_player_at_spawn(spawn_point_name)
+
+	await _reactivate_map_triggers()
+
+func resume_map_after_battle():
+	player.enable_camera()
+	_setup_player_return()
+
+func _cleanup_current_map():
+	if current_map:
+		current_map.queue_free()
+	current_map = null
+	current_region = null
+
+func _setup_region():
 	current_region = current_map.get_node_or_null("EncounterRegion")
 
-	# Temporarily disable all map transition triggers
+func _setup_player_at_spawn(spawn_point_name: String):
+	var spawn = current_map.get_node_or_null(spawn_point_name) if spawn_point_name != "" else null
+	player.global_position = spawn.global_position if spawn and spawn is Node2D else Vector2.ZERO
+
+	_disable_map_triggers()
+	reset_encounter_counter()
+
+func _setup_player_return():
+	reset_encounter_counter()
+
+func _disable_map_triggers():
 	for trigger in current_map.get_tree().get_nodes_in_group("map_transitions"):
 		trigger.disable()
 
-	# Move player to spawn point
-	if spawn_point_name != "":
-		var spawn = current_map.get_node_or_null(spawn_point_name)
-		if spawn:
-			player.global_position = spawn.global_position
-		else:
-			player.global_position = Vector2.ZERO
-	else:
-		player.global_position = BattleManager.player_return_position
-
-	# ✅ Reset the encounter counter AFTER positioning the player
-	if player.has_method("reset_encounter_counter"):
-		player.call_deferred("reset_encounter_counter")
-
-	# Re-enable transitions after short delay
+func _reactivate_map_triggers():
 	await get_tree().create_timer(0.1).timeout
 
 	for trigger in current_map.get_tree().get_nodes_in_group("map_transitions"):
 		trigger.enable()
 
-func store_return_context():
-	# This method is used before battle to remember where we came from
-	current_map_path = current_map_path
-	player_spawn_name = player_spawn_name
-	
+func prepare_player():
+	if player == null:
+		player = player_scene.instantiate()
+		GameManager.get_main_root().add_child(player)
+		EncounterManager.bind_player_signals(player)
+
 func get_player_position() -> Vector2:
-	if player:
-		return player.global_position
-	return Vector2.ZERO
+	return player.global_position if player != null else Vector2.ZERO
+	
+func reset_encounter_counter():
+	if EncounterManager:
+		EncounterManager.reset_counter()
+		EncounterManager.enable()

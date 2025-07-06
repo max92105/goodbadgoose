@@ -2,24 +2,24 @@
 
 [ext_resource type="PackedScene" uid="uid://beyrs2ab324nq" path="res://scenes/maps/MapTransitionArea.tscn" id="1_r0j2h"]
 
-[node name="Map1" type="Node2D"]
+[node name="Map2" type="Node2D"]
 
 [node name="ToMap1" parent="." instance=ExtResource("1_r0j2h")]
-position = Vector2(1131, 400)
+position = Vector2(1127, 402)
 scale = Vector2(2, 2)
-target_map = "res://scenes/maps/Map1.tscn"
+target_map_path = "res://scenes/maps/Map1.tscn"
 spawn_point = "StartFromMap2"
 
 [node name="ToMap3" parent="." instance=ExtResource("1_r0j2h")]
-position = Vector2(22, 394)
+position = Vector2(21, 394)
 scale = Vector2(2, 2)
-target_map = "res://scenes/maps/Map3.tscn"
+target_map_path = "res://scenes/maps/Map3.tscn"
 spawn_point = "StartFromMap2"
 
 [node name="ToMap4" parent="." instance=ExtResource("1_r0j2h")]
-position = Vector2(565, 21)
+position = Vector2(568, 21)
 scale = Vector2(2, 2)
-target_map = "res://scenes/maps/Map4.tscn"
+target_map_path = "res://scenes/maps/Map4.tscn"
 spawn_point = "StartFromMap2"
 
 [node name="StartFromMap1" type="Node2D" parent="."]
