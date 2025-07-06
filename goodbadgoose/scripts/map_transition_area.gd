@@ -1,6 +1,6 @@
 extends Area2D
 
-@export var target_map: PackedScene
+@export var target_map_path: String
 @export var spawn_point: String
 
 func _ready():
@@ -14,7 +14,7 @@ func _on_body_entered(body):
 		call_deferred("trigger_transition")
 		
 func trigger_transition():
-	MapManager.enter_new_map(target_map, spawn_point)
+	MapManager.enter_new_map(target_map_path, spawn_point)
 
 func enable():
 	self.monitoring = true

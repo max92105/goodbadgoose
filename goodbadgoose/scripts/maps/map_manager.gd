@@ -10,10 +10,10 @@ var current_region: EncounterRegion = null
 func _ready():
 	print("[MapManager] Ready")
 
-func enter_new_map(target_map_scene: PackedScene, spawn_point_name: String):
+func enter_new_map(target_map_scene_path: String, spawn_point_name: String):
 	_cleanup_current_map()
 
-	current_map = target_map_scene.instantiate()
+	current_map = load(target_map_scene_path).instantiate()
 	GameManager.get_main_root().add_child(current_map)
 
 	_setup_region()

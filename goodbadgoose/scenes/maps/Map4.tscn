@@ -1,28 +1,25 @@
-[gd_scene load_steps=5 format=3 uid="uid://ba6lr8ndyf2sv"]
+[gd_scene load_steps=2 format=3 uid="uid://ba6lr8ndyf2sv"]
 
 [ext_resource type="PackedScene" uid="uid://beyrs2ab324nq" path="res://scenes/maps/MapTransitionArea.tscn" id="1_7x2bu"]
-[ext_resource type="PackedScene" uid="uid://xjgpwrt6b6km" path="res://scenes/maps/Map1.tscn" id="2_is7fw"]
-[ext_resource type="PackedScene" uid="uid://bxi6876rp1fh4" path="res://scenes/maps/Map2.tscn" id="3_m04ee"]
-[ext_resource type="PackedScene" uid="uid://btikfln3hresq" path="res://scenes/maps/Map3.tscn" id="4_bjl42"]
 
 [node name="Map4" type="Node2D"]
 
 [node name="ToMap1" parent="." instance=ExtResource("1_7x2bu")]
-position = Vector2(563, 24)
+position = Vector2(551, 27)
 scale = Vector2(2, 2)
-target_map = ExtResource("2_is7fw")
+target_map_path = "res://scenes/maps/Map1.tscn"
 spawn_point = "Start"
 
 [node name="ToMap2" parent="." instance=ExtResource("1_7x2bu")]
-position = Vector2(817, 622)
+position = Vector2(817, 625)
 scale = Vector2(2, 2)
-target_map = ExtResource("3_m04ee")
+target_map_path = "res://scenes/maps/Map2.tscn"
 spawn_point = "StartFromMap4"
 
 [node name="ToMap3" parent="." instance=ExtResource("1_7x2bu")]
-position = Vector2(271, 622)
+position = Vector2(272, 624)
 scale = Vector2(2, 2)
-target_map = ExtResource("4_bjl42")
+target_map_path = "res://scenes/maps/Map3.tscn"
 spawn_point = "StartFromMap4"
 
 [node name="StartFromMap2" type="Node2D" parent="."]

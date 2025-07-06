@@ -13,10 +13,10 @@ func change_ui_scene(scene_resource: PackedScene):
 	add_child(scene)  
 	current_ui_scene = scene
 	
-func load_map(target_map_scene: PackedScene, spawn_point: String):
+func load_map(target_map_scene_path: String, spawn_point: String):
 	unload_current_scene()
 	MapManager.prepare_player()
-	MapManager.enter_new_map(target_map_scene, spawn_point)
+	MapManager.enter_new_map(target_map_scene_path, spawn_point)
 	
 func enter_exploration():
 	unload_current_scene()
