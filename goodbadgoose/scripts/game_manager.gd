@@ -1,29 +1,32 @@
 extends Node
 
-var current_scene: Node = null
+var current_ui_scene: Node = null
 
 func _ready():
-	print("[GameManager] Main scene loaded.")
 	randomize()
-	change_scene("res://scenes/TitleScreen.tscn")
+	change_ui_scene(SceneRegistry.TITLE_SCREEN);
 
-func change_scene(path: String):
-	if current_scene:
-		remove_child(current_scene)
-		current_scene.queue_free()
+func change_ui_scene(scene_resource: PackedScene):
+	unload_current_scene()
 
-	var scene = load(path).instantiate()
-	add_child(scene)  # Add to Main (not the root of the tree!)
-	current_scene = scene
-	print("[GameManager] Scene changed to:", path)
+	var scene = scene_resource.instantiate()
+	add_child(scene)  
+	current_ui_scene = scene
 	
-func change_scene_to_world(map_path: String, spawn_point: String = "Start"):
-	if current_scene:
-		remove_child(current_scene)
-		current_scene.queue_free()
-
-	current_scene = null  # We're now handing over to the MapManager
-	MapManager.request_map_transition(map_path, spawn_point)
+func load_map(target_map_scene: PackedScene, spawn_point: String):
+	unload_current_scene()
+	MapManager.prepare_player()
+	MapManager.enter_new_map(target_map_scene, spawn_point)
 	
+func enter_exploration():
+	unload_current_scene()
+	MapManager.resume_map_after_battle()
+
+func unload_current_scene():
+	if current_ui_scene:
+		remove_child(current_ui_scene)
+		current_ui_scene.queue_free()
+		current_ui_scene = null
+		
 func get_main_root() -> Node:
 	return get_tree().get_root().get_node("Main")

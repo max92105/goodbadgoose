@@ -19,6 +19,8 @@ config/features=PackedStringArray("4.4", "GL Compatibility")
 GameManager="*res://scripts/game_manager.gd"
 MapManager="*res://scripts/maps/map_manager.gd"
 BattleManager="*res://scripts/battles/battle_manager.gd"
+SceneRegistry="*res://scripts/Registries/scene_registry.gd"
+EncounterManager="*res://scripts/battles/encounter_manager.gd"
 
 [dotnet]
 

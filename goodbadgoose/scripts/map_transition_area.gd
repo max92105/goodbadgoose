@@ -1,24 +1,24 @@
 extends Area2D
 
-@export var target_map: String
-@export var spawn_point: String = "Start"
+@export var target_map: PackedScene
+@export var spawn_point: String
 
 func _ready():
 	add_to_group("map_transitions")
 	connect("body_entered", _on_body_entered)
-	disable()  # Prevent early triggering
+	# Prevent early trigger while transitioning
+	disable()  
 
 func _on_body_entered(body):
-	if body.name == "Player":
-		print("[MapTransitionArea] →", target_map, "@", spawn_point)
+	if body is Player:
 		call_deferred("trigger_transition")
 		
 func trigger_transition():
-	MapManager.request_map_transition(target_map, spawn_point)
+	MapManager.enter_new_map(target_map, spawn_point)
 
 func enable():
 	self.monitoring = true
-	self.set_deferred("monitoring", true)  # Make sure it's active after physics update
+	self.set_deferred("monitoring", true)
 
 func disable():
 	self.monitoring = false

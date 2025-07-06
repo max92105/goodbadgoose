@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://de6yk6u380ryu"]
+[gd_scene load_steps=4 format=3 uid="uid://de6yk6u380ryu"]
 
 [ext_resource type="Script" uid="uid://cst4ctii7qwoe" path="res://scripts/title_screen.gd" id="1_qyuap"]
+[ext_resource type="PackedScene" uid="uid://xjgpwrt6b6km" path="res://scenes/maps/Map1.tscn" id="2_ch40n"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_qyuap"]
 
@@ -12,6 +13,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_qyuap")
+target_map = ExtResource("2_ch40n")
 
 [node name="TitleLabel" type="Label" parent="."]
 layout_mode = 1
