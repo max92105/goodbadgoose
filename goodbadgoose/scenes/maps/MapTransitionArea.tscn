@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://beyrs2ab324nq"]
 
-[ext_resource type="Script" uid="uid://cwpvkvepx6cw7" path="res://scripts/map_transition_area.gd" id="1_1xahb"]
+[ext_resource type="Script" uid="uid://cwpvkvepx6cw7" path="res://scripts/maps/map_transition_area.gd" id="1_1xahb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_edn05"]
 
