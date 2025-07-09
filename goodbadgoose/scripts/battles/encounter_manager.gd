@@ -10,14 +10,13 @@ func bind_player_signals(player: Player) -> void:
 
 func enable():
 	is_enabled = true
-	reset_counter()
 
 func disable():
 	is_enabled = false
 
 func reset_counter():
 	var region = MapManager.current_region
-	step_threshold = randi() % (region.max_steps - region.min_steps + 1) + region.min_steps if region else 9999
+	step_threshold = randi() % (region.max_steps - region.min_steps + 1) + region.min_steps if region else -1
 	step_count = 0
 	print("[EncounterManager] New threshold:", step_threshold)
 
