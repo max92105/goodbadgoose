@@ -11,7 +11,8 @@ func _ready():
 	encounter_pool = [
 		{ "enemies": [ { "name": "Slime", "size": 1 } ] },
 		{ "enemies": [ { "name": "Bat", "size": 1 }, { "name": "Bat", "size": 1 } ] },
-		{ "enemies": [ { "name": "Ogre", "size": 2 } ] }
+		{ "enemies": [ { "name": "Ogre", "size": 2 } ] },
+		{ "enemies": [ { "name": "Ogre", "size": 2 }, { "name": "Bat", "size": 1 }, { "name": "Bat", "size": 1 }] },
 	]
 
 func get_random_encounter() -> Dictionary:

@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://t1wxh5acioib"]
+
+[ext_resource type="PackedScene" uid="uid://dt3hfc7juf8b5" path="res://scenes/battles/EnemySlot.tscn" id="1_5kjjj"]
+[ext_resource type="Texture2D" uid="uid://dabiufcx4qnjx" path="res://Forest.png" id="2_n8sbe"]
+[ext_resource type="Script" uid="uid://csaepk7s44dnh" path="res://scripts/battles/layouts/editor_only_sprite.gd" id="3_8bpqr"]
+
+[node name="ForestSlotLayout" type="Node2D"]
+
+[node name="EnemySlot" parent="." instance=ExtResource("1_5kjjj")]
+position = Vector2(231, 529)
+
+[node name="EnemySlot2" parent="." instance=ExtResource("1_5kjjj")]
+position = Vector2(266, 508)
+slot_id = 1
+
+[node name="EnemySlot3" parent="." instance=ExtResource("1_5kjjj")]
+position = Vector2(254, 470)
+slot_id = 2
+size = "medium"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.749349, 0.632813)
+texture = ExtResource("2_n8sbe")
+centered = false
+script = ExtResource("3_8bpqr")
+metadata/_edit_lock_ = true

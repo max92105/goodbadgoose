@@ -21,6 +21,8 @@ grow_vertical = 2
 
 [node name="SpriteLayer" type="Node2D" parent="."]
 
+[node name="EnemySlotLayout" type="Node2D" parent="."]
+
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="EndBatttleButton" type="Button" parent="CanvasLayer"]
