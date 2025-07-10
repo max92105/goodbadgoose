@@ -23,12 +23,16 @@ func reset_counter():
 func _on_player_step(pos: Vector2):
 	if not is_enabled:
 		return
-
+		
 	step_count += 1
 	if step_count >= step_threshold:
 		trigger_encounter()
 
 func trigger_encounter():
+	if not GameManager.game_state.can_trigger_encounter():
+		print("[EncounterManager] Skipping encounter: game is busy")
+		return
+	
 	var region = MapManager.current_region
 	if region:
 		var encounter = region.get_random_encounter()

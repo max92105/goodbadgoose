@@ -8,7 +8,7 @@ signal stepped_to_tile(tile_position: Vector2)
 var last_tile := Vector2.ZERO
 
 func _physics_process(delta):
-	if BattleManager.in_battle:
+	if GameManager.game_state.current_mode == GameState.Mode.BATTLE:
 		return
 		
 	var direction = Vector2(

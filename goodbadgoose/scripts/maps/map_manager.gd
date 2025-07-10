@@ -11,8 +11,12 @@ func _ready():
 	print("[MapManager] Ready")
 
 func enter_new_map(target_map_scene_path: String, spawn_point_name: String):
+	if not GameManager.game_state.can_trigger_map_transition():
+		return
+		
+	GameManager.game_state.current_mode = GameState.Mode.TRANSITIONING
+	
 	_cleanup_current_map()
-
 	current_map = load(target_map_scene_path).instantiate()
 	GameManager.get_main_root().add_child(current_map)
 
@@ -20,6 +24,8 @@ func enter_new_map(target_map_scene_path: String, spawn_point_name: String):
 	_setup_player_at_spawn(spawn_point_name)
 
 	await _reactivate_map_triggers()
+
+	GameManager.game_state.current_mode = GameState.Mode.EXPLORATION
 
 func resume_map_after_battle():
 	player.enable_camera()
