@@ -1,10 +1,17 @@
 extends Node
 
+@onready var game_state := GameState.new()
+@onready var game_menu := preload("res://scenes/menus/GameMenu.tscn").instantiate()
+
 var current_ui_scene: Node = null
 
 func _ready():
 	randomize()
-	change_ui_scene(SceneRegistry.TITLE_SCREEN);
+	add_child(game_state)
+	add_child(game_menu)
+	game_menu.visible = false
+
+	change_ui_scene(SceneRegistry.TITLE_SCREEN)
 
 func change_ui_scene(scene_resource: PackedScene):
 	unload_current_scene()
@@ -30,3 +37,17 @@ func unload_current_scene():
 		
 func get_main_root() -> Node:
 	return get_tree().get_root().get_node("Main")
+	
+func _process(_delta):
+	if Input.is_action_just_pressed("ui_cancel"):
+		if game_state.current_mode == GameState.Mode.EXPLORATION:
+			toggle_game_menu()
+		elif game_state.current_mode == GameState.Mode.MENU:
+			toggle_game_menu()
+
+func toggle_game_menu():
+	game_menu.visible = !game_menu.visible
+	get_tree().paused = game_menu.visible
+	game_state.current_mode = (
+		GameState.Mode.MENU if game_menu.visible else GameState.Mode.EXPLORATION
+	)
