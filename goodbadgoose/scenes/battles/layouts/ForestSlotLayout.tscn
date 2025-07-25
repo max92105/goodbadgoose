@@ -17,7 +17,11 @@ slot_id = 1
 [node name="EnemySlot3" parent="." instance=ExtResource("1_5kjjj")]
 position = Vector2(374, 425)
 slot_id = 2
-size = 1
+size = 2
+
+[node name="EnemySlot4" parent="." instance=ExtResource("1_5kjjj")]
+position = Vector2(342, 561)
+slot_id = 3
 
 [node name="PlayerSlot" parent="." instance=ExtResource("2_8bpqr")]
 position = Vector2(846, 613)

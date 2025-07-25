@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://dhsxwy3v05dbv"]
 
-[ext_resource type="Script" uid="uid://bwg8b2mdvfuka" path="res://scripts/battles/VFX/floating_number.gd" id="1_mgyiv"]
+[ext_resource type="Script" uid="uid://bwg8b2mdvfuka" path="res://scripts/battles/vfxs/floating_number.gd" id="1_mgyiv"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_6xxpb"]
 

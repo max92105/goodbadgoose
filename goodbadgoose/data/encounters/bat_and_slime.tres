@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Encounter" load_steps=2 format=3 uid="uid://dtxfrj4sok8jr"]
+
+[ext_resource type="Script" uid="uid://6m31h277rgy4" path="res://scripts/battles/encounters/encounter.gd" id="1_qf1oi"]
+
+[resource]
+script = ExtResource("1_qf1oi")
+enemy_counts = {
+"bat": 2,
+"slime": 1
+}
+metadata/_custom_type_script = "uid://6m31h277rgy4"

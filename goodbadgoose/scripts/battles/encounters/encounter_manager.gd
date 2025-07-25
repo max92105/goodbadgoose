@@ -42,23 +42,23 @@ func trigger_encounter():
 			
 			MapManager.player.disable_camera()
 
-			var player1 = Character.new()
-			player1.name = "Lazarus"
-			player1.initiative = randi_range(5, 20)
+			var character1 = Character.new()
+			character1.name = "Lazarus"
+			character1.initiative = randi_range(5, 20)
 
-			var player2 = Character.new()
-			player2.name = "Thera"
-			player2.initiative = randi_range(5, 20)
+			var character2 = Character.new()
+			character2.name = "Thera"
+			character2.initiative = randi_range(5, 20)
 			
-			var player3 = Character.new()
-			player3.name = "Sarxian"
-			player3.initiative = randi_range(5, 20)
+			var character3 = Character.new()
+			character3.name = "Sarxian"
+			character3.initiative = randi_range(5, 20)
 			
-			var player4 = Character.new()
-			player4.name = "Jazog"
-			player4.initiative = randi_range(5, 20)
+			var character4 = Character.new()
+			character4.name = "Jazog"
+			character4.initiative = randi_range(5, 20)
 
-			var players = [player1, player2, player3, player4]
+			var players = [character1, character2, character3, character4]
 
 			BattleManager.start_battle({
 				background = region.background_path,

@@ -36,7 +36,7 @@ func advance_turn():
 
 func next_turn():
 	var actor = advance_turn().actor
-	print("[BattleManager] It's now", actor.name, "’s turn")
+	print("[BattleManager] It's now ", actor.name, "’s turn")
 
 	if actor is Character:
 		battle_scene._show_command_menu(actor)

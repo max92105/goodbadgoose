@@ -1,7 +1,12 @@
-[gd_scene load_steps=3 format=3 uid="uid://xjgpwrt6b6km"]
+[gd_scene load_steps=8 format=3 uid="uid://xjgpwrt6b6km"]
 
 [ext_resource type="PackedScene" uid="uid://beyrs2ab324nq" path="res://scenes/maps/MapTransitionArea.tscn" id="1_fp56n"]
-[ext_resource type="Script" uid="uid://dd0yqqlmlu48m" path="res://scripts/battles/encounter_region.gd" id="2_4oiqb"]
+[ext_resource type="Script" uid="uid://dd0yqqlmlu48m" path="res://scripts/battles/encounters/encounter_region.gd" id="2_4oiqb"]
+[ext_resource type="Script" uid="uid://6m31h277rgy4" path="res://scripts/battles/encounters/encounter.gd" id="3_1lhmh"]
+[ext_resource type="Resource" uid="uid://ddcvhe8jxyj11" path="res://data/encounters/ogre_and_bat.tres" id="4_80220"]
+[ext_resource type="Resource" uid="uid://dtxfrj4sok8jr" path="res://data/encounters/bat_and_slime.tres" id="5_1a2pg"]
+[ext_resource type="Resource" uid="uid://umtdlfp0grpv" path="res://data/encounters/ogre.tres" id="6_pd3xk"]
+[ext_resource type="Resource" uid="uid://b7nwghadbxe6s" path="res://data/encounters/slime.tres" id="7_ro2cy"]
 
 [node name="Map1" type="Node2D"]
 
@@ -34,6 +39,6 @@ text = "Map 1"
 [node name="EncounterRegion" type="Node" parent="."]
 script = ExtResource("2_4oiqb")
 background_path = "res://Forest.png"
-encounter_pool = [null]
+encounter_pool = Array[ExtResource("3_1lhmh")]([ExtResource("5_1a2pg"), ExtResource("6_pd3xk"), ExtResource("7_ro2cy"), ExtResource("4_80220")])
 min_steps = 30
 max_steps = 50
