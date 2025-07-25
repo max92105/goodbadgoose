@@ -1,8 +1,10 @@
-[gd_scene load_steps=2 format=3 uid="uid://ba6lr8ndyf2sv"]
+[gd_scene load_steps=3 format=3 uid="uid://ba6lr8ndyf2sv"]
 
 [ext_resource type="PackedScene" uid="uid://beyrs2ab324nq" path="res://scenes/maps/MapTransitionArea.tscn" id="1_7x2bu"]
+[ext_resource type="Script" uid="uid://dd0yqqlmlu48m" path="res://scripts/battles/encounter_region.gd" id="1_jm4ni"]
 
 [node name="Map4" type="Node2D"]
+script = ExtResource("1_jm4ni")
 
 [node name="ToMap1" parent="." instance=ExtResource("1_7x2bu")]
 position = Vector2(551, 27)

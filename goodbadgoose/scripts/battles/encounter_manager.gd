@@ -41,7 +41,27 @@ func trigger_encounter():
 			disable()
 			
 			MapManager.player.disable_camera()
+
+			var player1 = Character.new()
+			player1.name = "Lazarus"
+			player1.initiative = randi_range(5, 20)
+
+			var player2 = Character.new()
+			player2.name = "Thera"
+			player2.initiative = randi_range(5, 20)
 			
+			var player3 = Character.new()
+			player3.name = "Sarxian"
+			player3.initiative = randi_range(5, 20)
+			
+			var player4 = Character.new()
+			player4.name = "Jazog"
+			player4.initiative = randi_range(5, 20)
+
+			var players = [player1, player2, player3, player4]
+
 			BattleManager.start_battle({
 				background = region.background_path,
-				enemies = encounter.enemies})
+				enemies = encounter.enemies,
+				players = players
+			})

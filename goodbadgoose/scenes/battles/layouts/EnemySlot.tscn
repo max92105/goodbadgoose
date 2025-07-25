@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://dt3hfc7juf8b5"]
 
-[ext_resource type="Script" uid="uid://dgty8n3s15cgt" path="res://scripts/battles/enemy_slot.gd" id="1_pwcsc"]
+[ext_resource type="Script" uid="uid://dgty8n3s15cgt" path="res://scripts/battles/layouts/enemy_slot.gd" id="1_pwcsc"]
 
 [node name="EnemySlot" type="Node2D"]
 script = ExtResource("1_pwcsc")

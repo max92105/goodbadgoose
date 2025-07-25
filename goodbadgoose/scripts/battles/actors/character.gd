@@ -1,0 +1,2 @@
+extends BattleActor
+class_name Character

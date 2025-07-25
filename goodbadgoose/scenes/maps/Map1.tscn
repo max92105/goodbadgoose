@@ -34,5 +34,6 @@ text = "Map 1"
 [node name="EncounterRegion" type="Node" parent="."]
 script = ExtResource("2_4oiqb")
 background_path = "res://Forest.png"
+encounter_pool = [null]
 min_steps = 30
 max_steps = 50
