@@ -13,7 +13,7 @@ var command_menu: CommandMenu
 var is_targeting := false
 
 func _ready():
-	print("[BattleScene] Starting professional battle")
+	print("[BattleScene] Starting battle")
 	$Camera2D.make_current()
 
 	_show_background()
