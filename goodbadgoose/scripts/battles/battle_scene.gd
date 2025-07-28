@@ -12,6 +12,9 @@ var player_slots: Array = []
 var command_menu: CommandMenu
 var is_targeting := false
 
+var targeting_mode := ""
+var targeting_param = null
+
 func _ready():
 	print("[BattleScene] Starting battle")
 	$Camera2D.make_current()
@@ -146,16 +149,54 @@ func _on_command_selected(command: String):
 	command_menu = null
 
 	match command:
-		"Attack": _enter_targeting_mode()
+		"Attack": _enter_targeting_mode("attack")
+		"Skill":
+			_show_skill_menu(BattleManager.get_current_turn_actor() as Character)
 		"Defend", "Run": BattleManager.next_turn()
 
-func _enter_targeting_mode():
-	is_targeting = true
-	print("Choose an enemy to attack.")
+func _show_skill_menu(character: Character):
+	var popup := PopupMenu.new()
+	for i in character.skills.size():
+		var skill = character.skills[i]
+		popup.add_item(skill.name, i)
 
+	popup.id_pressed.connect(func(index):
+		var skill = character.skills[index]
+		_enter_targeting_mode("skill", skill)
+	)
+
+	add_child(popup)
+	popup.position = get_global_mouse_position()  # or any custom position
+	popup.popup()  # ✅ this shows the menu
+
+func _enter_targeting_mode(mode: String, param = null):
+	is_targeting = true
+
+	print("Choose target...")
+
+	# Highlight all valid enemies or allies
+	match mode:
+		"attack":
+			pass  # default logic
+		"skill":
+			match param.target_type:
+				"Enemy", "AllEnemies":
+					pass  # allow clicking enemies
+				"Ally", "AllAllies", "Self":
+					# show a different targeting UI if you wish
+					pass
+					
 func _on_enemy_clicked(enemy: Enemy):
 	is_targeting = false
-	await BattleManager.player_attack_target(BattleManager.get_current_turn_actor() as Character, enemy)
+
+	if targeting_mode == "attack":
+		await BattleManager.player_attack_target(BattleManager.get_current_turn_actor() as Character, enemy)
+
+	elif targeting_mode == "skill":
+		var user = BattleManager.get_current_turn_actor() as Character
+		var skill = targeting_param
+
+		await BattleManager.player_use_skill(user, skill, [enemy])
 
 func wait(seconds: float) -> void:
 	await get_tree().create_timer(seconds).timeout

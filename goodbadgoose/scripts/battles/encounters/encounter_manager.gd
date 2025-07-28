@@ -41,10 +41,42 @@ func trigger_encounter():
 			disable()
 			
 			MapManager.player.disable_camera()
+			
+			var fireblast = Skill.new()
+			fireblast.name = "Fireblast"
+			fireblast.description = "A single-target fire attack."
+			fireblast.target_type = TargetingSystem.TargetTypes.Enemy
+			fireblast.cost = 10
+			fireblast.power = 50
 
+			var fireball = Skill.new()
+			fireball.name = "Fireball"
+			fireball.description = "A fire spell that hits all enemies."
+			fireball.target_type = TargetingSystem.TargetTypes.AllEnemies
+			fireball.cost = 20
+			fireball.power = 30
+
+			var heal = Skill.new()
+			heal.name = "Heal"
+			heal.description = "Restore HP to one ally."
+			heal.target_type = TargetingSystem.TargetTypes.Ally
+			heal.cost = 8
+			heal.power = -40  # Negative power = healing
+
+			var mass_heal = Skill.new()
+			mass_heal.name = "Mass Heal"
+			mass_heal.description = "Restore HP to all allies."
+			mass_heal.target_type = TargetingSystem.TargetTypes.AllAllies
+			mass_heal.cost = 15
+			mass_heal.power = -25
+				
 			var character1 = Character.new()
 			character1.name = "Lazarus"
 			character1.initiative = randi_range(5, 20)
+			character1.skills.append(fireblast)
+			character1.skills.append(fireball)
+			character1.skills.append(heal)
+			character1.skills.append(mass_heal)
 
 			var character2 = Character.new()
 			character2.name = "Thera"

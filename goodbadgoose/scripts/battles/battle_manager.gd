@@ -86,6 +86,27 @@ func player_attack_target(attacker: Character, target: Enemy):
 	if GameManager.game_state.current_mode == GameState.Mode.BATTLE:
 		await next_turn()
 
+func player_use_skill(user: Character, skill: Skill, targets: Array):
+	for target in targets:
+		var value = skill.power
+		if value < 0:
+			target.heal(-value)
+		else:
+			target.take_damage(value)
+
+		var sprite = battle_scene._find_sprite_for_actor(target)
+		if sprite:
+			var color = Color.RED
+			BattleVFX.show_floating_text(sprite, str(abs(value)), color)
+
+			if target.is_dead() and value > 0:
+				BattleVFX.fade_out_node(sprite)
+
+	await battle_scene.wait(0.5)
+	check_battle_end()
+	if GameManager.game_state.current_mode == GameState.Mode.BATTLE:
+		await next_turn()
+
 func check_battle_end():
 	if enemies.all(func(e): return e.is_dead()):
 		print("🎉 Victory!")
