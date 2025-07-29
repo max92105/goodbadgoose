@@ -1,5 +1,5 @@
-extends Node
 class_name EncounterRegion
+extends Node
 
 @export var background_path: String
 @export var encounter_pool: Array[Encounter] = []

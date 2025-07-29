@@ -10,10 +10,9 @@ var enemy_slots: Array = []
 var player_slots: Array = []
 
 var command_menu: CommandMenu
-var is_targeting := false
 
-var targeting_mode := ""
-var targeting_param = null
+var is_targeting := false
+var param_battle_action = null;
 
 func _ready():
 	print("[BattleScene] Starting battle")
@@ -21,13 +20,12 @@ func _ready():
 
 	_show_background()
 	_load_slot_layout()
-	_spawn_players()
+	_spawn_characters()
 	_spawn_enemies()
 
 	BattleManager.register_battle_scene(self)
+	
 	await BattleManager.next_turn()
-
-	$CanvasLayer/EndBatttleButton.pressed.connect(_on_end_battle)
 
 func _show_background():
 	var bg_path = BattleManager.battle_data.get("background", "")
@@ -49,14 +47,14 @@ func _load_slot_layout():
 		for slot in layout_scene.get_children():
 			if slot is EnemySlot:
 				enemy_slots.append(slot)
-			elif slot is PlayerSlot:
+			elif slot is CharacterSlot:
 				player_slots.append(slot)
 	else:
 		print("[BattleScene] No slot layout found for", base_name)
 
-func _spawn_players():
-	for i in range(min(player_slots.size(), BattleManager.players.size())):
-		var actor: Character = BattleManager.players[i]
+func _spawn_characters():
+	for i in range(min(player_slots.size(), BattleManager.characters.size())):
+		var actor: Character = BattleManager.characters[i]
 		var square := ColorRect.new()
 		square.color = Color(1, 0.3, 0.3)
 		square.size = Vector2(32, 32)
@@ -149,57 +147,20 @@ func _on_command_selected(command: String):
 	command_menu = null
 
 	match command:
-		"Attack": _enter_targeting_mode("attack")
-		"Skill":
-			_show_skill_menu(BattleManager.get_current_turn_actor() as Character)
-		"Defend", "Run": BattleManager.next_turn()
+		"Attack": 
+			param_battle_action = BattleActions.Actions.ATTACK
+			_enter_targeting_mode()
+			
+		"Defend": BattleManager.execute_current_turn_action([], BattleActions.Actions.DEFEND)
+		"Run": BattleManager.end_battle()
 
-func _show_skill_menu(character: Character):
-	var popup := PopupMenu.new()
-	for i in character.skills.size():
-		var skill = character.skills[i]
-		popup.add_item(skill.name, i)
-
-	popup.id_pressed.connect(func(index):
-		var skill = character.skills[index]
-		_enter_targeting_mode("skill", skill)
-	)
-
-	add_child(popup)
-	popup.position = get_global_mouse_position()  # or any custom position
-	popup.popup()  # ✅ this shows the menu
-
-func _enter_targeting_mode(mode: String, param = null):
+func _enter_targeting_mode():
 	is_targeting = true
+	print("Choose an enemy to attack.")
 
-	print("Choose target...")
-
-	# Highlight all valid enemies or allies
-	match mode:
-		"attack":
-			pass  # default logic
-		"skill":
-			match param.target_type:
-				"Enemy", "AllEnemies":
-					pass  # allow clicking enemies
-				"Ally", "AllAllies", "Self":
-					# show a different targeting UI if you wish
-					pass
-					
 func _on_enemy_clicked(enemy: Enemy):
 	is_targeting = false
-
-	if targeting_mode == "attack":
-		await BattleManager.player_attack_target(BattleManager.get_current_turn_actor() as Character, enemy)
-
-	elif targeting_mode == "skill":
-		var user = BattleManager.get_current_turn_actor() as Character
-		var skill = targeting_param
-
-		await BattleManager.player_use_skill(user, skill, [enemy])
+	await BattleManager.execute_current_turn_action([enemy], param_battle_action)
 
 func wait(seconds: float) -> void:
 	await get_tree().create_timer(seconds).timeout
-
-func _on_end_battle():
-	BattleManager.end_battle()

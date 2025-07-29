@@ -1,6 +1,5 @@
-extends Resource
-
 class_name TurnEntry
+extends Resource
 
 var actor
 var initiative: int = 0

@@ -1,6 +1,5 @@
-extends Node
-
 class_name Slot
+extends Node2D
 
 enum Size 
 { 
@@ -8,3 +7,5 @@ enum Size
 	MEDIUM = 2, 
 	LARGE = 3
 }
+
+@export var slot_id: int = 0

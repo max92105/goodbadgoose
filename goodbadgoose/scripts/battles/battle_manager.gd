@@ -5,7 +5,7 @@ var battle_scene: Node = null
 var battle_data := {}
 var turn_manager: TurnManager
 
-var players: Array = []
+var characters: Array = []
 var enemies: Array = []
 
 func register_battle_scene(scene: Node):
@@ -20,11 +20,11 @@ func start_battle(encounter_data: Dictionary):
 	GameManager.game_state.current_mode = GameState.Mode.BATTLE
 
 	battle_data = encounter_data
-	players = battle_data.get("players", [])
+	characters = battle_data.get("characters", [])
 	enemies = battle_data.get("enemies", [])
 
 	turn_manager = TurnManager.new()
-	turn_manager.setup_turn_order(players + enemies)
+	turn_manager.setup_turn_order(characters + enemies)
 
 	GameManager.change_ui_scene(SceneRegistry.BATTLE_SCREEN)
 
@@ -39,67 +39,103 @@ func next_turn():
 	print("[BattleManager] It's now ", actor.name, "’s turn")
 
 	if actor is Character:
-		battle_scene._show_command_menu(actor)
+		start_character_turn(actor)	
 	else:
-		await enemy_take_turn(actor)
+		start_enemy_turn(actor)
 
-func enemy_take_turn(enemy: Enemy):
-	var enemy_sprite = battle_scene._find_sprite_for_actor(enemy)
+func start_character_turn(actor : BattleActor):
+	battle_scene._show_command_menu(actor)
+	
+func start_enemy_turn(actor : BattleActor):
+	var enemy_sprite = battle_scene._find_sprite_for_actor(actor)
 	if enemy_sprite:
-		BattleVFX.show_floating_text(enemy_sprite, "...", Color.GRAY)
+		BattleVFX.show_floating_text(enemy_sprite, "Preparing an attack !", Color.GRAY)
 
 	await battle_scene.wait(1.0)
 
-	var targets = players.filter(func(p): return not p.is_dead())
-	if targets.is_empty():
-		check_battle_end()
-		return
+	var valid_targets = characters.filter(func(character): return not character.is_dead())
 
-	var target: Character = targets[randi() % targets.size()]
-	var damage = randi_range(5, 15)
-	target.take_damage(damage)
+	var target = [valid_targets[randi() % valid_targets.size()]]
+	
+	execute_current_turn_action(target, BattleActions.Actions.ATTACK)
 
-	var target_sprite = battle_scene._find_sprite_for_actor(target)
-	if target_sprite:
-		BattleVFX.show_floating_text(target_sprite, str(damage), Color.ORANGE)
+func execute_current_turn_action(targets : Array, battle_action : BattleActions.Actions, param = null):
+	var current_actor = get_current_turn_actor()
+	
+	if current_actor is Character:
+		execute_player_action(current_actor, targets, battle_action, param)
+	else:
+		execute_enemy_action(current_actor, targets, battle_action)
 
-	if target.is_dead() and target_sprite:
-		BattleVFX.fade_out_node(target_sprite)
+func execute_player_action(character : Character, targets : Array, battle_action : BattleActions.Actions, param = null):
+	match battle_action:
+		BattleActions.Actions.ATTACK:
+			if targets.size() > 0:
+				attack(character, targets)
+				
+		BattleActions.Actions.DEFEND:
+			print("Do Nothing")
+			
+		BattleActions.Actions.ITEM:
+			if param != null:
+				#TODO
+				print("player_use_item(character, param, targets)")
+				
+		BattleActions.Actions.SKILL:
+			if param is Skill:
+				use_skill(character, param, targets)
+				
+		_:
+			print("Should Not Happen")
+			
+func execute_enemy_action(enemy : Enemy, targets : Array, battle_action : BattleActions.Actions, param = null):
+	match battle_action:
+		BattleActions.Actions.ATTACK:
+			if targets.size() > 0:
+				attack(enemy, targets)
 
-	await battle_scene.wait(0.5)
-	check_battle_end()
-	if GameManager.game_state.current_mode == GameState.Mode.BATTLE:
-		await next_turn()
-
-func player_attack_target(attacker: Character, target: Enemy):
-	var damage = randi_range(10, 25)
-	target.take_damage(damage)
-
-	var sprite = battle_scene._find_sprite_for_actor(target)
-	if sprite:
-		BattleVFX.show_floating_text(sprite, str(damage), Color.RED)
-		if target.is_dead():
-			BattleVFX.fade_out_node(sprite)
-
-	await battle_scene.wait(0.5)
-	check_battle_end()
-	if GameManager.game_state.current_mode == GameState.Mode.BATTLE:
-		await next_turn()
-
-func player_use_skill(user: Character, skill: Skill, targets: Array):
+func attack(attacker: BattleActor, targets: Array):	
 	for target in targets:
-		var value = skill.power
-		if value < 0:
-			target.heal(-value)
-		else:
-			target.take_damage(value)
+		var damage = attacker.deal_damage()
+		target.take_damage(damage)
 
 		var sprite = battle_scene._find_sprite_for_actor(target)
+		
 		if sprite:
-			var color = Color.RED
-			BattleVFX.show_floating_text(sprite, str(abs(value)), color)
+			BattleVFX.show_floating_text(sprite, str(damage), Color.RED)
+			if target.is_dead():
+				BattleVFX.fade_out_node(sprite)
 
-			if target.is_dead() and value > 0:
+	await battle_scene.wait(0.5)
+	
+	check_battle_end()
+	
+	if GameManager.game_state.current_mode == GameState.Mode.BATTLE:
+		await next_turn()
+
+func use_skill(user: BattleActor, skill: Skill, targets: Array):
+	
+	if user.current_resource < skill.resource_cost:
+		return
+		
+	user.use_resource(skill.resource_cost);
+	
+	var color = null;
+	
+	for target in targets:
+		if skill.effect_type == EffectTypes.Types.DAMAGE:
+			target.take_damage(skill.effect_value)
+			color = Color.RED
+		if skill.effect_type == EffectTypes.Types.HEAL:
+			target.heal(skill.effect_value)
+			color = Color.GREEN
+		if skill.effect_type == EffectTypes.Types.RESSOURCE_RECOVERY:
+			print("Not Handle yet")
+
+		var sprite = battle_scene._find_sprite_for_actor(target)
+		if sprite:	
+			BattleVFX.show_floating_text(sprite, str(abs(skill.effect_value)), color)
+			if target.is_dead() and skill.effect_value > 0:
 				BattleVFX.fade_out_node(sprite)
 
 	await battle_scene.wait(0.5)
@@ -111,7 +147,7 @@ func check_battle_end():
 	if enemies.all(func(e): return e.is_dead()):
 		print("🎉 Victory!")
 		end_battle()
-	elif players.all(func(p): return p.is_dead()):
+	elif characters.all(func(p): return p.is_dead()):
 		print("💀 Defeat! Game Over.")
 		end_battle()
 

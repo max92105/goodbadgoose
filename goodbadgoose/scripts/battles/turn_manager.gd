@@ -1,6 +1,5 @@
-extends Node
-
 class_name TurnManager
+extends Node
 
 var turn_queue: Array[TurnEntry] = []
 var current_turn: TurnEntry = null
@@ -35,7 +34,6 @@ func get_next_turn() -> TurnEntry:
 			return entry
 
 		attempts += 1
-
 
 	current_turn = null
 	return current_turn
