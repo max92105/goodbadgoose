@@ -49,7 +49,7 @@ func start_character_turn(actor : BattleActor):
 func start_enemy_turn(actor : BattleActor):
 	var enemy_sprite = battle_scene._find_sprite_for_actor(actor)
 	if enemy_sprite:
-		BattleVFX.show_floating_text(enemy_sprite, "Preparing an attack !", Color.GRAY)
+		BattleVFX.show_floating_text(enemy_sprite, "Preparing an attack !", Color.WHITE_SMOKE)
 
 	await battle_scene.wait(1.0)
 
