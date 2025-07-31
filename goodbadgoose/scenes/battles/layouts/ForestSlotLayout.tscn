@@ -2,45 +2,45 @@
 
 [ext_resource type="PackedScene" uid="uid://dt3hfc7juf8b5" path="res://scenes/battles/layouts/EnemySlot.tscn" id="1_5kjjj"]
 [ext_resource type="PackedScene" uid="uid://dtm5ajpmqk6ft" path="res://scenes/battles/layouts/PlayerSlot.tscn" id="2_8bpqr"]
-[ext_resource type="Texture2D" uid="uid://dabiufcx4qnjx" path="res://Forest.png" id="2_n8sbe"]
 [ext_resource type="Script" uid="uid://csaepk7s44dnh" path="res://scripts/battles/layouts/editor_only_sprite.gd" id="3_8bpqr"]
+[ext_resource type="Texture2D" uid="uid://bnhcq237m7lrc" path="res://assets/battles/backgrounds/Forest2.png" id="3_n8sbe"]
 
 [node name="ForestSlotLayout" type="Node2D"]
 
 [node name="EnemySlot" parent="." instance=ExtResource("1_5kjjj")]
-position = Vector2(380, 534)
+position = Vector2(280, 491)
 
 [node name="EnemySlot2" parent="." instance=ExtResource("1_5kjjj")]
-position = Vector2(352, 495)
+position = Vector2(241, 452)
 slot_id = 1
 
 [node name="EnemySlot3" parent="." instance=ExtResource("1_5kjjj")]
-position = Vector2(374, 425)
-slot_id = 2
+position = Vector2(277, 378)
 size = 2
+slot_id = 2
 
 [node name="EnemySlot4" parent="." instance=ExtResource("1_5kjjj")]
-position = Vector2(342, 561)
+position = Vector2(323, 434)
 slot_id = 3
 
 [node name="PlayerSlot" parent="." instance=ExtResource("2_8bpqr")]
-position = Vector2(846, 613)
+position = Vector2(717, 381)
 
 [node name="PlayerSlot2" parent="." instance=ExtResource("2_8bpqr")]
-position = Vector2(919, 565)
+position = Vector2(771, 417)
 slot_id = 1
 
 [node name="PlayerSlot3" parent="." instance=ExtResource("2_8bpqr")]
-position = Vector2(891, 485)
+position = Vector2(822, 458)
 slot_id = 2
 
 [node name="PlayerSlot4" parent="." instance=ExtResource("2_8bpqr")]
-position = Vector2(845, 437)
+position = Vector2(864, 509)
 slot_id = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 scale = Vector2(0.749349, 0.632813)
-texture = ExtResource("2_n8sbe")
+texture = ExtResource("3_n8sbe")
 centered = false
 script = ExtResource("3_8bpqr")
 metadata/_edit_lock_ = true

@@ -72,4 +72,4 @@ func get_player_position() -> Vector2:
 func reset_encounter_counter():
 	if EncounterManager:
 		EncounterManager.reset_counter()
-		EncounterManager.enable()
+		EncounterManager.enable_step_counter()

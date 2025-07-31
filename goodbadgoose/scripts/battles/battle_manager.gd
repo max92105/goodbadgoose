@@ -2,16 +2,13 @@ extends Node
 
 var battle_scene: Node = null
 
-var battle_data := {}
 var turn_manager: TurnManager
-
-var characters: Array = []
-var enemies: Array = []
+var data: BattleData
 
 func register_battle_scene(scene: Node):
 	battle_scene = scene
 
-func start_battle(encounter_data: Dictionary):
+func start_battle(battle_data: BattleData):
 	if MapManager.current_map:
 		MapManager.current_map.visible = false
 	if MapManager.player:
@@ -19,23 +16,30 @@ func start_battle(encounter_data: Dictionary):
 
 	GameManager.game_state.current_mode = GameState.Mode.BATTLE
 
-	battle_data = encounter_data
-	characters = battle_data.get("characters", [])
-	enemies = battle_data.get("enemies", [])
+	data = battle_data
 
-	turn_manager = TurnManager.new()
-	turn_manager.setup_turn_order(characters + enemies)
+	turn_manager = TurnManager.create(data.characters + data.enemies)
 
-	GameManager.change_ui_scene(SceneRegistry.BATTLE_SCREEN)
+	await GameManager.change_ui_scene(SceneRegistry.BATTLE_SCREEN)
+	
+	next_turn()
+	
+func end_battle():
+	if MapManager.current_map:
+		MapManager.current_map.visible = true
+	if MapManager.player:
+		MapManager.player.visible = true
+
+	GameManager.game_state.current_mode = GameState.Mode.EXPLORATION
+	GameManager.enter_exploration()
 
 func get_current_turn_actor():
 	return turn_manager.current_turn.actor
 
-func advance_turn():
-	return turn_manager.get_next_turn()
-
 func next_turn():
-	var actor = advance_turn().actor
+	turn_manager.advance_to_next_turn()
+	var actor = get_current_turn_actor()
+	
 	print("[BattleManager] It's now ", actor.name, "’s turn")
 
 	if actor is Character:
@@ -53,7 +57,7 @@ func start_enemy_turn(actor : BattleActor):
 
 	await battle_scene.wait(1.0)
 
-	var valid_targets = characters.filter(func(character): return not character.is_dead())
+	var valid_targets = data.characters.filter(func(character): return not character.is_dead())
 
 	var target = [valid_targets[randi() % valid_targets.size()]]
 	
@@ -151,18 +155,9 @@ func use_skill(user: BattleActor, skill: Skill, targets: Array):
 		await next_turn()
 
 func check_battle_end():
-	if enemies.all(func(e): return e.is_dead()):
+	if data.enemies.all(func(enemy): return enemy.is_dead()):
 		print("🎉 Victory!")
 		end_battle()
-	elif characters.all(func(p): return p.is_dead()):
+	elif data.characters.all(func(character): return character.is_dead()):
 		print("💀 Defeat! Game Over.")
 		end_battle()
-
-func end_battle():
-	if MapManager.current_map:
-		MapManager.current_map.visible = true
-	if MapManager.player:
-		MapManager.player.visible = true
-
-	GameManager.game_state.current_mode = GameState.Mode.EXPLORATION
-	GameManager.enter_exploration()

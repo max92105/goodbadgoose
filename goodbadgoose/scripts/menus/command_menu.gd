@@ -24,7 +24,12 @@ func show_skills_for_actor(actor: Character):
 	for skill in actor.skills:
 		var btn = Button.new()
 		btn.text = skill.name
-		btn.pressed.connect(func(): _on_skill_chosen(skill))
+		
+		if skill.resource_cost < actor.current_resource:
+			btn.pressed.connect(func(): _on_skill_chosen(skill))
+		else:
+			btn.disabled
+			
 		$PanelContainer/HBoxContainer/OptionsContainer.add_child(btn)
 
 func _on_skill_chosen(skill: Skill):

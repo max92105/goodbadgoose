@@ -4,26 +4,27 @@ extends Node
 var turn_queue: Array[TurnEntry] = []
 var current_turn: TurnEntry = null
 
+static func create(actors: Array) -> TurnManager:
+	var turn_manager = TurnManager.new()
+	
+	turn_manager.setup_turn_order(actors)
+	
+	return turn_manager
+
 func setup_turn_order(actors: Array):
 	turn_queue.clear()
 	for actor in actors:
 		var entry = TurnEntry.new()
 		entry.actor = actor
-		
-		if "initiative" in actor:
-			entry.initiative = actor.initiative
-		else:
-			entry.initiative = randi_range(1, 20)
-			
+					
 		turn_queue.append(entry)
 
-	# sort descending by initiative
 	turn_queue.sort_custom(_sort_by_initiative)
 
 func _sort_by_initiative(a: TurnEntry, b: TurnEntry) -> bool:
-	return b.initiative < a.initiative
+	return b.actor.initiative < a.actor.initiative
 
-func get_next_turn() -> TurnEntry:
+func advance_to_next_turn():
 	var attempts = 0
 	while attempts < turn_queue.size():
 		var entry = turn_queue.pop_front()
@@ -34,9 +35,3 @@ func get_next_turn() -> TurnEntry:
 			return entry
 
 		attempts += 1
-
-	current_turn = null
-	return current_turn
-
-func peek_queue() -> Array[TurnEntry]:
-	return turn_queue.duplicate()

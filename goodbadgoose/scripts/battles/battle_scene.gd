@@ -1,6 +1,5 @@
 extends Control
 
-const COMMAND_MENU_SCENE := preload("res://scenes/menus/CommandMenu.tscn")
 const ENEMY_COLORS := [
 	Color.RED, Color.GREEN, Color.BLUE,
 	Color.YELLOW, Color.MAGENTA, Color.CYAN, Color.ORANGE
@@ -25,20 +24,16 @@ func _ready():
 	_load_slot_layout()
 	_spawn_characters()
 	_spawn_enemies()
-
-	BattleManager.register_battle_scene(self)
 	
-	await BattleManager.next_turn()
+	BattleManager.register_battle_scene(self)
 
 func _show_background():
-	var bg_path = BattleManager.battle_data.get("background", "")
+	var bg_path = BattleManager.data.background_path
 	if bg_path != "":
 		$BattleBackground.texture = load(bg_path)
 
 func _load_slot_layout():
-	var bg_path = BattleManager.battle_data.get("background", "")
-	var base_name = bg_path.get_file().get_basename()
-	var layout_path = "res://scenes/battles/layouts/%sSlotLayout.tscn" % base_name
+	var layout_path =  BattleManager.data.slot_layout_path
 
 	if ResourceLoader.exists(layout_path):
 		var layout_scene = load(layout_path).instantiate()
@@ -53,11 +48,11 @@ func _load_slot_layout():
 			elif slot is CharacterSlot:
 				player_slots.append(slot)
 	else:
-		print("[BattleScene] No slot layout found for", base_name)
+		print("[BattleScene] No slot layout found")
 
 func _spawn_characters():
-	for i in range(min(player_slots.size(), BattleManager.characters.size())):
-		var actor: Character = BattleManager.characters[i]
+	for i in range(min(player_slots.size(), BattleManager.data.characters.size())):
+		var actor: Character = BattleManager.data.characters[i]
 		
 		var container := Node2D.new()
 		container.position = player_slots[i].global_position
@@ -98,8 +93,8 @@ func _spawn_characters():
 
 func _spawn_enemies():
 	var used_slots: Array = []
-	for i in range(BattleManager.enemies.size()):
-		var enemy: Enemy = BattleManager.enemies[i]
+	for i in range(BattleManager.data.enemies.size()):
+		var enemy: Enemy = BattleManager.data.enemies[i]
 		var slot = _find_compatible_slot(enemy, used_slots)
 		if not slot:
 			print("No available slot for enemy", enemy.name)
@@ -169,7 +164,7 @@ func _show_command_menu(actor: Character):
 	if command_menu:
 		command_menu.queue_free()
 
-	command_menu = COMMAND_MENU_SCENE.instantiate()
+	command_menu = SceneRegistry.COMMAND_MENU_SCENE.instantiate()
 	add_child(command_menu)
 
 	command_menu.command_selected.connect(_on_command_selected)
@@ -229,15 +224,15 @@ func _enter_targeting_mode(param = null):
 			await _resolve_action()
 
 		TargetingSystem.TargetTypes.ALL_ENEMIES:
-			selected_targets = BattleManager.enemies.filter(func(e): return not e.is_dead())
+			selected_targets = BattleManager.data.enemies.filter(func(e): return not e.is_dead())
 			await _resolve_action()
 
 		TargetingSystem.TargetTypes.ALL_ALLIES:
-			selected_targets = BattleManager.characters.filter(func(c): return not c.is_dead())
+			selected_targets = BattleManager.data.characters.filter(func(c): return not c.is_dead())
 			await _resolve_action()
 
 		TargetingSystem.TargetTypes.ALL_FAINTED_ALLIES:
-			selected_targets = BattleManager.characters.filter(func(c): return c.is_dead())
+			selected_targets = BattleManager.data.characters.filter(func(c): return c.is_dead())
 			await _resolve_action()
 
 		TargetingSystem.TargetTypes.FAINTED_ALLY:
