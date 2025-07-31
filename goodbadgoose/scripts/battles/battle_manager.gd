@@ -9,10 +9,6 @@ var targeting_system: TargetingSystem
 func register_battle_scene(scene: Node):
 	battle_scene = scene
 
-func _unhandled_input(event):
-	if targeting_system != null:
-		targeting_system.handle_input(event)
-
 func start_battle(battle_data: BattleData):
 	if MapManager.current_map:
 		MapManager.current_map.visible = false
@@ -25,8 +21,7 @@ func start_battle(battle_data: BattleData):
 	turn_manager = TurnManager.create(data.characters + data.enemies)
 	targeting_system = TargetingSystem.new()
 	targeting_system.target_confirmed.connect(_on_targets_selected)
-	targeting_system.targeting_cancelled.connect(_on_targeting_cancelled)
-
+	
 	await GameManager.change_ui_scene(SceneRegistry.BATTLE_SCREEN)
 	
 	next_turn()
@@ -82,7 +77,7 @@ func _on_targets_selected(targets: Array):
 
 	targeting_system.cancel()
 
-func _on_targeting_cancelled():
+func cancel_targeting():
 	targeting_system.cancel()
 	start_character_turn(get_current_turn_actor())
 

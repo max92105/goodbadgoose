@@ -1,9 +1,8 @@
 class_name TargetingSystem
 
-extends Resource
+extends Node
 
 signal target_confirmed(targets: Array)
-signal targeting_cancelled()
 
 enum TargetTypes {
 	NONE,
@@ -88,12 +87,7 @@ func handle_click(target):
 		TargetTypes.FAINTED_ALLY:
 			if target is Character and target.is_dead():
 				selected_targets = [target]
-				emit_signal("target_confirmed", selected_targets)
-				
-func handle_input(event):
-	if is_targeting and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
-		cancel()
-		emit_signal("targeting_cancelled")
+				emit_signal("target_confirmed", selected_targets)		
 
 func cancel():
 	is_targeting = false

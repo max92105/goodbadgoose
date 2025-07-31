@@ -16,6 +16,8 @@ func _ready():
 	$Camera2D.make_current()
 	
 	BattleManager.register_battle_scene(self)
+	
+	set_process_unhandled_input(true)
 
 	_show_background()
 	_load_slot_layout()
@@ -197,7 +199,9 @@ func _on_command_selected(command: String):
 				print("No skills to show.")
 
 func _unhandled_input(event):
-	BattleManager._unhandled_input(event)
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
+		if BattleManager.targeting_system.is_targeting:
+			BattleManager.cancel_targeting()
 
 func _on_enemy_clicked(enemy: Enemy):
 	BattleManager.targeting_system.handle_click(enemy)
