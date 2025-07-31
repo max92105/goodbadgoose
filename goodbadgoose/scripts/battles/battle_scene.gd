@@ -10,22 +10,19 @@ var player_slots: Array = []
 
 var command_menu: CommandMenu
 
-var is_targeting := false
-var param_battle_action = null
-var param_battle_action_data = null
-var current_target_type: TargetingSystem.TargetTypes = TargetingSystem.TargetTypes.NONE
-var selected_targets: Array = []
+var is_targeting = false;
 
 func _ready():
 	print("[BattleScene] Starting battle")
+	
 	$Camera2D.make_current()
+	
+	BattleManager.register_battle_scene(self)
 
 	_show_background()
 	_load_slot_layout()
 	_spawn_characters()
 	_spawn_enemies()
-	
-	BattleManager.register_battle_scene(self)
 
 func _show_background():
 	var bg_path = BattleManager.data.background_path
@@ -171,7 +168,7 @@ func _show_command_menu(actor: Character):
 	command_menu.skill_selected.connect(func(skill: Skill):
 		command_menu.queue_free()
 		command_menu = null
-		_enter_targeting_mode(skill)
+		BattleManager.targeting_system.start_targeting(BattleActions.Actions.SKILL, skill)
 	)
 
 	var sprite = _find_sprite_for_actor(actor)
@@ -182,8 +179,7 @@ func _on_command_selected(command: String):
 		"Attack":
 			command_menu.queue_free()
 			command_menu = null
-			param_battle_action = BattleActions.Actions.ATTACK
-			_enter_targeting_mode()
+			BattleManager.targeting_system.start_targeting(BattleActions.Actions.ATTACK)
 
 		"Defend":
 			command_menu.queue_free()
@@ -201,78 +197,12 @@ func _on_command_selected(command: String):
 				command_menu.show_skills_for_actor(actor)
 			else:
 				print("No skills to show.")
-
-func _enter_targeting_mode(param = null):
-	var actor = BattleManager.get_current_turn_actor()
-
-	is_targeting = true
-	selected_targets.clear()
-
-	if param is Skill:
-		param_battle_action = BattleActions.Actions.SKILL
-		param_battle_action_data = param
-		current_target_type = param.target_type
-	elif param_battle_action == BattleActions.Actions.ATTACK:
-		current_target_type = TargetingSystem.TargetTypes.ENEMY
-	else:
-		current_target_type = TargetingSystem.TargetTypes.NONE
-		return
-
-	match current_target_type:
-		TargetingSystem.TargetTypes.SELF:
-			selected_targets = [actor]
-			await _resolve_action()
-
-		TargetingSystem.TargetTypes.ALL_ENEMIES:
-			selected_targets = BattleManager.data.enemies.filter(func(e): return not e.is_dead())
-			await _resolve_action()
-
-		TargetingSystem.TargetTypes.ALL_ALLIES:
-			selected_targets = BattleManager.data.characters.filter(func(c): return not c.is_dead())
-			await _resolve_action()
-
-		TargetingSystem.TargetTypes.ALL_FAINTED_ALLIES:
-			selected_targets = BattleManager.data.characters.filter(func(c): return c.is_dead())
-			await _resolve_action()
-
-		TargetingSystem.TargetTypes.FAINTED_ALLY:
-			print("Click on a fainted ally")  # ← we’ll handle this later with player clicking
-
-		TargetingSystem.TargetTypes.ENEMY:
-			print("Click an enemy to attack")  # ← triggers _on_enemy_clicked
-
-		TargetingSystem.TargetTypes.ALLY:
-			print("Click an ally to target")  # ← triggers _on_ally_clickedck.")
-			
+		
 func _on_enemy_clicked(enemy: Enemy):
-	if not is_targeting:
-		return
-
-	if current_target_type == TargetingSystem.TargetTypes.ENEMY:
-		selected_targets = [enemy]
-		await _resolve_action()
+	print("BattleManager.targeting_system.handle_click(enemy)")
 
 func _on_ally_clicked(character: Character):
-	if not is_targeting:
-		return
-
-	if current_target_type in [TargetingSystem.TargetTypes.ALLY, TargetingSystem.TargetTypes.FAINTED_ALLY]:
-		selected_targets = [character]
-		await _resolve_action()
-		
-func _resolve_action():
-	is_targeting = false
-
-	await BattleManager.execute_current_turn_action(
-		selected_targets,
-		param_battle_action,
-		param_battle_action_data
-	)
-
-	param_battle_action = null
-	param_battle_action_data = null
-	current_target_type = TargetingSystem.TargetTypes.NONE
-	selected_targets.clear()
+	print("BattleManager.targeting_system.handle_click(character)")
 
 func wait(seconds: float) -> void:
 	await get_tree().create_timer(seconds).timeout
