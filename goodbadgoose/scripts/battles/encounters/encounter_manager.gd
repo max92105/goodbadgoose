@@ -44,28 +44,28 @@ func trigger_encounter():
 			
 			var fireblast = Skill.new()
 			fireblast.name = "Fireblast"
-			fireblast.target_type = TargetingSystem.TargetTypes.Enemy
+			fireblast.target_type = TargetingSystem.TargetTypes.ENEMY
 			fireblast.resource_cost = 1
 			fireblast.effect_value = 20
 			fireblast.effect_type = EffectTypes.Types.DAMAGE
 
 			var fireball = Skill.new()
 			fireball.name = "Fireball"
-			fireball.target_type = TargetingSystem.TargetTypes.AllEnemies
+			fireball.target_type = TargetingSystem.TargetTypes.ALL_ENEMIES
 			fireball.resource_cost = 2
 			fireball.effect_value = 10
 			fireball.effect_type = EffectTypes.Types.DAMAGE
 
 			var heal = Skill.new()
 			heal.name = "Heal"
-			heal.target_type = TargetingSystem.TargetTypes.Ally
+			heal.target_type = TargetingSystem.TargetTypes.ALLY
 			heal.resource_cost = 2
 			heal.effect_value = 10
 			heal.effect_type = EffectTypes.Types.HEAL
 
 			var mass_heal = Skill.new()
 			mass_heal.name = "Mass Heal"
-			mass_heal.target_type = TargetingSystem.TargetTypes.AllAllies
+			mass_heal.target_type = TargetingSystem.TargetTypes.ALL_ALLIES
 			mass_heal.resource_cost = 2
 			mass_heal.effect_value = 20
 			mass_heal.effect_type = EffectTypes.Types.HEAL
@@ -89,6 +89,10 @@ func trigger_encounter():
 			var character4 = Character.new()
 			character4.name = "Jazog"
 			character4.initiative = randi_range(5, 20)
+			character4.skills.append(fireblast)
+			character4.skills.append(fireball)
+			character4.skills.append(heal)
+			character4.skills.append(mass_heal)
 
 			var characters = [character1, character2, character3, character4]
 

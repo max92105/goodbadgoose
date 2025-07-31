@@ -31,21 +31,28 @@ offset_right = 40.0
 offset_bottom = 40.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_4c8sy")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer"]
 layout_mode = 2
 
-[node name="Attack" type="Button" parent="PanelContainer/VBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="Attack" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer"]
 layout_mode = 2
 text = "Attack"
 
-[node name="Skill" type="Button" parent="PanelContainer/VBoxContainer"]
+[node name="Skill" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer"]
 layout_mode = 2
 text = "Skill"
 
-[node name="Defend" type="Button" parent="PanelContainer/VBoxContainer"]
+[node name="Defend" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer"]
 layout_mode = 2
 text = "Defend"
 
-[node name="Run" type="Button" parent="PanelContainer/VBoxContainer"]
+[node name="Run" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer"]
 layout_mode = 2
 text = "Run"
+
+[node name="OptionsContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer"]
+visible = false
+layout_mode = 2

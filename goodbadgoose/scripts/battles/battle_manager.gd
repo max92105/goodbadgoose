@@ -74,7 +74,7 @@ func execute_player_action(character : Character, targets : Array, battle_action
 				attack(character, targets)
 				
 		BattleActions.Actions.DEFEND:
-			print("Do Nothing")
+			defend()
 			
 		BattleActions.Actions.ITEM:
 			if param != null:
@@ -108,6 +108,13 @@ func attack(attacker: BattleActor, targets: Array):
 
 	await battle_scene.wait(0.5)
 	
+	check_battle_end()
+	
+	if GameManager.game_state.current_mode == GameState.Mode.BATTLE:
+		await next_turn()
+		
+func defend():
+	print("Do Nothing")
 	check_battle_end()
 	
 	if GameManager.game_state.current_mode == GameState.Mode.BATTLE:
