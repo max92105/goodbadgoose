@@ -3,6 +3,7 @@ class_name TargetingSystem
 extends Resource
 
 signal target_confirmed(targets: Array)
+signal targeting_cancelled()
 
 enum TargetTypes {
 	NONE,
@@ -23,8 +24,8 @@ var actor = null
 var action_type = null
 var action_data = null
 
-func start_targeting(_action_type, _action_data = null):
-	actor = BattleManager.get_current_turn_actor()
+func start_targeting(current_actor, ennemies, characters, _action_type, _action_data = null):
+	actor = current_actor
 	action_type = _action_type
 	action_data = _action_data
 	selected_targets.clear()
@@ -45,15 +46,15 @@ func start_targeting(_action_type, _action_data = null):
 			emit_signal("target_confirmed", selected_targets)
 
 		TargetTypes.ALL_ENEMIES:
-			selected_targets = BattleManager.data.enemies.filter(func(e): return not e.is_dead())
+			selected_targets = ennemies.filter(func(e): return not e.is_dead())
 			emit_signal("target_confirmed", selected_targets)
 
 		TargetTypes.ALL_ALLIES:
-			selected_targets = BattleManager.data.characters.filter(func(c): return not c.is_dead())
+			selected_targets = characters.filter(func(c): return not c.is_dead())
 			emit_signal("target_confirmed", selected_targets)
 
 		TargetTypes.ALL_FAINTED_ALLIES:
-			selected_targets = BattleManager.data.characters.filter(func(c): return c.is_dead())
+			selected_targets = characters.filter(func(c): return c.is_dead())
 			emit_signal("target_confirmed", selected_targets)
 
 		TargetTypes.FAINTED_ALLY:
@@ -88,6 +89,11 @@ func handle_click(target):
 			if target is Character and target.is_dead():
 				selected_targets = [target]
 				emit_signal("target_confirmed", selected_targets)
+				
+func handle_input(event):
+	if is_targeting and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
+		cancel()
+		emit_signal("targeting_cancelled")
 
 func cancel():
 	is_targeting = false

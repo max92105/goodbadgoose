@@ -10,8 +10,6 @@ var player_slots: Array = []
 
 var command_menu: CommandMenu
 
-var is_targeting = false;
-
 func _ready():
 	print("[BattleScene] Starting battle")
 	
@@ -71,7 +69,7 @@ func _spawn_characters():
 		container.move_child(glow, 0)
 
 		square.gui_input.connect(func(event):
-			if is_targeting:
+			if BattleManager.targeting_system.is_targeting:
 				if event is InputEventMouseButton and event.pressed:
 					_on_ally_clicked(actor)
 				elif event is InputEventMouseMotion:
@@ -81,7 +79,7 @@ func _spawn_characters():
 		)
 
 		square.mouse_exited.connect(func():
-			if is_targeting:
+			if BattleManager.targeting_system.is_targeting:
 				_hide_glow(container)
 		)
 
@@ -135,7 +133,7 @@ func _create_enemy_sprite(enemy: Enemy, slot: Node2D, color: Color) -> Node2D:
 	container.move_child(glow, 0)
 
 	square.gui_input.connect(func(event):
-		if is_targeting:
+		if BattleManager.targeting_system.is_targeting:
 			if event is InputEventMouseButton and event.pressed:
 				_on_enemy_clicked(enemy)
 			elif event is InputEventMouseMotion:
@@ -143,7 +141,7 @@ func _create_enemy_sprite(enemy: Enemy, slot: Node2D, color: Color) -> Node2D:
 		else:
 			_hide_glow(container)
 	)
-	square.mouse_exited.connect(func(): if is_targeting: _hide_glow(container))
+	square.mouse_exited.connect(func(): if BattleManager.targeting_system.is_targeting: _hide_glow(container))
 
 	container.add_child(square)
 	return container
@@ -168,7 +166,7 @@ func _show_command_menu(actor: Character):
 	command_menu.skill_selected.connect(func(skill: Skill):
 		command_menu.queue_free()
 		command_menu = null
-		BattleManager.targeting_system.start_targeting(BattleActions.Actions.SKILL, skill)
+		BattleManager.start_targeting(BattleActions.Actions.SKILL, skill)
 	)
 
 	var sprite = _find_sprite_for_actor(actor)
@@ -179,7 +177,7 @@ func _on_command_selected(command: String):
 		"Attack":
 			command_menu.queue_free()
 			command_menu = null
-			BattleManager.targeting_system.start_targeting(BattleActions.Actions.ATTACK)
+			BattleManager.start_targeting(BattleActions.Actions.ATTACK)
 
 		"Defend":
 			command_menu.queue_free()
@@ -197,12 +195,15 @@ func _on_command_selected(command: String):
 				command_menu.show_skills_for_actor(actor)
 			else:
 				print("No skills to show.")
-		
+
+func _unhandled_input(event):
+	BattleManager._unhandled_input(event)
+
 func _on_enemy_clicked(enemy: Enemy):
-	print("BattleManager.targeting_system.handle_click(enemy)")
+	BattleManager.targeting_system.handle_click(enemy)
 
 func _on_ally_clicked(character: Character):
-	print("BattleManager.targeting_system.handle_click(character)")
+	BattleManager.targeting_system.handle_click(character)
 
 func wait(seconds: float) -> void:
 	await get_tree().create_timer(seconds).timeout
