@@ -4,6 +4,7 @@ var battle_scene: Node = null
 
 var turn_manager: TurnManager
 var data: BattleData
+var targeting_system: TargetingSystem
 
 func register_battle_scene(scene: Node):
 	battle_scene = scene
@@ -17,13 +18,14 @@ func start_battle(battle_data: BattleData):
 	GameManager.game_state.current_mode = GameState.Mode.BATTLE
 
 	data = battle_data
-
 	turn_manager = TurnManager.create(data.characters + data.enemies)
-
+	targeting_system = TargetingSystem.new()
+	targeting_system.target_confirmed.connect(_on_targets_selected)
+	
 	await GameManager.change_ui_scene(SceneRegistry.BATTLE_SCREEN)
 	
 	next_turn()
-	
+
 func end_battle():
 	if MapManager.current_map:
 		MapManager.current_map.visible = true
@@ -62,6 +64,22 @@ func start_enemy_turn(actor : BattleActor):
 	var target = [valid_targets[randi() % valid_targets.size()]]
 	
 	execute_current_turn_action(target, BattleActions.Actions.ATTACK)
+
+func start_targeting(action_type, action_data = null):
+	targeting_system.start_targeting(get_current_turn_actor(), data.enemies, data.characters, action_type, action_data)
+
+func _on_targets_selected(targets: Array):
+	await execute_current_turn_action(
+		targets,
+		targeting_system.action_type,
+		targeting_system.action_data
+	)
+
+	targeting_system.cancel()
+
+func cancel_targeting():
+	targeting_system.cancel()
+	start_character_turn(get_current_turn_actor())
 
 func execute_current_turn_action(targets : Array, battle_action : BattleActions.Actions, param = null):
 	var current_actor = get_current_turn_actor()
