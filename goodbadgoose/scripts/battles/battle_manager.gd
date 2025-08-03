@@ -79,7 +79,7 @@ func _on_targets_selected(targets: Array):
 
 func cancel_targeting():
 	targeting_system.cancel()
-	start_character_turn(get_current_turn_actor())
+	battle_scene._show_command_menu(get_current_turn_actor())
 
 func execute_current_turn_action(targets : Array, battle_action : BattleActions.Actions, param = null):
 	var current_actor = get_current_turn_actor()
