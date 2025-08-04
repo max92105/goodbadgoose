@@ -40,7 +40,7 @@ func end_battle():
 	GameManager.enter_exploration()
 	
 func display_victory_screen():
-	var exp = 120
+	var experience = 120
 	var gold = 50
 	var leveled_up: Array[String] = []
 	var loot: Array[InventoryItem] = []
@@ -58,7 +58,7 @@ func display_victory_screen():
 	for character in data.characters:
 		if character is Character:
 			var before = character.level
-			character.gain_exp(exp)
+			character.gain_exp(experience)
 			if character.level > before:
 				leveled_up.append(character.name)
 
@@ -67,7 +67,7 @@ func display_victory_screen():
 
 	var victory_screen = SceneRegistry.VICTORY_SCREEN.instantiate()
 	add_child(victory_screen)
-	victory_screen.show_results(exp, gold, leveled_up, loot)
+	victory_screen.show_results(experience, gold, leveled_up, loot)
 
 	await victory_screen.continue_pressed
 	victory_screen.queue_free()
@@ -146,7 +146,7 @@ func execute_player_action(character : Character, targets : Array, battle_action
 				
 		BattleActions.Actions.ITEM:
 			if param is Item:
-				await use_item(character, param, targets)
+				await use_item(param, targets)
 		_:
 			print("Should Not Happen")
 			
@@ -200,7 +200,7 @@ func use_skill(user: BattleActor, skill: Skill, targets: Array):
 
 	await battle_scene.wait(1)
 	
-func use_item(user: BattleActor, item: Item, targets: Array):
+func use_item(item: Item, targets: Array):
 		
 	if InventoryManager.remove(item):	
 		var color = null;

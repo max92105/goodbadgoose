@@ -13,7 +13,7 @@ func _ready():
 	$PanelContainer/HBoxContainer/VBoxContainer/Item.pressed.connect(_on_item_pressed)
 	$PanelContainer/HBoxContainer/VBoxContainer/Run.pressed.connect(func(): command_selected.emit("Run"))
 	
-	$PanelContainer/HBoxContainer/ScrollContainer.custom_minimum_size = Vector2(155, 200)
+	$PanelContainer/HBoxContainer/ScrollContainer.custom_minimum_size = Vector2(155, 155)
 	$PanelContainer/HBoxContainer/ScrollContainer.size_flags_horizontal = Control.SIZE_EXPAND
 	$PanelContainer/HBoxContainer/ScrollContainer.size_flags_vertical = Control.SIZE_FILL
 
