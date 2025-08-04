@@ -41,18 +41,28 @@ layout_mode = 2
 layout_mode = 2
 text = "Attack"
 
+[node name="Defend" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "Defend"
+
 [node name="Skill" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer"]
 layout_mode = 2
 text = "Skill"
 
-[node name="Defend" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer"]
+[node name="Item" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer"]
 layout_mode = 2
-text = "Defend"
+text = "Item"
 
 [node name="Run" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer"]
 layout_mode = 2
 text = "Run"
 
-[node name="OptionsContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer/HBoxContainer"]
 visible = false
 layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="OptionsContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3

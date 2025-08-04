@@ -165,10 +165,17 @@ func _show_command_menu(actor: Character):
 	add_child(command_menu)
 
 	command_menu.command_selected.connect(_on_command_selected)
+	
 	command_menu.skill_selected.connect(func(skill: Skill):
 		command_menu.queue_free()
 		command_menu = null
 		BattleManager.start_targeting(BattleActions.Actions.SKILL, skill)
+	)
+
+	command_menu.item_selected.connect(func(item: Item):
+		command_menu.queue_free()
+		command_menu = null
+		BattleManager.start_targeting(BattleActions.Actions.ITEM, item)
 	)
 
 	var sprite = _find_sprite_for_actor(actor)
@@ -186,17 +193,20 @@ func _on_command_selected(command: String):
 			command_menu = null
 			BattleManager.execute_current_turn_action([], BattleActions.Actions.DEFEND)
 
-		"Run":
-			command_menu.queue_free()
-			command_menu = null
-			BattleManager.end_battle()
-
 		"Skill":
 			var actor = BattleManager.get_current_turn_actor()
 			if actor and actor.skills and actor.skills.size() > 0:
 				command_menu.show_skills_for_actor(actor)
 			else:
 				print("No skills to show.")
+
+		"Item":
+			command_menu.show_items()
+			
+		"Run":
+			command_menu.queue_free()
+			command_menu = null
+			BattleManager.end_battle()
 
 func _unhandled_input(event):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:

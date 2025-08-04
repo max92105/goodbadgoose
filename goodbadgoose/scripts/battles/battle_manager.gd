@@ -85,28 +85,31 @@ func execute_current_turn_action(targets : Array, battle_action : BattleActions.
 	var current_actor = get_current_turn_actor()
 	
 	if current_actor is Character:
-		execute_player_action(current_actor, targets, battle_action, param)
+		await execute_player_action(current_actor, targets, battle_action, param)
 	else:
-		execute_enemy_action(current_actor, targets, battle_action)
+		await execute_enemy_action(current_actor, targets, battle_action)
+	
+	check_battle_end()
+	
+	if GameManager.game_state.current_mode == GameState.Mode.BATTLE:
+		await next_turn()
 
 func execute_player_action(character : Character, targets : Array, battle_action : BattleActions.Actions, param = null):
 	match battle_action:
 		BattleActions.Actions.ATTACK:
 			if targets.size() > 0:
-				attack(character, targets)
+				await attack(character, targets)
 				
 		BattleActions.Actions.DEFEND:
-			defend()
+			await defend()
 			
-		BattleActions.Actions.ITEM:
-			if param != null:
-				#TODO
-				print("player_use_item(character, param, targets)")
-				
 		BattleActions.Actions.SKILL:
 			if param is Skill:
-				use_skill(character, param, targets)
+				await use_skill(character, param, targets)
 				
+		BattleActions.Actions.ITEM:
+			if param is Item:
+				await use_item(character, param, targets)
 		_:
 			print("Should Not Happen")
 			
@@ -129,18 +132,9 @@ func attack(attacker: BattleActor, targets: Array):
 				BattleVFX.fade_out_node(sprite)
 
 	await battle_scene.wait(0.5)
-	
-	check_battle_end()
-	
-	if GameManager.game_state.current_mode == GameState.Mode.BATTLE:
-		await next_turn()
 		
 func defend():
 	print("Do Nothing")
-	check_battle_end()
-	
-	if GameManager.game_state.current_mode == GameState.Mode.BATTLE:
-		await next_turn()
 
 func use_skill(user: BattleActor, skill: Skill, targets: Array):
 	
@@ -167,10 +161,30 @@ func use_skill(user: BattleActor, skill: Skill, targets: Array):
 			if target.is_dead() and skill.effect_value > 0:
 				BattleVFX.fade_out_node(sprite)
 
-	await battle_scene.wait(0.5)
-	check_battle_end()
-	if GameManager.game_state.current_mode == GameState.Mode.BATTLE:
-		await next_turn()
+	await battle_scene.wait(1)
+	
+func use_item(user: BattleActor, item: Item, targets: Array):
+		
+	if InventoryManager.remove(item):	
+		var color = null;
+		
+		for target in targets:
+			if item.effect_type == EffectTypes.Types.DAMAGE:
+				target.take_damage(item.effect_value)
+				color = Color.RED
+			if item.effect_type == EffectTypes.Types.HEAL:
+				target.heal(item.effect_value)
+				color = Color.GREEN
+			if item.effect_type == EffectTypes.Types.RESSOURCE_RECOVERY:
+				print("Not Handle yet")
+
+			var sprite = battle_scene._find_sprite_for_actor(target)
+			if sprite:	
+				BattleVFX.show_floating_text(sprite, str(abs(item.effect_value)), color)
+				if target.is_dead() and item.effect_value > 0:
+					BattleVFX.fade_out_node(sprite)
+
+		await battle_scene.wait(1)
 
 func check_battle_end():
 	if data.enemies.all(func(enemy): return enemy.is_dead()):
