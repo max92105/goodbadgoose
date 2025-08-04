@@ -46,70 +46,8 @@ func trigger_encounter():
 
 func set_battle_data(encounter : Array[Enemy], region : EncounterRegion) -> BattleData:
 	var battle_data = BattleData.new()
-	
-	var fireblast = Skill.new()
-	fireblast.name = "Fireblast"
-	fireblast.target_type = TargetingSystem.TargetTypes.ENEMY
-	fireblast.resource_cost = 1
-	fireblast.effect_value = 20
-	fireblast.effect_type = EffectTypes.Types.DAMAGE
-
-	var fireball = Skill.new()
-	fireball.name = "Fireball"
-	fireball.target_type = TargetingSystem.TargetTypes.ALL_ENEMIES
-	fireball.resource_cost = 2
-	fireball.effect_value = 10
-	fireball.effect_type = EffectTypes.Types.DAMAGE
-
-	var heal = Skill.new()
-	heal.name = "Heal"
-	heal.target_type = TargetingSystem.TargetTypes.ALLY
-	heal.resource_cost = 2
-	heal.effect_value = 10
-	heal.effect_type = EffectTypes.Types.HEAL
-
-	var mass_heal = Skill.new()
-	mass_heal.name = "Mass Heal"
-	mass_heal.target_type = TargetingSystem.TargetTypes.ALL_ALLIES
-	mass_heal.resource_cost = 2
-	mass_heal.effect_value = 20
-	mass_heal.effect_type = EffectTypes.Types.HEAL
 		
-	var character1 = Character.new()
-	character1.name = "Lazarus"
-	character1.max_hp = 20
-	character1.current_hp = 20
-	character1.initiative = randi_range(5, 20)
-	character1.skills.append(fireblast)
-	character1.skills.append(fireball)
-	character1.skills.append(heal)
-	character1.skills.append(mass_heal)
-
-	var character2 = Character.new()
-	character2.name = "Faolyhn"
-	character2.max_hp = 20
-	character2.current_hp = 20
-	character2.initiative = randi_range(5, 20)
-	
-	var character3 = Character.new()
-	character3.name = "Sarxian"
-	character3.max_hp = 20
-	character3.current_hp = 20
-	character3.initiative = randi_range(5, 20)
-	
-	var character4 = Character.new()
-	character4.name = "Jazog"
-	character4.max_hp = 20
-	character4.current_hp = 20
-	character4.initiative = randi_range(5, 20)
-	character4.skills.append(fireblast)
-	character4.skills.append(fireball)
-	character4.skills.append(heal)
-	character4.skills.append(mass_heal)
-
-	var characters = [character1, character2, character3, character4]
-		
-	battle_data.characters = characters;
+	battle_data.characters = PartyManager.active_party_order;
 	
 	battle_data.background_path = region.background_path
 	battle_data.slot_layout_path = region.slots_layout_path

@@ -27,13 +27,50 @@ func start_battle(battle_data: BattleData):
 	next_turn()
 
 func end_battle():
+	
+	GameManager.game_state.current_mode = GameState.Mode.EXPLORATION
+		
+	await display_victory_screen()
+	
 	if MapManager.current_map:
 		MapManager.current_map.visible = true
 	if MapManager.player:
 		MapManager.player.visible = true
-
-	GameManager.game_state.current_mode = GameState.Mode.EXPLORATION
+		
 	GameManager.enter_exploration()
+	
+func display_victory_screen():
+	var exp = 120
+	var gold = 50
+	var leveled_up: Array[String] = []
+	var loot: Array[InventoryItem] = []
+
+	# Example: fixed loot (in real case, generated per enemy or encounter)
+	loot.append(InventoryItem.new().update({
+		item = InventoryManager._create_item_by_id("potion"),
+		quantity = 2
+	}))
+	loot.append(InventoryItem.new().update({
+		item = InventoryManager._create_item_by_id("bomb"),
+		quantity = 1
+	}))
+
+	for character in data.characters:
+		if character is Character:
+			var before = character.level
+			character.gain_exp(exp)
+			if character.level > before:
+				leveled_up.append(character.name)
+
+	for item in loot:
+		InventoryManager.add(item.item, item.quantity)
+
+	var victory_screen = SceneRegistry.VICTORY_SCREEN.instantiate()
+	add_child(victory_screen)
+	victory_screen.show_results(exp, gold, leveled_up, loot)
+
+	await victory_screen.continue_pressed
+	victory_screen.queue_free()
 
 func get_current_turn_actor():
 	return turn_manager.current_turn.actor
