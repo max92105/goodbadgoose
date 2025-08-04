@@ -1,5 +1,5 @@
-extends Node
 class_name EnemyDatabase
+extends Node
 
 # Central enemy definitions — by ID or name
 const ENEMIES := {

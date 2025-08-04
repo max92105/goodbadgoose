@@ -22,6 +22,7 @@ BattleManager="*res://scripts/battles/battle_manager.gd"
 BattleVFX="*res://scripts/battles/vfxs/battle_vfx.gd"
 SceneRegistry="*res://scripts/registries/scene_registry.gd"
 EncounterManager="*res://scripts/battles/encounters/encounter_manager.gd"
+InventoryManager="*res://scripts/inventories/inventory_manager.gd"
 
 [dotnet]
 

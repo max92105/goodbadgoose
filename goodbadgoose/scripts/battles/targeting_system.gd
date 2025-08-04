@@ -30,12 +30,14 @@ func start_targeting(current_actor, ennemies, characters, _action_type, _action_
 	selected_targets.clear()
 	is_targeting = true
 
-	if action_data is Skill:
-		current_type = action_data.target_type
-	elif action_type == BattleActions.Actions.ATTACK:
+	if action_type == BattleActions.Actions.ATTACK:
 		current_type = TargetTypes.ENEMY
 	elif action_type == BattleActions.Actions.DEFEND:
 		current_type = TargetTypes.SELF
+	elif action_type == BattleActions.Actions.SKILL:
+		current_type = action_data.target_type
+	elif action_type == BattleActions.Actions.ITEM:
+		current_type = action_data.target_type
 	else:
 		current_type = TargetTypes.NONE
 

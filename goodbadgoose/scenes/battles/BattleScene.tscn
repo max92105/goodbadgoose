@@ -23,9 +23,9 @@ expand_mode = 3
 
 [node name="SpriteLayer" type="Node2D" parent="."]
 
-[node name="EnemySlotLayout" type="Node2D" parent="."]
-
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(579, 324)
+
+[node name="EnemySlotLayout" type="Node2D" parent="."]
