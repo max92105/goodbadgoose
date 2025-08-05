@@ -27,13 +27,50 @@ func start_battle(battle_data: BattleData):
 	next_turn()
 
 func end_battle():
+	
+	GameManager.game_state.current_mode = GameState.Mode.EXPLORATION
+		
+	await display_victory_screen()
+	
 	if MapManager.current_map:
 		MapManager.current_map.visible = true
 	if MapManager.player:
 		MapManager.player.visible = true
-
-	GameManager.game_state.current_mode = GameState.Mode.EXPLORATION
+		
 	GameManager.enter_exploration()
+	
+func display_victory_screen():
+	var experience = 120
+	var gold = 50
+	var leveled_up: Array[String] = []
+	var loot: Array[InventoryItem] = []
+
+	# Example: fixed loot (in real case, generated per enemy or encounter)
+	loot.append(InventoryItem.new().update({
+		item = InventoryManager._create_item_by_id("potion"),
+		quantity = 2
+	}))
+	loot.append(InventoryItem.new().update({
+		item = InventoryManager._create_item_by_id("bomb"),
+		quantity = 1
+	}))
+
+	for character in data.characters:
+		if character is Character:
+			var before = character.level
+			character.gain_exp(experience)
+			if character.level > before:
+				leveled_up.append(character.name)
+
+	for item in loot:
+		InventoryManager.add(item.item, item.quantity)
+
+	var victory_screen = SceneRegistry.VICTORY_SCREEN.instantiate()
+	add_child(victory_screen)
+	victory_screen.show_results(experience, gold, leveled_up, loot)
+
+	await victory_screen.continue_pressed
+	victory_screen.queue_free()
 
 func get_current_turn_actor():
 	return turn_manager.current_turn.actor
@@ -109,7 +146,7 @@ func execute_player_action(character : Character, targets : Array, battle_action
 				
 		BattleActions.Actions.ITEM:
 			if param is Item:
-				await use_item(character, param, targets)
+				await use_item(param, targets)
 		_:
 			print("Should Not Happen")
 			
@@ -163,7 +200,7 @@ func use_skill(user: BattleActor, skill: Skill, targets: Array):
 
 	await battle_scene.wait(1)
 	
-func use_item(user: BattleActor, item: Item, targets: Array):
+func use_item(item: Item, targets: Array):
 		
 	if InventoryManager.remove(item):	
 		var color = null;

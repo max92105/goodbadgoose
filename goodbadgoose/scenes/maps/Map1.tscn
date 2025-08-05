@@ -39,7 +39,7 @@ text = "Map 1"
 
 [node name="EncounterRegion" type="Node" parent="."]
 script = ExtResource("2_4oiqb")
-background_path = "res://assets/battles/backgrounds/Forest2.png"
+background_path = "res://assets/battles/backgrounds/Forest3.png"
 slots_layout_path = "res://scenes/battles/layouts/ForestSlotLayout.tscn"
 encounter_pool = Array[ExtResource("3_1lhmh")]([ExtResource("5_1a2pg"), ExtResource("6_pd3xk"), ExtResource("7_ro2cy"), ExtResource("4_80220"), ExtResource("8_pd3xk")])
 min_steps = 30
