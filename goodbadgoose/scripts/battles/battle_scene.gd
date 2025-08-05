@@ -5,6 +5,10 @@ const ENEMY_COLORS := [
 	Color.YELLOW, Color.MAGENTA, Color.CYAN, Color.ORANGE
 ]
 
+@onready var character_panel_container = $CharacterPanelContainer
+@onready var character_panel_scene: PackedScene = preload("res://scenes/battles/CharacterPanel.tscn")
+
+
 var enemy_slots: Array = []
 var player_slots: Array = []
 
@@ -34,7 +38,7 @@ func _load_slot_layout():
 
 	if ResourceLoader.exists(layout_path):
 		var layout_scene = load(layout_path).instantiate()
-		$EnemySlotLayout.add_child(layout_scene)
+		$SpriteLayer.add_child(layout_scene)
 
 		enemy_slots.clear()
 		player_slots.clear()
@@ -87,6 +91,42 @@ func _spawn_characters():
 
 		container.add_child(square)
 		$SpriteLayer.add_child(container)
+
+func update_character_panels(characters: Array):
+	var existing_panels := {}
+	# Index existing panels by character name
+	for panel in character_panel_container.get_children():
+		if panel is CharacterPanel:
+			existing_panels[panel.character_name] = panel
+
+	# Track which characters were updated (for cleanup)
+	var seen_characters := []
+
+	for character in characters:
+		var panel: CharacterPanel = existing_panels.get(character.name)
+
+		if panel == null:
+			panel = character_panel_scene.instantiate() as CharacterPanel
+			if panel == null:
+				push_error("Failed to cast to CharacterPanel!")
+				continue
+			character_panel_container.add_child(panel)
+		else:
+			print("   ~ Updating existing panel for:", character.name)
+
+		panel.character_name = character.name
+		panel.current_hp = character.current_hp
+		panel.max_hp = character.max_hp
+		panel.current_resource = character.current_resource
+		panel.max_resource = character.max_resource
+		panel.update_panel()
+
+		seen_characters.append(character.name)
+
+	# Remove panels for characters no longer in battle
+	for panel in character_panel_container.get_children():
+		if panel is CharacterPanel and not seen_characters.has(panel.character_name):
+			panel.queue_free()
 
 func _spawn_enemies():
 	var used_slots: Array = []

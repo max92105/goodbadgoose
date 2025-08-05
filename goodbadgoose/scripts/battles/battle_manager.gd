@@ -81,6 +81,8 @@ func next_turn():
 	
 	print("[BattleManager] It's now ", actor.name, "’s turn")
 
+	await battle_scene.update_character_panels(data.characters)
+
 	if actor is Character:
 		start_character_turn(actor)	
 	else:
