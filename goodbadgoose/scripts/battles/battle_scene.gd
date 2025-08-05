@@ -93,8 +93,6 @@ func _spawn_characters():
 		$SpriteLayer.add_child(container)
 
 func update_character_panels(characters: Array):
-	print(">>> START update_character_panels")
-
 	var existing_panels := {}
 	# Index existing panels by character name
 	for panel in character_panel_container.get_children():
@@ -108,7 +106,6 @@ func update_character_panels(characters: Array):
 		var panel: CharacterPanel = existing_panels.get(character.name)
 
 		if panel == null:
-			print("   + Creating new panel for:", character.name)
 			panel = character_panel_scene.instantiate() as CharacterPanel
 			if panel == null:
 				push_error("Failed to cast to CharacterPanel!")
@@ -129,10 +126,7 @@ func update_character_panels(characters: Array):
 	# Remove panels for characters no longer in battle
 	for panel in character_panel_container.get_children():
 		if panel is CharacterPanel and not seen_characters.has(panel.character_name):
-			print("   - Removing panel for:", panel.character_name)
 			panel.queue_free()
-
-	print("<<< END update_character_panels")
 
 func _spawn_enemies():
 	var used_slots: Array = []

@@ -44,10 +44,11 @@ layout_mode = 2
 size_flags_vertical = 1
 theme_override_fonts/font = SubResource("SystemFont_25h1b")
 theme_override_font_sizes/font_size = 12
+vertical_alignment = 2
 
 [node name="HpMargin" type="MarginContainer" parent="MainPanel/Margin/VBox"]
 layout_mode = 2
-theme_override_constants/margin_left = 5
+theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 0
 theme_override_constants/margin_bottom = 0
@@ -81,7 +82,7 @@ show_percentage = false
 
 [node name="ResourceMargin" type="MarginContainer" parent="MainPanel/Margin/VBox"]
 layout_mode = 2
-theme_override_constants/margin_left = 10
+theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 0
 theme_override_constants/margin_bottom = 0
