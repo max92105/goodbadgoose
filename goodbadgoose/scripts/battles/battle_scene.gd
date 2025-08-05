@@ -5,7 +5,7 @@ const ENEMY_COLORS := [
 	Color.YELLOW, Color.MAGENTA, Color.CYAN, Color.ORANGE
 ]
 
-@onready var character_panel_container = $CanvasLayer/CharacterPanelContainer
+@onready var character_panel_container = $CharacterPanelContainer
 @onready var character_panel_scene: PackedScene = preload("res://scenes/battles/CharacterPanel.tscn")
 
 
@@ -122,7 +122,6 @@ func update_character_panels(characters: Array):
 		panel.max_hp = character.max_hp
 		panel.current_resource = character.current_resource
 		panel.max_resource = character.max_resource
-		panel.portrait_texture = load("res://PlayerTest.png")
 		panel.update_panel()
 
 		seen_characters.append(character.name)
