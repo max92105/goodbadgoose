@@ -65,6 +65,8 @@ func display_victory_screen():
 	for item in loot:
 		InventoryManager.add(item.item, item.quantity)
 
+	battle_scene.clear_character_panels()
+		
 	var victory_screen = SceneRegistry.VICTORY_SCREEN.instantiate()
 	add_child(victory_screen)
 	victory_screen.show_results(experience, gold, leveled_up, loot)

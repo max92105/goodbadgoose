@@ -1,10 +1,11 @@
 [gd_scene load_steps=6 format=3 uid="uid://ci17j3t0w34de"]
 
-[ext_resource type="Script" uid="uid://770xwxyhiytf" path="res://scripts/battles/character_panel.gd" id="1_25h1b"]
+[ext_resource type="Script" uid="uid://770xwxyhiytf" path="res://scripts/battles/ui/character_panel.gd" id="1_dfcar"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_25h1b"]
 
 [sub_resource type="SystemFont" id="SystemFont_25h1b"]
+subpixel_positioning = 0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rvlw6"]
 bg_color = Color(9.8668e-06, 0.57625, 0.113845, 1)
@@ -20,7 +21,7 @@ offset_right = 150.0
 offset_bottom = 100.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
-script = ExtResource("1_25h1b")
+script = ExtResource("1_dfcar")
 
 [node name="MainPanel" type="PanelContainer" parent="."]
 custom_minimum_size = Vector2(150, 100)

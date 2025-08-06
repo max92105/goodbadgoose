@@ -6,7 +6,7 @@ const ENEMY_COLORS := [
 ]
 
 @onready var character_panel_container = $CharacterPanelContainer
-@onready var character_panel_scene: PackedScene = preload("res://scenes/battles/CharacterPanel.tscn")
+@onready var character_panel_scene: PackedScene = preload("res://scenes/battles/ui/CharacterPanel.tscn")
 
 
 var enemy_slots: Array = []
@@ -127,6 +127,12 @@ func update_character_panels(characters: Array):
 	for panel in character_panel_container.get_children():
 		if panel is CharacterPanel and not seen_characters.has(panel.character_name):
 			panel.queue_free()
+
+func clear_character_panels():
+	for panel in character_panel_container.get_children():
+		if panel is CharacterPanel:
+			character_panel_container.remove_child(panel)
+			panel.free()
 
 func _spawn_enemies():
 	var used_slots: Array = []
