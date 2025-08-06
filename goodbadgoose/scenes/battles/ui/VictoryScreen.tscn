@@ -16,11 +16,11 @@ bg_color = Color(0, 0, 0, 0.392157)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m35lw"]
 
-[sub_resource type="Gradient" id="Gradient_heoe8"]
-colors = PackedColorArray(1, 1, 1, 0.685, 0, 0, 0, 0)
+[sub_resource type="Gradient" id="Gradient_srfro"]
+colors = PackedColorArray(0.796243, 0.796243, 0.796243, 0.685, 0, 0, 0, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_wupd2"]
-gradient = SubResource("Gradient_heoe8")
+gradient = SubResource("Gradient_srfro")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pmy84"]
 
@@ -205,7 +205,7 @@ size_flags_vertical = 3
 size_flags_stretch_ratio = 8.0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_o3q5m")
 
-[node name="LevelUp" type="GridContainer" parent="Main/MainVBox/Content/ContantHBox/LeftPanel/LeftMargin/LeftVBox/LevelInfoPanel"]
+[node name="CharacterIPanelContainer" type="GridContainer" parent="Main/MainVBox/Content/ContantHBox/LeftPanel/LeftMargin/LeftVBox/LevelInfoPanel"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

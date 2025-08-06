@@ -1,28 +1,29 @@
 extends Control
 class_name CharacterPanel
 
-@export var character_name: String = "???"
-@export var current_hp: int = 1
-@export var max_hp: int = 1
-@export var current_resource: int = 1
-@export var max_resource: int = 1
+@onready var name_label: Label = $MainPanel/MainVBox/HeaderPanel/MarginContainer/EXPHBox/CharacterName
+@onready var level_label: Label = $MainPanel/MainVBox/HeaderPanel/MarginContainer/EXPHBox/LevelValue
+@onready var current_xp_label: Label = $MainPanel/MainVBox/Info/InfoVBox/MarginContainer/HBoxContainer/CurrentXPLabel
+@onready var xp_needed_Label: Label = $MainPanel/MainVBox/Info/InfoVBox/MarginContainer/HBoxContainer/XPNeededLabel 
+@onready var xp_progressbar: ProgressBar = $MainPanel/MainVBox/Info/InfoVBox/EXPProgressBar
 
-@onready var name_label = $MainPanel/Margin/VBox/NameLabel
-@onready var hp_bar = $MainPanel/Margin/VBox/HpMargin/HpVBox/HpBar
-@onready var hp_label = $MainPanel/Margin/VBox/HpMargin/HpVBox/HpHBox/HpValue
-@onready var resource_bar = $MainPanel/Margin/VBox/ResourceMargin/ResourceVBox/ResourceBar
-@onready var resource_label = $MainPanel/Margin/VBox/ResourceMargin/ResourceVBox/ResourceHBox/ResourceValue
+var _name: String
+var _level: int
+var _current_xp: int
+var _xp_needed: int
+
+func initialize(name : String, level: int, current_xp: int, xp_needed : int) -> void:
+	_name = name
+	_level = level
+	_current_xp = current_xp
+	_xp_needed = xp_needed
 
 func _ready():
-	print("[CharacterPanel] ready")
-
-func update_panel():
-	name_label.text = character_name
-
-	hp_bar.max_value = max_hp
-	hp_bar.value = current_hp
-	hp_label.text = "%d / %d" % [current_hp, max_hp]
-
-	resource_bar.max_value = max_resource
-	resource_bar.value = current_resource
-	resource_label.text = "%d / %d" % [current_resource, max_resource]
+		name_label.text = _name
+		level_label.text = str(_level)
+		current_xp_label.text =  str(_current_xp)
+		xp_needed_Label.text =  str(_xp_needed)
+		
+		xp_progressbar.min_value = 0
+		xp_progressbar.max_value = _xp_needed
+		xp_progressbar.value = _current_xp

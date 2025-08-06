@@ -1,0 +1,117 @@
+[gd_scene load_steps=6 format=3 uid="uid://ci17j3t0w34de"]
+
+[ext_resource type="Script" uid="uid://770xwxyhiytf" path="res://scripts/battles/ui/character_hud.gd" id="1_ugwqo"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_25h1b"]
+
+[sub_resource type="SystemFont" id="SystemFont_25h1b"]
+subpixel_positioning = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rvlw6"]
+bg_color = Color(9.8668e-06, 0.57625, 0.113845, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_25h1b"]
+bg_color = Color(0.00422294, 0.287735, 0.562717, 1)
+
+[node name="CharacterHUD" type="Control"]
+custom_minimum_size = Vector2(150, 100)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 150.0
+offset_bottom = 100.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_ugwqo")
+
+[node name="MainPanel" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(150, 100)
+layout_mode = 0
+offset_right = 14.0
+offset_bottom = 103.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_25h1b")
+
+[node name="Margin" type="MarginContainer" parent="MainPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBox" type="VBoxContainer" parent="MainPanel/Margin"]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="MainPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_fonts/font = SubResource("SystemFont_25h1b")
+theme_override_font_sizes/font_size = 12
+vertical_alignment = 2
+
+[node name="HpMargin" type="MarginContainer" parent="MainPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="HpVBox" type="VBoxContainer" parent="MainPanel/Margin/VBox/HpMargin"]
+layout_mode = 2
+
+[node name="HpHBox" type="HBoxContainer" parent="MainPanel/Margin/VBox/HpMargin/HpVBox"]
+layout_mode = 2
+
+[node name="HpLabel" type="Label" parent="MainPanel/Margin/VBox/HpMargin/HpVBox/HpHBox"]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 10
+text = "HP"
+vertical_alignment = 2
+
+[node name="HpSpace" type="MarginContainer" parent="MainPanel/Margin/VBox/HpMargin/HpVBox/HpHBox"]
+layout_mode = 2
+theme_override_constants/margin_right = 20
+
+[node name="HpValue" type="Label" parent="MainPanel/Margin/VBox/HpMargin/HpVBox/HpHBox"]
+layout_mode = 2
+
+[node name="HpBar" type="ProgressBar" parent="MainPanel/Margin/VBox/HpMargin/HpVBox"]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_styles/fill = SubResource("StyleBoxFlat_rvlw6")
+fill_mode = 1
+show_percentage = false
+
+[node name="ResourceMargin" type="MarginContainer" parent="MainPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="ResourceVBox" type="VBoxContainer" parent="MainPanel/Margin/VBox/ResourceMargin"]
+layout_mode = 2
+
+[node name="ResourceHBox" type="HBoxContainer" parent="MainPanel/Margin/VBox/ResourceMargin/ResourceVBox"]
+layout_mode = 2
+
+[node name="ResourceLabel" type="Label" parent="MainPanel/Margin/VBox/ResourceMargin/ResourceVBox/ResourceHBox"]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 10
+text = "RE"
+vertical_alignment = 2
+
+[node name="ResourceSpace" type="MarginContainer" parent="MainPanel/Margin/VBox/ResourceMargin/ResourceVBox/ResourceHBox"]
+layout_mode = 2
+theme_override_constants/margin_right = 20
+
+[node name="ResourceValue" type="Label" parent="MainPanel/Margin/VBox/ResourceMargin/ResourceVBox/ResourceHBox"]
+layout_mode = 2
+size_flags_vertical = 1
+
+[node name="ResourceBar" type="ProgressBar" parent="MainPanel/Margin/VBox/ResourceMargin/ResourceVBox"]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_styles/fill = SubResource("StyleBoxFlat_25h1b")
+fill_mode = 1
+show_percentage = false

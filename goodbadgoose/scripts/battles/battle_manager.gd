@@ -69,7 +69,7 @@ func display_victory_screen():
 		
 	var victory_screen = SceneRegistry.VICTORY_SCREEN.instantiate()
 	add_child(victory_screen)
-	victory_screen.show_results(experience, gold, leveled_up, loot)
+	victory_screen.show_results(experience, gold, data.characters, loot)
 
 	await victory_screen.continue_pressed
 	victory_screen.queue_free()

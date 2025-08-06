@@ -1,117 +1,167 @@
-[gd_scene load_steps=6 format=3 uid="uid://ci17j3t0w34de"]
+[gd_scene load_steps=11 format=3 uid="uid://cb5swqx4qt6av"]
 
-[ext_resource type="Script" uid="uid://770xwxyhiytf" path="res://scripts/battles/ui/character_panel.gd" id="1_dfcar"]
+[ext_resource type="Script" uid="uid://bn6a0t4jxwi6c" path="res://scripts/battles/ui/character_panel.gd" id="1_dfcar"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_25h1b"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jrx2j"]
 
-[sub_resource type="SystemFont" id="SystemFont_25h1b"]
-subpixel_positioning = 0
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dfcar"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rvlw6"]
-bg_color = Color(9.8668e-06, 0.57625, 0.113845, 1)
+[sub_resource type="Gradient" id="Gradient_heoe8"]
+colors = PackedColorArray(0.796243, 0.796243, 0.796243, 0.685, 0, 0, 0, 0)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_25h1b"]
-bg_color = Color(0.00422294, 0.287735, 0.562717, 1)
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_dfcar"]
+gradient = SubResource("Gradient_heoe8")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gw6hb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dfcar"]
+bg_color = Color(0.164706, 0.164706, 0.164706, 0.678431)
+
+[sub_resource type="Gradient" id="Gradient_gw6hb"]
+colors = PackedColorArray(0.957224, 0.856058, 0.526995, 1, 0.818473, 0.694188, 0.259381, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_me7di"]
+gradient = SubResource("Gradient_gw6hb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_204ur"]
+texture = SubResource("GradientTexture1D_me7di")
 
 [node name="CharacterPanel" type="Control"]
-custom_minimum_size = Vector2(150, 100)
 layout_mode = 3
-anchors_preset = 0
-offset_right = 150.0
-offset_bottom = 100.0
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_dfcar")
 
-[node name="MainPanel" type="PanelContainer" parent="."]
-custom_minimum_size = Vector2(150, 100)
-layout_mode = 0
-offset_right = 14.0
-offset_bottom = 103.0
-theme_override_styles/panel = SubResource("StyleBoxEmpty_25h1b")
+[node name="MainPanel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_jrx2j")
 
-[node name="Margin" type="MarginContainer" parent="MainPanel"]
+[node name="MainVBox" type="VBoxContainer" parent="MainPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HeaderPanel" type="Panel" parent="MainPanel/MainVBox"]
 layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_dfcar")
+
+[node name="EXPGradient" type="TextureRect" parent="MainPanel/MainVBox/HeaderPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+texture = SubResource("GradientTexture1D_dfcar")
+expand_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="MainPanel/MainVBox/HeaderPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
 theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 5
 
-[node name="VBox" type="VBoxContainer" parent="MainPanel/Margin"]
+[node name="EXPHBox" type="HBoxContainer" parent="MainPanel/MainVBox/HeaderPanel/MarginContainer"]
 layout_mode = 2
 
-[node name="NameLabel" type="Label" parent="MainPanel/Margin/VBox"]
+[node name="CharacterName" type="Label" parent="MainPanel/MainVBox/HeaderPanel/MarginContainer/EXPHBox"]
 layout_mode = 2
-size_flags_vertical = 1
-theme_override_fonts/font = SubResource("SystemFont_25h1b")
+size_flags_horizontal = 2
+theme_override_font_sizes/font_size = 18
+text = "Name"
+
+[node name="LevelLabel" type="Label" parent="MainPanel/MainVBox/HeaderPanel/MarginContainer/EXPHBox"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 14
+text = "Lv."
+
+[node name="LevelValue" type="Label" parent="MainPanel/MainVBox/HeaderPanel/MarginContainer/EXPHBox"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 14
+text = "0"
+
+[node name="Info" type="Panel" parent="MainPanel/MainVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 6.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_gw6hb")
+
+[node name="InfoVBox" type="VBoxContainer" parent="MainPanel/MainVBox/Info"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="MainPanel/MainVBox/Info/InfoVBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_right = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainPanel/MainVBox/Info/InfoVBox/MarginContainer"]
+layout_mode = 2
+
+[node name="EXPLabel" type="Label" parent="MainPanel/MainVBox/Info/InfoVBox/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 14
+text = "EXP"
+vertical_alignment = 2
+
+[node name="CurrentXPLabel" type="Label" parent="MainPanel/MainVBox/Info/InfoVBox/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 14
+text = "0"
+vertical_alignment = 2
+
+[node name="SlashLabel" type="Label" parent="MainPanel/MainVBox/Info/InfoVBox/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 8
 theme_override_font_sizes/font_size = 12
+text = "/"
 vertical_alignment = 2
 
-[node name="HpMargin" type="MarginContainer" parent="MainPanel/Margin/VBox"]
+[node name="XPNeededLabel" type="Label" parent="MainPanel/MainVBox/Info/InfoVBox/MarginContainer/HBoxContainer"]
 layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 0
-theme_override_constants/margin_right = 0
-theme_override_constants/margin_bottom = 0
-
-[node name="HpVBox" type="VBoxContainer" parent="MainPanel/Margin/VBox/HpMargin"]
-layout_mode = 2
-
-[node name="HpHBox" type="HBoxContainer" parent="MainPanel/Margin/VBox/HpMargin/HpVBox"]
-layout_mode = 2
-
-[node name="HpLabel" type="Label" parent="MainPanel/Margin/VBox/HpMargin/HpVBox/HpHBox"]
-layout_mode = 2
-size_flags_vertical = 1
-theme_override_font_sizes/font_size = 10
-text = "HP"
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.593134, 0.593134, 0.593134, 1)
+theme_override_font_sizes/font_size = 12
+text = "0"
 vertical_alignment = 2
 
-[node name="HpSpace" type="MarginContainer" parent="MainPanel/Margin/VBox/HpMargin/HpVBox/HpHBox"]
+[node name="EXPProgressBar" type="ProgressBar" parent="MainPanel/MainVBox/Info/InfoVBox"]
+custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
-theme_override_constants/margin_right = 20
-
-[node name="HpValue" type="Label" parent="MainPanel/Margin/VBox/HpMargin/HpVBox/HpHBox"]
-layout_mode = 2
-
-[node name="HpBar" type="ProgressBar" parent="MainPanel/Margin/VBox/HpMargin/HpVBox"]
-layout_mode = 2
-size_flags_vertical = 1
-theme_override_styles/fill = SubResource("StyleBoxFlat_rvlw6")
-fill_mode = 1
-show_percentage = false
-
-[node name="ResourceMargin" type="MarginContainer" parent="MainPanel/Margin/VBox"]
-layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 0
-theme_override_constants/margin_right = 0
-theme_override_constants/margin_bottom = 0
-
-[node name="ResourceVBox" type="VBoxContainer" parent="MainPanel/Margin/VBox/ResourceMargin"]
-layout_mode = 2
-
-[node name="ResourceHBox" type="HBoxContainer" parent="MainPanel/Margin/VBox/ResourceMargin/ResourceVBox"]
-layout_mode = 2
-
-[node name="ResourceLabel" type="Label" parent="MainPanel/Margin/VBox/ResourceMargin/ResourceVBox/ResourceHBox"]
-layout_mode = 2
-size_flags_vertical = 1
-theme_override_font_sizes/font_size = 10
-text = "RE"
-vertical_alignment = 2
-
-[node name="ResourceSpace" type="MarginContainer" parent="MainPanel/Margin/VBox/ResourceMargin/ResourceVBox/ResourceHBox"]
-layout_mode = 2
-theme_override_constants/margin_right = 20
-
-[node name="ResourceValue" type="Label" parent="MainPanel/Margin/VBox/ResourceMargin/ResourceVBox/ResourceHBox"]
-layout_mode = 2
-size_flags_vertical = 1
-
-[node name="ResourceBar" type="ProgressBar" parent="MainPanel/Margin/VBox/ResourceMargin/ResourceVBox"]
-layout_mode = 2
-size_flags_vertical = 1
-theme_override_styles/fill = SubResource("StyleBoxFlat_25h1b")
-fill_mode = 1
+theme_override_styles/background = SubResource("StyleBoxFlat_dfcar")
+theme_override_styles/fill = SubResource("StyleBoxTexture_204ur")
 show_percentage = false
