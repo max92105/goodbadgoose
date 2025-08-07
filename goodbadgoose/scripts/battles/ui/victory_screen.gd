@@ -14,26 +14,24 @@ var character_panel_scene := preload("res://scenes/battles/ui/CharacterPanel.tsc
 func _ready():
 	continue_button.pressed.connect(func(): continue_pressed.emit())
 
-func show_results(exp: int, gold: int, characters: Array[Character], loot: Array[InventoryItem]):
-	exp_label.text = str(exp)
-	gold_label.text = str(gold)
+func show_results(battle_reward : BattleReward, characters: Array):
+	gold_label.text = str(battle_reward.gold)
+	exp_label.text = str(battle_reward.experience)
+
+	var exp_gain_per_character = battle_reward.experience / characters.size()
 	
 	for character in characters:
-		var character_panel = character_panel_scene.instantiate()
-		character_panel.initialize(character.name, character.level, character.current_experience, character.experience_to_next_level)
-		character_panel_container.add_child(character_panel)
+		var panel := character_panel_scene.instantiate()
+		panel.initialize(character)
 
-	# Clear old loot (optional)
-	for child in loot_container.get_children():
-		child.queue_free()
-
-	# Loot display using custom rows
-	if loot.size() > 0:
-		for entry in loot:
+		character_panel_container.add_child(panel)	
+		panel.animate_experience_gain(exp_gain_per_character)
+		
+	if battle_reward.loot.size() > 0:
+		for entry in battle_reward.loot:
 			var row = item_looted_row_scene.instantiate()
 			row.initialize(entry.item.name, entry.quantity)
-			loot_container.add_child(row)
-			
+			loot_container.add_child(row)			
 	else:
 		var label = Label.new()
 		label.text = "No loot"

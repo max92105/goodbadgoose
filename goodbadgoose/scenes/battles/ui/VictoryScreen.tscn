@@ -41,7 +41,7 @@ border_blend = true
 shadow_color = Color(0.438729, 0.39153, 0.434967, 0.6)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_srfro"]
-bg_color = Color(0, 0, 0, 0.392157)
+bg_color = Color(0, 0, 0, 1)
 
 [node name="VictoryScreen" type="CanvasLayer"]
 script = ExtResource("1_o3q5m")
@@ -81,7 +81,7 @@ vertical_alignment = 2
 [node name="Content" type="Panel" parent="Main/MainVBox"]
 layout_mode = 2
 size_flags_vertical = 3
-size_flags_stretch_ratio = 3.0
+size_flags_stretch_ratio = 5.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_4f5w8")
 
 [node name="ContantHBox" type="HBoxContainer" parent="Main/MainVBox/Content"]
@@ -280,10 +280,16 @@ theme_override_constants/margin_right = 20
 [node name="Loot" type="VBoxContainer" parent="Main/MainVBox/Content/ContantHBox/RightPanel/MarginContainer/VBoxContainer/LootPanel/MarginContainer"]
 layout_mode = 2
 
+[node name="Space" type="Panel" parent="Main/MainVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+theme_override_styles/panel = SubResource("StyleBoxEmpty_krql1")
+
 [node name="Footer" type="Panel" parent="Main/MainVBox"]
 layout_mode = 2
 size_flags_vertical = 3
-size_flags_stretch_ratio = 0.25
+size_flags_stretch_ratio = 0.5
 theme_override_styles/panel = SubResource("StyleBoxFlat_srfro")
 
 [node name="Continue" type="Button" parent="Main/MainVBox/Footer"]
