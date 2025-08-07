@@ -6,8 +6,7 @@ const ENEMY_COLORS := [
 ]
 
 @onready var character_hud_container = $CharacterHUDContainer
-@onready var character_hud_scene: PackedScene = preload("res://scenes/battles/ui/CharacterHUD.tscn")
-
+@onready var sprite_layer: Node2D = $SpriteLayer
 
 var enemy_slots: Array = []
 var player_slots: Array = []
@@ -16,6 +15,9 @@ var command_menu: CommandMenu
 
 func _ready():
 	print("[BattleScene] Starting battle")
+	
+	print("🧾 FINAL TREE STATE:")
+	print_tree_pretty()
 	
 	$Camera2D.make_current()
 	
@@ -38,7 +40,7 @@ func _load_slot_layout():
 
 	if ResourceLoader.exists(layout_path):
 		var layout_scene = load(layout_path).instantiate()
-		$SpriteLayer.add_child(layout_scene)
+		sprite_layer.add_child(layout_scene)
 
 		enemy_slots.clear()
 		player_slots.clear()
@@ -54,43 +56,20 @@ func _load_slot_layout():
 func _spawn_characters():
 	for i in range(min(player_slots.size(), BattleManager.data.characters.size())):
 		var actor: Character = BattleManager.data.characters[i]
-		
 		var container := Node2D.new()
 		container.position = player_slots[i].global_position
 		container.set_meta("battle_actor", actor)
 
-		var square := ColorRect.new()
-		square.color = Color(1, 0.3, 0.3)
-		square.size = Vector2(32, 32)
-		square.position = Vector2.ZERO
-		square.mouse_filter = Control.MOUSE_FILTER_PASS
+		# Instantiate the character's sprite scene
+		var character_sprite: Node2D = actor.battle_sprite_scene.instantiate()
+		character_sprite.call("set_actor", actor)
+		character_sprite.name = "CharacterSprite"
+		container.add_child(character_sprite)
 
-		var glow := ColorRect.new()
-		glow.size = square.size + Vector2(8, 8)
-		glow.position = Vector2(-4, -4)
-		glow.color = Color(1, 1, 0, 0.4)
-		glow.visible = false
-		glow.name = "Glow"
-		container.add_child(glow)
-		container.move_child(glow, 0)
-
-		square.gui_input.connect(func(event):
-			if BattleManager.targeting_system.is_targeting:
-				if event is InputEventMouseButton and event.pressed:
-					_on_ally_clicked(actor)
-				elif event is InputEventMouseMotion:
-					_show_glow(container)
-			else:
-				_hide_glow(container)
-		)
-
-		square.mouse_exited.connect(func():
-			if BattleManager.targeting_system.is_targeting:
-				_hide_glow(container)
-		)
-
-		container.add_child(square)
-		$SpriteLayer.add_child(container)
+		# Hook targeting behavior
+		character_sprite.call("set_actor", actor)
+		
+		sprite_layer.add_child(container)
 
 func update_character_panels(characters: Array):
 	var existing_panels := {}
@@ -106,7 +85,7 @@ func update_character_panels(characters: Array):
 		var panel: CharacterHUD = existing_panels.get(character.name)
 
 		if panel == null:
-			panel = character_hud_scene.instantiate() as CharacterHUD
+			panel = SceneRegistry.CHARACTER_HUD_SCENE.instantiate() as CharacterHUD
 			if panel == null:
 				push_error("Failed to cast to CharacterHUD!")
 				continue
@@ -144,7 +123,7 @@ func _spawn_enemies():
 			continue
 
 		var container := _create_enemy_sprite(enemy, slot, ENEMY_COLORS[i % ENEMY_COLORS.size()])
-		$SpriteLayer.add_child(container)
+		sprite_layer.add_child(container)
 		used_slots.append(slot)
 
 func _find_compatible_slot(enemy: Enemy, used_slots: Array) -> Node2D:
@@ -158,47 +137,26 @@ func _create_enemy_sprite(enemy: Enemy, slot: Node2D, color: Color) -> Node2D:
 	container.position = slot.global_position
 	container.set_meta("battle_actor", enemy)
 
-	var square := ColorRect.new()
-	square.color = color
-	square.size = Vector2(32 * enemy.size, 32 * enemy.size)
-	square.position = Vector2.ZERO
-	square.mouse_filter = Control.MOUSE_FILTER_PASS
+	var scene_path = "res://scenes/actors/EnemySprite.tscn"
+	print("Trying to preload:", scene_path)
 
-	var name_label := Label.new()
-	name_label.text = enemy.name
-	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	name_label.size = square.size
-	square.add_child(name_label)
+	if not ResourceLoader.exists(scene_path):
+		print("❌ Resource does NOT exist")
+	else:
+		var enemy_sprite = SceneRegistry.ENEMY_SPRITE_SCENE.instantiate()
+		print("✅ EnemySprite instantiated")
 
-	var glow := ColorRect.new()
-	glow.size = square.size + Vector2(8, 8)
-	glow.position = Vector2(-4, -4)
-	glow.color = Color(1, 1, 0, 0.4)
-	glow.visible = false
-	glow.name = "Glow"
-	container.add_child(glow)
-	container.move_child(glow, 0)
+		enemy_sprite.set_enemy(enemy)
+		container.add_child(enemy_sprite)
+		sprite_layer.add_child(container)
 
-	square.gui_input.connect(func(event):
-		if BattleManager.targeting_system.is_targeting:
-			if event is InputEventMouseButton and event.pressed:
-				_on_enemy_clicked(enemy)
-			elif event is InputEventMouseMotion:
-				_show_glow(container)
-		else:
-			_hide_glow(container)
-	)
-	square.mouse_exited.connect(func(): if BattleManager.targeting_system.is_targeting: _hide_glow(container))
+		print("✅ Added to scene tree:", container.name)
 
-	container.add_child(square)
+	print("🔁 Returning container")
 	return container
 
-func _show_glow(node): node.get_node("Glow").visible = true
-func _hide_glow(node): node.get_node("Glow").visible = false
-
 func _find_sprite_for_actor(actor: BattleActor) -> Node:
-	for node in $SpriteLayer.get_children():
+	for node in sprite_layer.get_children():
 		if node.has_meta("battle_actor") and node.get_meta("battle_actor") == actor:
 			return node
 	return null

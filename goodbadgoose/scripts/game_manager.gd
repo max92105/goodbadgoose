@@ -1,12 +1,13 @@
 extends Node
 
 @onready var game_state := GameState.new()
-@onready var game_menu := preload("res://scenes/menus/GameMenu.tscn").instantiate()
+@onready var game_menu := SceneRegistry.GAME_MENU.instantiate()
 
 var current_ui_scene: Node = null
 
 func _ready():
 	randomize()
+	
 	add_child(game_state)
 	add_child(game_menu)
 	game_menu.visible = false

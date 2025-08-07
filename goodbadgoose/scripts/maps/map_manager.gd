@@ -5,8 +5,6 @@ var player: Node = null
 
 var current_region: EncounterRegion = null
 
-@export var player_scene: PackedScene = preload("res://scenes/Player.tscn")
-
 func _ready():
 	print("[MapManager] Ready")
 
@@ -62,7 +60,7 @@ func _reactivate_map_triggers():
 
 func prepare_player():
 	if player == null:
-		player = player_scene.instantiate()
+		player = SceneRegistry.PLAYER_SCENE.instantiate()
 		GameManager.get_main_root().add_child(player)
 		EncounterManager.bind_player_signals(player)
 
