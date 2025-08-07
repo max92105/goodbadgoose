@@ -1,5 +1,5 @@
 extends Control
-class_name CharacterPanel
+class_name CharacterHUD
 
 @export var character_name: String = "???"
 @export var current_hp: int = 1

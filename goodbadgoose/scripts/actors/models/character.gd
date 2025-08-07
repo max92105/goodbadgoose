@@ -23,4 +23,4 @@ func _on_level_up():
 	current_resource = max_resource
 	
 func _update_experience_threshold():
-	experience_to_next_level = int(100 * pow(1.1, level - 1))  
+	experience_to_next_level = RewardSystem.get_experience_to_next_level(level)

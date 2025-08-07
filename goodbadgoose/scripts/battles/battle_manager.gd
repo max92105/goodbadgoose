@@ -27,11 +27,14 @@ func start_battle(battle_data: BattleData):
 	next_turn()
 
 func end_battle():
+	var battle_reward = RewardSystem.generate_rewards(data.enemies)
 	
+	await display_victory_screen(battle_reward)
+	
+	RewardSystem.apply_rewards(battle_reward, data.characters)
+
 	GameManager.game_state.current_mode = GameState.Mode.EXPLORATION
 		
-	await display_victory_screen()
-	
 	if MapManager.current_map:
 		MapManager.current_map.visible = true
 	if MapManager.player:
@@ -39,36 +42,14 @@ func end_battle():
 		
 	GameManager.enter_exploration()
 	
-func display_victory_screen():
-	var experience = 120
-	var gold = 50
-	var leveled_up: Array[String] = []
-	var loot: Array[InventoryItem] = []
+func display_victory_screen(battle_reward : BattleReward):
 
-	# Example: fixed loot (in real case, generated per enemy or encounter)
-	loot.append(InventoryItem.new().update({
-		item = InventoryManager._create_item_by_id("potion"),
-		quantity = 2
-	}))
-	loot.append(InventoryItem.new().update({
-		item = InventoryManager._create_item_by_id("bomb"),
-		quantity = 1
-	}))
-
-	for character in data.characters:
-		if character is Character:
-			var before = character.level
-			character.gain_exp(experience)
-			if character.level > before:
-				leveled_up.append(character.name)
-
-	for item in loot:
-		InventoryManager.add(item.item, item.quantity)
-
+	battle_scene.clear_character_panels()
+		
 	var victory_screen = SceneRegistry.VICTORY_SCREEN.instantiate()
 	add_child(victory_screen)
-	victory_screen.show_results(experience, gold, leveled_up, loot)
-
+	victory_screen.show_results(battle_reward, data.characters)	
+	
 	await victory_screen.continue_pressed
 	victory_screen.queue_free()
 

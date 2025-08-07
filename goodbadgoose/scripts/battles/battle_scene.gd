@@ -5,8 +5,8 @@ const ENEMY_COLORS := [
 	Color.YELLOW, Color.MAGENTA, Color.CYAN, Color.ORANGE
 ]
 
-@onready var character_panel_container = $CharacterPanelContainer
-@onready var character_panel_scene: PackedScene = preload("res://scenes/battles/CharacterPanel.tscn")
+@onready var character_hud_container = $CharacterHUDContainer
+@onready var character_hud_scene: PackedScene = preload("res://scenes/battles/ui/CharacterHUD.tscn")
 
 
 var enemy_slots: Array = []
@@ -95,22 +95,22 @@ func _spawn_characters():
 func update_character_panels(characters: Array):
 	var existing_panels := {}
 	# Index existing panels by character name
-	for panel in character_panel_container.get_children():
-		if panel is CharacterPanel:
+	for panel in character_hud_container.get_children():
+		if panel is CharacterHUD:
 			existing_panels[panel.character_name] = panel
 
 	# Track which characters were updated (for cleanup)
 	var seen_characters := []
 
 	for character in characters:
-		var panel: CharacterPanel = existing_panels.get(character.name)
+		var panel: CharacterHUD = existing_panels.get(character.name)
 
 		if panel == null:
-			panel = character_panel_scene.instantiate() as CharacterPanel
+			panel = character_hud_scene.instantiate() as CharacterHUD
 			if panel == null:
-				push_error("Failed to cast to CharacterPanel!")
+				push_error("Failed to cast to CharacterHUD!")
 				continue
-			character_panel_container.add_child(panel)
+			character_hud_container.add_child(panel)
 		else:
 			print("   ~ Updating existing panel for:", character.name)
 
@@ -124,9 +124,15 @@ func update_character_panels(characters: Array):
 		seen_characters.append(character.name)
 
 	# Remove panels for characters no longer in battle
-	for panel in character_panel_container.get_children():
-		if panel is CharacterPanel and not seen_characters.has(panel.character_name):
+	for panel in character_hud_container.get_children():
+		if panel is CharacterHUD and not seen_characters.has(panel.character_name):
 			panel.queue_free()
+
+func clear_character_panels():
+	for panel in character_hud_container.get_children():
+		if panel is CharacterHUD:
+			character_hud_container.remove_child(panel)
+			panel.free()
 
 func _spawn_enemies():
 	var used_slots: Array = []
