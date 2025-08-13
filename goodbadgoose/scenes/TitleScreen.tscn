@@ -12,7 +12,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_qyuap")
-target_map_Path = "res://scenes/maps/Map1.tscn"
 
 [node name="TitleLabel" type="Label" parent="."]
 layout_mode = 1
@@ -27,7 +26,7 @@ text = "My JRPG"
 label_settings = SubResource("LabelSettings_qyuap")
 horizontal_alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="MenuOptions" type="VBoxContainer" parent="."]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -41,6 +40,10 @@ offset_bottom = 33.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TestMapTransitionButton" type="Button" parent="VBoxContainer"]
+[node name="TestMapTransitionButton" type="Button" parent="MenuOptions"]
 layout_mode = 2
 text = "Start Test Map Transition"
+
+[node name="Sandbox" type="Button" parent="MenuOptions"]
+layout_mode = 2
+text = "Sandbox"
