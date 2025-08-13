@@ -16,8 +16,8 @@ func enter_new_map(target_map_scene_path: String, spawn_point_name: String):
 	
 	_cleanup_current_map()
 	current_map = load(target_map_scene_path).instantiate()
-	GameManager.get_main_root().add_child(current_map)
-
+	GameManager.add_child_to_root(current_map)
+	print(current_map.get_tree())  
 	_setup_region()
 	_setup_player_at_spawn(spawn_point_name)
 
@@ -49,6 +49,7 @@ func _setup_player_return():
 	reset_encounter_counter()
 
 func _disable_map_triggers():
+	print(current_map)
 	for trigger in current_map.get_tree().get_nodes_in_group("map_transitions"):
 		trigger.disable()
 
@@ -61,7 +62,7 @@ func _reactivate_map_triggers():
 func prepare_player():
 	if player == null:
 		player = SceneRegistry.PLAYER_SCENE.instantiate()
-		GameManager.get_main_root().add_child(player)
+		GameManager.add_child_to_root(player)
 		EncounterManager.bind_player_signals(player)
 
 func get_player_position() -> Vector2:

@@ -1,5 +1,4 @@
 extends Node
-
 @onready var game_state := GameState.new()
 @onready var game_menu := SceneRegistry.GAME_MENU.instantiate()
 
@@ -7,10 +6,10 @@ var current_ui_scene: Node = null
 
 func _ready():
 	randomize()
-	
+
 	add_child(game_state)
 	add_child(game_menu)
-	game_menu.visible = false
+	game_menu.visible = false	
 
 	change_ui_scene(SceneRegistry.TITLE_SCREEN)
 
@@ -35,9 +34,10 @@ func unload_current_scene():
 		remove_child(current_ui_scene)
 		current_ui_scene.queue_free()
 		current_ui_scene = null
-		
-func get_main_root() -> Node:
-	return get_tree().get_root().get_node("Main")
+	
+func add_child_to_root(node :Node):
+	var root = get_tree().get_root()
+	root.add_child(node)
 	
 func _process(_delta):
 	if Input.is_action_just_pressed("ui_cancel"):
