@@ -8,21 +8,21 @@ var targeting_system: TargetingSystem
 
 func register_battle_scene(scene: Node):
 	battle_scene = scene
+	
+func initialize(battle_data: BattleData):
+		data = battle_data
+		
+		turn_manager = TurnManager.create(data.characters + data.enemies)
+		targeting_system = TargetingSystem.new()
+		targeting_system.target_confirmed.connect(_on_targets_selected)
 
-func start_battle(battle_data: BattleData):
+func start():
 	if MapManager.current_map:
 		MapManager.current_map.visible = false
 	if MapManager.player:
 		MapManager.player.visible = false
 
 	GameManager.game_state.current_mode = GameState.Mode.BATTLE
-
-	data = battle_data
-	turn_manager = TurnManager.create(data.characters + data.enemies)
-	targeting_system = TargetingSystem.new()
-	targeting_system.target_confirmed.connect(_on_targets_selected)
-	
-	await GameManager.change_ui_scene(SceneRegistry.BATTLE_SCREEN)
 	
 	next_turn()
 

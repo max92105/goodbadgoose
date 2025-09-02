@@ -22,6 +22,7 @@ func _ready():
 	$Camera2D.make_current()
 	
 	await BattleManager.register_battle_scene(self)
+	await BattleManager.start()
 	
 	set_process_unhandled_input(true)
 

@@ -8,7 +8,8 @@ func _ready():
 	randomize()
 
 	add_child(game_state)
-	add_child(game_menu)
+	add_child_to_main(game_menu)
+	
 	game_menu.visible = false	
 
 	change_ui_scene(SceneRegistry.TITLE_SCREEN)
@@ -35,8 +36,8 @@ func unload_current_scene():
 		current_ui_scene.queue_free()
 		current_ui_scene = null
 	
-func add_child_to_root(node :Node):
-	var root = get_tree().get_root()
+func add_child_to_main(node :Node):
+	var root = get_tree().get_root().get_node("Main")
 	root.add_child(node)
 	
 func _process(_delta):

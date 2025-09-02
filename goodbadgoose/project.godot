@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="GoodbadGoose"
-run/main_scene="uid://de6yk6u380ryu"
+run/main_scene="uid://bnqvm7c3dir08"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 
 [autoload]
