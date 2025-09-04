@@ -1,13 +1,17 @@
+class_name CharacterSprite
 extends Node2D
+
+signal clicked(enemy)
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var glow: ColorRect = $Glow
 @onready var area: Area2D = $Area2D
 
-var actor: Character
+var _character: Character
+var _targetable: bool = false
 
-func set_actor(character: Character):
-	actor = character
+func set_character(character: Character):
+	_character = character
 
 func _ready():
 	area.input_event.connect(_on_input_event)
@@ -15,19 +19,30 @@ func _ready():
 	area.mouse_exited.connect(_on_mouse_exited)
 
 func _on_input_event(viewport, event, shape_idx):
-	if BattleManager.targeting_system.is_targeting and event is InputEventMouseButton and event.pressed:
-		BattleManager.battle_scene._on_ally_clicked(actor)
+	if not _targetable:
+		return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		clicked.emit(_character)
 
-func _on_mouse_entered():
-	if BattleManager.targeting_system.is_targeting:
+func set_targetable(enabled: bool) -> void:
+	_targetable = enabled
+	if area:
+		area.input_pickable = enabled
+	if glow and not enabled:
+		glow.visible = false
+
+func _on_mouse_entered() -> void:
+	if _targetable:
 		show_glow()
 
-func _on_mouse_exited():
-	if BattleManager.targeting_system.is_targeting:
+func _on_mouse_exited() -> void:
+	if _targetable:
 		hide_glow()
 
-func show_glow():
-	glow.visible = true
+func show_glow() -> void:
+	if glow:
+		glow.visible = true
 
-func hide_glow():
-	glow.visible = false
+func hide_glow() -> void:
+	if glow:
+		glow.visible = false

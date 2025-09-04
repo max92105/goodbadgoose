@@ -1,50 +1,48 @@
+class_name EnemySprite
 extends Node2D
 
-var enemy: Enemy = null
+@onready var sprite: Sprite2D = $Sprite2D
+@onready var glow: ColorRect = $Glow
+@onready var area: Area2D = $Area2D
 
-var sprite: Sprite2D
-var glow: ColorRect
-var area: Area2D
+signal clicked(enemy)
 
-func set_enemy(e: Enemy):
-	enemy = e
+var _enemy: Enemy = null
+var _targetable: bool = false
+
+func set_enemy(enemy: Enemy):
+	_enemy = enemy
 
 func _ready():
-	sprite = get_node("Sprite2D")
-	glow = get_node("Glow")
-	area = get_node("Area2D")
-
-	print("✅ EnemySprite _ready() running")
-#
-	if not area:
-		print("❌ Area2D node not found!")
-	else:
-		print("✅ Area2D found, connecting signals...")
-		area.input_event.connect(_on_input_event)
-		area.mouse_entered.connect(_on_mouse_entered)
-		area.mouse_exited.connect(_on_mouse_exited)
-
-	if not glow:
-		print("❌ Glow node not found!")
-	else:
-		print("✅ Glow node found")
+	area.input_event.connect(_on_input_event)
+	area.mouse_entered.connect(_on_mouse_entered)
+	area.mouse_exited.connect(_on_mouse_exited)
 #
 func _on_input_event(viewport, event, shape_idx):
-	if event is InputEventMouseButton and event.pressed:
-		print("🟢 Enemy clicked:", enemy.name)
+	if not _targetable:
+		return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		clicked.emit(_enemy)
 
-func _on_mouse_entered():
-	if BattleManager.targeting_system.is_targeting:
+func set_targetable(enabled: bool) -> void:
+	_targetable = enabled
+	if area:
+		area.input_pickable = enabled
+	if glow and not enabled:
+		glow.visible = false
+
+func _on_mouse_entered() -> void:
+	if _targetable:
 		show_glow()
 
-func _on_mouse_exited():
-	if BattleManager.targeting_system.is_targeting:
+func _on_mouse_exited() -> void:
+	if _targetable:
 		hide_glow()
-#
-func show_glow():
+
+func show_glow() -> void:
 	if glow:
 		glow.visible = true
-#
-func hide_glow():
+
+func hide_glow() -> void:
 	if glow:
 		glow.visible = false

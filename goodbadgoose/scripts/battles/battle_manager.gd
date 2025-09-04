@@ -133,7 +133,7 @@ func execute_player_action(character : Character, targets : Array, battle_action
 		_:
 			print("Should Not Happen")
 			
-func execute_enemy_action(enemy : Enemy, targets : Array, battle_action : BattleActions.Actions, param = null):
+func execute_enemy_action(enemy : Enemy, targets : Array, battle_action : BattleActions.Actions):
 	match battle_action:
 		BattleActions.Actions.ATTACK:
 			if targets.size() > 0:

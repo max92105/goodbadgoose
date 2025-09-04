@@ -3,6 +3,8 @@ class_name TargetingSystem
 extends Node
 
 signal target_confirmed(targets: Array)
+signal targeting_started(type)
+signal targeting_canceled
 
 enum TargetTypes {
 	NONE,
@@ -24,12 +26,14 @@ var action_type = null
 var action_data = null
 
 func start_targeting(current_actor, ennemies, characters, _action_type, _action_data = null):
+	emit_signal("targeting_started", current_type)
+	is_targeting = true
+	
 	actor = current_actor
 	action_type = _action_type
 	action_data = _action_data
 	selected_targets.clear()
-	is_targeting = true
-
+	
 	if action_type == BattleActions.Actions.ATTACK:
 		current_type = TargetTypes.ENEMY
 	elif action_type == BattleActions.Actions.DEFEND:
@@ -98,3 +102,4 @@ func cancel():
 	actor = null
 	action_type = null
 	action_data = null
+	emit_signal("targeting_canceled")

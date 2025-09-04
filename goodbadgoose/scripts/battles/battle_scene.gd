@@ -1,10 +1,5 @@
 extends Control
 
-const ENEMY_COLORS := [
-	Color.RED, Color.GREEN, Color.BLUE,
-	Color.YELLOW, Color.MAGENTA, Color.CYAN, Color.ORANGE
-]
-
 @onready var character_hud_container = $CharacterHUDContainer
 @onready var sprite_layer: Node2D = $SpriteLayer
 
@@ -22,7 +17,15 @@ func _ready():
 	$Camera2D.make_current()
 	
 	await BattleManager.register_battle_scene(self)
-	await BattleManager.start()
+
+	BattleManager.targeting_system.targeting_started.connect(func(_type):
+		_enter_targeting_ui()
+	)
+	BattleManager.targeting_system.targeting_canceled.connect(func():
+		_exit_targeting_ui()
+	)
+	
+	BattleManager.start()
 	
 	set_process_unhandled_input(true)
 
@@ -63,12 +66,11 @@ func _spawn_characters():
 
 		# Instantiate the character's sprite scene
 		var character_sprite: Node2D = actor.battle_sprite_scene.instantiate()
-		character_sprite.call("set_actor", actor)
+		character_sprite.call("set_character", actor)
+		character_sprite.add_to_group("battle_actor_sprites")
+		character_sprite.clicked.connect(_on_ally_clicked)
 		character_sprite.name = "CharacterSprite"
 		container.add_child(character_sprite)
-
-		# Hook targeting behavior
-		character_sprite.call("set_actor", actor)
 		
 		sprite_layer.add_child(container)
 
@@ -123,8 +125,9 @@ func _spawn_enemies():
 			print("No available slot for enemy", enemy.name)
 			continue
 
-		var container := _create_enemy_sprite(enemy, slot, ENEMY_COLORS[i % ENEMY_COLORS.size()])
+		var container := _create_enemy_sprite(enemy, slot)
 		sprite_layer.add_child(container)
+		container.position = sprite_layer.to_local(slot.global_position)
 		used_slots.append(slot)
 
 func _find_compatible_slot(enemy: Enemy, used_slots: Array) -> Node2D:
@@ -133,27 +136,18 @@ func _find_compatible_slot(enemy: Enemy, used_slots: Array) -> Node2D:
 			return enemy_slot
 	return null
 
-func _create_enemy_sprite(enemy: Enemy, slot: Node2D, color: Color) -> Node2D:
+func _create_enemy_sprite(enemy: Enemy, slot: Node2D) -> Node2D:
 	var container := Node2D.new()
 	container.position = slot.global_position
 	container.set_meta("battle_actor", enemy)
+	
+	var enemy_sprite = SceneRegistry.ENEMY_SPRITE_SCENE.instantiate()
+	enemy_sprite.set_enemy(enemy)
+	enemy_sprite.add_to_group("battle_actor_sprites")
+	enemy_sprite.set_targetable(false)
+	enemy_sprite.clicked.connect(_on_enemy_clicked)
+	container.add_child(enemy_sprite)
 
-	var scene_path = "res://scenes/actors/EnemySprite.tscn"
-	print("Trying to preload:", scene_path)
-
-	if not ResourceLoader.exists(scene_path):
-		print("❌ Resource does NOT exist")
-	else:
-		var enemy_sprite = SceneRegistry.ENEMY_SPRITE_SCENE.instantiate()
-		print("✅ EnemySprite instantiated")
-
-		enemy_sprite.set_enemy(enemy)
-		container.add_child(enemy_sprite)
-		sprite_layer.add_child(container)
-
-		print("✅ Added to scene tree:", container.name)
-
-	print("🔁 Returning container")
 	return container
 
 func _find_sprite_for_actor(actor: BattleActor) -> Node:
@@ -217,11 +211,25 @@ func _unhandled_input(event):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
 		if BattleManager.targeting_system.is_targeting:
 			BattleManager.cancel_targeting()
+			
+func _enter_targeting_ui():
+	for enemy_sprite in get_tree().get_nodes_in_group("battle_actor_sprites"):
+		enemy_sprite.set_targetable(true)
+
+func _exit_targeting_ui():
+	for enemy_sprite in get_tree().get_nodes_in_group("battle_actor_sprites"):
+		enemy_sprite.set_targetable(false)
 
 func _on_enemy_clicked(enemy: Enemy):
+	if not BattleManager.targeting_system or not BattleManager.targeting_system.is_targeting:
+		return
+	
 	BattleManager.targeting_system.handle_click(enemy)
 
 func _on_ally_clicked(character: Character):
+	if not BattleManager.targeting_system or not BattleManager.targeting_system.is_targeting:
+		return
+	
 	BattleManager.targeting_system.handle_click(character)
 
 func wait(seconds: float) -> void:
