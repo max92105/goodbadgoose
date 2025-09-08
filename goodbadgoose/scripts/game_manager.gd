@@ -41,6 +41,13 @@ func change_main_scene(new_scene: String, delete: bool = true, keep_running: boo
 	current_main_scene = scene
 	
 func change_gui_scene(new_scene: String, delete: bool = true, keep_running: bool = false) -> void:
+	clear_gui_scene(delete, keep_running)
+	
+	var scene = load(new_scene).instantiate()
+	gui.add_child(scene)
+	current_gui_scene = scene
+	
+func clear_gui_scene(delete: bool = true, keep_running: bool = false) -> void:
 	if current_gui_scene != null:
 		if delete:
 			current_gui_scene.queue_free()
@@ -48,11 +55,6 @@ func change_gui_scene(new_scene: String, delete: bool = true, keep_running: bool
 			current_gui_scene.visible = false;
 		else:
 			gui.remove_child(current_gui_scene)
-	
-	var scene = load(new_scene).instantiate()
-	gui.add_child(scene)
-	current_gui_scene = scene
-	
 	
 
 #func change_ui_scene(scene_resource: PackedScene):
