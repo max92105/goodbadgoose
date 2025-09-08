@@ -1,4 +1,4 @@
-extends Node
+class_name BattleManager extends Node
 
 var battle_scene: Node = null
 
@@ -17,10 +17,10 @@ func initialize(battle_data: BattleData):
 		targeting_system.target_confirmed.connect(_on_targets_selected)
 
 func start():
-	if MapManager.current_map:
-		MapManager.current_map.visible = false
-	if MapManager.player:
-		MapManager.player.visible = false
+	if Globals.map_manager.current_map:
+		Globals.map_manager.current_map.visible = false
+	if Globals.map_manager.player:
+		Globals.map_manager.player.visible = false
 
 	Globals.game_manager.game_state.current_mode = GameState.Mode.BATTLE
 	
@@ -35,10 +35,10 @@ func end_battle():
 
 	Globals.game_manager.game_state.current_mode = GameState.Mode.EXPLORATION
 		
-	if MapManager.current_map:
-		MapManager.current_map.visible = true
-	if MapManager.player:
-		MapManager.player.visible = true
+	if Globals.map_manager.current_map:
+		Globals.map_manager.current_map.visible = true
+	if Globals.map_manager.player:
+		Globals.map_manager.player.visible = true
 		
 	Globals.game_manager.enter_exploration()
 	
@@ -74,8 +74,8 @@ func start_character_turn(actor : BattleActor):
 	
 func start_enemy_turn(actor : BattleActor):
 	var enemy_sprite = battle_scene._find_sprite_for_actor(actor)
-	if enemy_sprite:
-		BattleVFX.show_floating_text(enemy_sprite, "Preparing an attack !", Color.WHITE_SMOKE)
+	#if enemy_sprite:
+		#BattleVFX.show_floating_text(enemy_sprite, "Preparing an attack !", Color.WHITE_SMOKE)
 
 	await battle_scene.wait(1.0)
 
@@ -146,10 +146,10 @@ func attack(attacker: BattleActor, targets: Array):
 
 		var sprite = battle_scene._find_sprite_for_actor(target)
 		
-		if sprite:
-			BattleVFX.show_floating_text(sprite, str(damage), Color.RED)
-			if target.is_dead():
-				BattleVFX.fade_out_node(sprite)
+		#if sprite:
+			#BattleVFX.show_floating_text(sprite, str(damage), Color.RED)
+			#if target.is_dead():
+				#BattleVFX.fade_out_node(sprite)
 
 	await battle_scene.wait(0.5)
 		
@@ -176,16 +176,16 @@ func use_skill(user: BattleActor, skill: Skill, targets: Array):
 			print("Not Handle yet")
 
 		var sprite = battle_scene._find_sprite_for_actor(target)
-		if sprite:	
-			BattleVFX.show_floating_text(sprite, str(abs(skill.effect_value)), color)
-			if target.is_dead() and skill.effect_value > 0:
-				BattleVFX.fade_out_node(sprite)
+		#if sprite:	
+			#BattleVFX.show_floating_text(sprite, str(abs(skill.effect_value)), color)
+			#if target.is_dead() and skill.effect_value > 0:
+				#BattleVFX.fade_out_node(sprite)
 
 	await battle_scene.wait(1)
 	
 func use_item(item: Item, targets: Array):
 		
-	if InventoryManager.remove(item):	
+	if Globals.inventory_manager.remove(item):	
 		var color = null;
 		
 		for target in targets:
@@ -199,10 +199,10 @@ func use_item(item: Item, targets: Array):
 				print("Not Handle yet")
 
 			var sprite = battle_scene._find_sprite_for_actor(target)
-			if sprite:	
-				BattleVFX.show_floating_text(sprite, str(abs(item.effect_value)), color)
-				if target.is_dead() and item.effect_value > 0:
-					BattleVFX.fade_out_node(sprite)
+			#if sprite:	
+				#BattleVFX.show_floating_text(sprite, str(abs(item.effect_value)), color)
+				#if target.is_dead() and item.effect_value > 0:
+					#BattleVFX.fade_out_node(sprite)
 
 		await battle_scene.wait(1)
 

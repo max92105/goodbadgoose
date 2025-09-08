@@ -1,4 +1,4 @@
-extends Node
+class_name MapManager extends Node
 
 var current_map: Node = null
 var player: Node = null
@@ -15,9 +15,9 @@ func enter_new_map(target_map_scene_path: String, spawn_point_name: String):
 	Globals.game_manager.game_state.current_mode = GameState.Mode.TRANSITIONING
 	
 	_cleanup_current_map()
-	current_map = load(target_map_scene_path).instantiate()
-	Globals.game_manager.add_child_to_main(current_map)
-	print(current_map.get_tree())  
+	
+	Globals.game_manager.change_main_scene(target_map_scene_path)
+	
 	_setup_region()
 	_setup_player_at_spawn(spawn_point_name)
 
@@ -63,12 +63,12 @@ func prepare_player():
 	if player == null:
 		player = SceneRegistry.PLAYER_SCENE.instantiate()
 		Globals.game_manager.add_child_to_main(player)
-		EncounterManager.bind_player_signals(player)
+		Globals.encounter_manager.bind_player_signals(player)
 
 func get_player_position() -> Vector2:
 	return player.global_position if player != null else Vector2.ZERO
 	
 func reset_encounter_counter():
-	if EncounterManager:
-		EncounterManager.reset_counter()
-		EncounterManager.enable_step_counter()
+	if Globals.encounter_manager:
+		Globals.encounter_manager.reset_counter()
+		Globals.encounter_manager.enable_step_counter()

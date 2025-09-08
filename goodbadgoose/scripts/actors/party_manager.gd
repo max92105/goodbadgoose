@@ -1,4 +1,4 @@
-extends Node
+class_name PartyManager extends Node
 
 var all_characters: Array[Character] = []
 var active_party_order: Array[Character] = []

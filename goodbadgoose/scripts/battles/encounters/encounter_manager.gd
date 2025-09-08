@@ -1,4 +1,4 @@
-extends Node
+class_name EncounterManager extends Node
 
 var step_count := 0
 var step_threshold := 9999
@@ -15,7 +15,7 @@ func disable_step_counter():
 	is_step_counter_enabled = false
 
 func reset_counter():
-	var region = MapManager.current_region
+	var region = Globals.map_manager.current_region
 	step_threshold = randi() % (region.max_steps - region.min_steps + 1) + region.min_steps if region else -1
 	step_count = 0
 	print("[EncounterManager] New threshold:", step_threshold)
@@ -33,22 +33,22 @@ func trigger_encounter():
 		print("[EncounterManager] Skipping encounter: game is busy")
 		return
 	
-	var region = MapManager.current_region
+	var region =  Globals.map_manager.current_region
 	if region:
 		var encounter = region.get_random_encounter()
 		if not encounter.is_empty():
 			print("[EncounterManager] Encounter triggered!")
 			disable_step_counter()
 			
-			MapManager.player.disable_camera()
+			Globals.map_manager.player.disable_camera()
 			
-			BattleManager.initialize(set_battle_data(encounter, region))
+			Globals.battle_manager.initialize(set_battle_data(encounter, region))
 			Globals.game_manager.change_ui_scene(SceneRegistry.BATTLE_SCREEN)
 
 func set_battle_data(encounter : Array[Enemy], region : EncounterRegion) -> BattleData:
 	var battle_data = BattleData.new()
 		
-	battle_data.characters = PartyManager.active_party_order;
+	battle_data.characters = Globals.party_manager.active_party_order;
 	
 	battle_data.background_path = region.background_path
 	battle_data.slot_layout_path = region.slots_layout_path

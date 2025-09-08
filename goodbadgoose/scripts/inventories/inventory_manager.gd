@@ -1,4 +1,4 @@
-extends Node
+class_name InventoryManager extends Node
 
 var inventory: Array = []
 
