@@ -7,7 +7,7 @@ func _ready():
 func _on_resume_pressed():
 	visible = false
 	get_tree().paused = false
-	Globals.get_gamemanager().current_mode = GameState.Mode.EXPLORATION
+	Globals.game_manager.current_mode = GameState.Mode.EXPLORATION
 	
 func _on_exit_button_pressed():
 	get_tree().quit()

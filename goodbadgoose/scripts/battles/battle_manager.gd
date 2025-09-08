@@ -22,7 +22,7 @@ func start():
 	if MapManager.player:
 		MapManager.player.visible = false
 
-	Globals.get_gamemanager().game_state.current_mode = GameState.Mode.BATTLE
+	Globals.game_manager.game_state.current_mode = GameState.Mode.BATTLE
 	
 	next_turn()
 
@@ -33,14 +33,14 @@ func end_battle():
 	
 	RewardSystem.apply_rewards(battle_reward, data.characters)
 
-	Globals.get_gamemanager().game_state.current_mode = GameState.Mode.EXPLORATION
+	Globals.game_manager.game_state.current_mode = GameState.Mode.EXPLORATION
 		
 	if MapManager.current_map:
 		MapManager.current_map.visible = true
 	if MapManager.player:
 		MapManager.player.visible = true
 		
-	Globals.get_gamemanager().enter_exploration()
+	Globals.game_manager.enter_exploration()
 	
 func display_victory_screen(battle_reward : BattleReward):
 
@@ -111,7 +111,7 @@ func execute_current_turn_action(targets : Array, battle_action : BattleActions.
 	
 	check_battle_end()
 	
-	if Globals.get_gamemanager().game_state.current_mode == GameState.Mode.BATTLE:
+	if Globals.game_manager.game_state.current_mode == GameState.Mode.BATTLE:
 		await next_turn()
 
 func execute_player_action(character : Character, targets : Array, battle_action : BattleActions.Actions, param = null):

@@ -12,7 +12,7 @@ var current_gui_scene
 #var current_ui_scene: Node = null
 
 func _init() -> void:
-	Globals.set_gamemanager(self)
+	Globals.set_game_manager(self)
 
 func _ready() -> void:
 	change_gui_scene(SceneRegistry.TITLE_SCREEN)

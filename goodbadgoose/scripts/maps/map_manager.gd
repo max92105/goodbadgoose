@@ -9,21 +9,21 @@ func _ready():
 	print("[MapManager] Ready")
 
 func enter_new_map(target_map_scene_path: String, spawn_point_name: String):
-	if not Globals.GameManager.game_state.can_trigger_map_transition():
+	if not Globals.game_manager.game_state.can_trigger_map_transition():
 		return
 		
-	Globals.GameManager.game_state.current_mode = GameState.Mode.TRANSITIONING
+	Globals.game_manager.game_state.current_mode = GameState.Mode.TRANSITIONING
 	
 	_cleanup_current_map()
 	current_map = load(target_map_scene_path).instantiate()
-	Globals.GameManager.add_child_to_main(current_map)
+	Globals.game_manager.add_child_to_main(current_map)
 	print(current_map.get_tree())  
 	_setup_region()
 	_setup_player_at_spawn(spawn_point_name)
 
 	await _reactivate_map_triggers()
 
-	Globals.GameManager.game_state.current_mode = GameState.Mode.EXPLORATION
+	Globals.game_manager.game_state.current_mode = GameState.Mode.EXPLORATION
 
 func resume_map_after_battle():
 	player.enable_camera()
@@ -62,7 +62,7 @@ func _reactivate_map_triggers():
 func prepare_player():
 	if player == null:
 		player = SceneRegistry.PLAYER_SCENE.instantiate()
-		Globals.get_gamemanager().add_child_to_main(player)
+		Globals.game_manager.add_child_to_main(player)
 		EncounterManager.bind_player_signals(player)
 
 func get_player_position() -> Vector2:

@@ -1,7 +1,7 @@
 extends Node
 
-var GameManager : GameManager = null : set = set_gamemanager
+var game_manager : GameManager = null : set = set_game_manager
 
-func set_gamemanager(game_manager: GameManager) -> void:
-	if GameManager == null:
-		GameManager = game_manager
+func set_game_manager(value: GameManager) -> void:
+	if game_manager == null:
+		game_manager = value

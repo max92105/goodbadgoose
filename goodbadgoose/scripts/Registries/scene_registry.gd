@@ -1,6 +1,7 @@
 extends Node
 
 const TITLE_SCREEN := "res://scenes/menus/TitleScreen.tscn"
+const MAP1 := preload("res://scenes/maps/Map1.tscn")
 #const TITLE_SCREEN := preload("res://scenes/TitleScreen.tscn")
 #const BATTLE_SCREEN := preload("res://scenes/battles/BattleScene.tscn")
 #const VICTORY_SCREEN := preload("res://scenes/battles/ui/VictoryScreen.tscn")
