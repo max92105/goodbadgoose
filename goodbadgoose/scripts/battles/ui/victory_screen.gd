@@ -17,7 +17,7 @@ func show_results(battle_reward : BattleReward, characters: Array):
 	var exp_gain_per_character = battle_reward.experience / characters.size()
 	
 	for character in characters:
-		var panel := SceneRegistry.CHARACTER_PANEL_SCENE.instantiate()
+		var panel = SceneRegistry.CHARACTER_PANEL_SCENE.instantiate()
 		panel.initialize(character)
 
 		character_panel_container.add_child(panel)	

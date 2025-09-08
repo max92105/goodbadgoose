@@ -6,7 +6,7 @@ class_name GameManager extends Node
 var current_main_scene
 var current_gui_scene
 
-#@onready var game_state := GameState.new()
+@onready var game_state := GameState.new()
 #@onready var game_menu := SceneRegistry.GAME_MENU.instantiate()
 
 #var current_ui_scene: Node = null
@@ -17,10 +17,9 @@ func _init() -> void:
 func _ready() -> void:
 	change_gui_scene(SceneRegistry.TITLE_SCREEN)
 	
-	
-	#randomize()
+	randomize()
 
-	#add_child(game_state)
+	add_child(game_state)
 	#change_gui_scene(SceneRegistry.GAME_MENU)
 	
 	#game_menu.visible = false	

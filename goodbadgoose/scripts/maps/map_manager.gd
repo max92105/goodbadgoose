@@ -27,7 +27,7 @@ func enter_new_map(target_map_scene_path: String, spawn_point_name: String):
 
 func resume_map_after_battle():
 	player.enable_camera()
-#	_setup_player_return()
+	_setup_player_return()
 
 func _cleanup_current_map():
 	if current_map:
@@ -43,10 +43,10 @@ func _setup_player_at_spawn(spawn_point_name: String):
 	player.global_position = spawn.global_position if spawn and spawn is Node2D else Vector2.ZERO
 
 	_disable_map_triggers()
-#	reset_encounter_counter()
+	reset_encounter_counter()
 
-#unc _setup_player_return():
-#	reset_encounter_counter()
+func _setup_player_return():
+	reset_encounter_counter()
 
 func _disable_map_triggers():
 	print(current_map)
@@ -59,16 +59,16 @@ func _reactivate_map_triggers():
 	for trigger in current_map.get_tree().get_nodes_in_group("map_transitions"):
 		trigger.enable()
 
-#func prepare_player():
-#	if player == null:
-#		player = SceneRegistry.PLAYER_SCENE.instantiate()
-#		GameManager.add_child_to_main(player)
-#		EncounterManager.bind_player_signals(player)
+func prepare_player():
+	if player == null:
+		player = SceneRegistry.PLAYER_SCENE.instantiate()
+		Globals.get_gamemanager().add_child_to_main(player)
+		EncounterManager.bind_player_signals(player)
 
 func get_player_position() -> Vector2:
 	return player.global_position if player != null else Vector2.ZERO
 	
-#func reset_encounter_counter():
-#	if EncounterManager:
-#		EncounterManager.reset_counter()
-#		EncounterManager.enable_step_counter()
+func reset_encounter_counter():
+	if EncounterManager:
+		EncounterManager.reset_counter()
+		EncounterManager.enable_step_counter()

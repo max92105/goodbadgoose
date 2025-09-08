@@ -29,7 +29,7 @@ func _on_player_step(pos: Vector2):
 		trigger_encounter()
 
 func trigger_encounter():
-	if not GameManager.game_state.can_trigger_encounter():
+	if not Globals.get_gamemanager().game_state.can_trigger_encounter():
 		print("[EncounterManager] Skipping encounter: game is busy")
 		return
 	
@@ -43,7 +43,7 @@ func trigger_encounter():
 			MapManager.player.disable_camera()
 			
 			BattleManager.initialize(set_battle_data(encounter, region))
-			GameManager.change_ui_scene(SceneRegistry.BATTLE_SCREEN)
+			Globals.get_gamemanager().change_ui_scene(SceneRegistry.BATTLE_SCREEN)
 
 func set_battle_data(encounter : Array[Enemy], region : EncounterRegion) -> BattleData:
 	var battle_data = BattleData.new()
