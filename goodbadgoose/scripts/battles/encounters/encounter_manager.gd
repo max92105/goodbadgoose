@@ -2,17 +2,17 @@ extends Node
 
 var step_count := 0
 var step_threshold := 9999
-var is_enabled := false
+var is_step_counter_enabled := false
 
 func bind_player_signals(player: Player) -> void:
 	if player:
 		player.stepped_to_tile.connect(_on_player_step)
 
-func enable():
-	is_enabled = true
+func enable_step_counter():
+	is_step_counter_enabled = true
 
-func disable():
-	is_enabled = false
+func disable_step_counter():
+	is_step_counter_enabled = false
 
 func reset_counter():
 	var region = MapManager.current_region
@@ -21,7 +21,7 @@ func reset_counter():
 	print("[EncounterManager] New threshold:", step_threshold)
 
 func _on_player_step(pos: Vector2):
-	if not is_enabled:
+	if not is_step_counter_enabled:
 		return
 		
 	step_count += 1
@@ -38,10 +38,20 @@ func trigger_encounter():
 		var encounter = region.get_random_encounter()
 		if not encounter.is_empty():
 			print("[EncounterManager] Encounter triggered!")
-			disable()
+			disable_step_counter()
 			
 			MapManager.player.disable_camera()
 			
-			BattleManager.start_battle({
-				background = region.background_path,
-				enemies = encounter.enemies})
+			BattleManager.initialize(set_battle_data(encounter, region))
+			GameManager.change_ui_scene(SceneRegistry.BATTLE_SCREEN)
+
+func set_battle_data(encounter : Array[Enemy], region : EncounterRegion) -> BattleData:
+	var battle_data = BattleData.new()
+		
+	battle_data.characters = PartyManager.active_party_order;
+	
+	battle_data.background_path = region.background_path
+	battle_data.slot_layout_path = region.slots_layout_path
+	battle_data.enemies = encounter
+	
+	return battle_data

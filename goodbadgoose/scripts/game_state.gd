@@ -1,6 +1,5 @@
-extends Node
-
 class_name GameState
+extends Node
 
 enum Mode { EXPLORATION, BATTLE, MENU, TRANSITIONING}
 var current_mode: Mode = Mode.EXPLORATION

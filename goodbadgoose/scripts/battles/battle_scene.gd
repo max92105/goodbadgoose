@@ -1,106 +1,236 @@
 extends Control
 
-var slot_nodes: Array = []
+@onready var character_hud_container = $CharacterHUDContainer
+@onready var sprite_layer: Node2D = $SpriteLayer
+
+var enemy_slots: Array = []
+var player_slots: Array = []
+
+var command_menu: CommandMenu
 
 func _ready():
-	print("[BattleScene] Starting professional battle")
+	print("[BattleScene] Starting battle")
+	
+	print("🧾 FINAL TREE STATE:")
+	print_tree_pretty()
+	
 	$Camera2D.make_current()
+	
+	await BattleManager.register_battle_scene(self)
+
+	BattleManager.targeting_system.targeting_started.connect(func(_type):
+		_enter_targeting_ui()
+	)
+	BattleManager.targeting_system.targeting_canceled.connect(func():
+		_exit_targeting_ui()
+	)
+	
+	BattleManager.start()
+	
+	set_process_unhandled_input(true)
 
 	_show_background()
 	_load_slot_layout()
-	_spawn_players()
+	_spawn_characters()
 	_spawn_enemies()
 
-	$CanvasLayer/EndBatttleButton.pressed.connect(_on_end_battle)
-
 func _show_background():
-	var bg_path = BattleManager.battle_data.get("background", "")
+	var bg_path = BattleManager.data.background_path
 	if bg_path != "":
 		$BattleBackground.texture = load(bg_path)
 
 func _load_slot_layout():
-	var bg_path = BattleManager.battle_data.get("background", "")
-	var base_name = bg_path.get_file().get_basename()  # e.g., "Forest"
-	var layout_path = "res://scenes/battles/layouts/%sSlotLayout.tscn" % base_name
+	var layout_path =  BattleManager.data.slot_layout_path
 
 	if ResourceLoader.exists(layout_path):
 		var layout_scene = load(layout_path).instantiate()
-		$EnemySlotLayout.add_child(layout_scene)
+		sprite_layer.add_child(layout_scene)
 
-		# Collect slot nodes
-		slot_nodes.clear()
+		enemy_slots.clear()
+		player_slots.clear()
+
 		for slot in layout_scene.get_children():
-			if slot is Node2D:
-				slot_nodes.append(slot)
+			if slot is EnemySlot:
+				enemy_slots.append(slot)
+			elif slot is CharacterSlot:
+				player_slots.append(slot)
 	else:
-		print("[BattleScene] No slot layout found for", base_name)
+		print("[BattleScene] No slot layout found")
+
+func _spawn_characters():
+	for i in range(min(player_slots.size(), BattleManager.data.characters.size())):
+		var actor: Character = BattleManager.data.characters[i]
+		var container := Node2D.new()
+		container.position = player_slots[i].global_position
+		container.set_meta("battle_actor", actor)
+
+		# Instantiate the character's sprite scene
+		var character_sprite: Node2D = actor.battle_sprite_scene.instantiate()
+		character_sprite.call("set_character", actor)
+		character_sprite.add_to_group("battle_actor_sprites")
+		character_sprite.clicked.connect(_on_ally_clicked)
+		character_sprite.name = "CharacterSprite"
+		container.add_child(character_sprite)
 		
-func _spawn_enemies():
-	var enemies = BattleManager.battle_data.get("enemies", [])
-	var used_slots: Array = []
-	
-		# Define a color palette (repeatable)
-	var debug_colors = [
-		Color(1, 0.2, 0.2), # red
-		Color(0.2, 1, 0.2), # green
-		Color(0.2, 0.4, 1), # blue
-		Color(1, 1, 0.2),   # yellow
-		Color(1, 0.5, 1),   # pink
-		Color(0.2, 1, 1),   # cyan
-		Color(1, 0.6, 0.2), # orange
-	]
+		sprite_layer.add_child(container)
 
-	for i in range(enemies.size()):
-		var enemy_data = enemies[i]
-		var slot: Node2D = null
+func update_character_panels(characters: Array):
+	var existing_panels := {}
+	# Index existing panels by character name
+	for panel in character_hud_container.get_children():
+		if panel is CharacterHUD:
+			existing_panels[panel.character_name] = panel
 
-		for s in slot_nodes:
-			if s.get("size") == size_to_string(enemy_data.size) and not used_slots.has(s):
-				slot = s
-				break
+	# Track which characters were updated (for cleanup)
+	var seen_characters := []
 
-		if slot:
-			var square = ColorRect.new()
-			square.color = debug_colors[i % debug_colors.size()]
-			square.size = Vector2(32 * enemy_data.size, 32 * enemy_data.size)
-			square.position = slot.global_position
-			
-			# Add a label with the enemy's name
-			var name_label = Label.new()
-			name_label.text = enemy_data.name
-			name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-			name_label.size = square.size
-			name_label.autowrap_mode = TextServer.AUTOWRAP_WORD
-			name_label.clip_text = true
-			name_label.label_settings = LabelSettings.new()
-			name_label.label_settings.font_size = 12
-			name_label.label_settings.font_color = Color.BLACK
+	for character in characters:
+		var panel: CharacterHUD = existing_panels.get(character.name)
 
-			square.add_child(name_label)
-			
-			$SpriteLayer.add_child(square)
-
-			used_slots.append(slot)
+		if panel == null:
+			panel = SceneRegistry.CHARACTER_HUD_SCENE.instantiate() as CharacterHUD
+			if panel == null:
+				push_error("Failed to cast to CharacterHUD!")
+				continue
+			character_hud_container.add_child(panel)
 		else:
-			print("[BattleScene] No slot found for enemy:", enemy_data.name)
+			print("   ~ Updating existing panel for:", character.name)
 
-func size_to_string(size):
-	if size == 1:
-		return "small"
-	elif size == 2:
-		return "medium"
-	elif size >= 3:
-		return "large"
-	return "small"
+		panel.character_name = character.name
+		panel.current_hp = character.current_hp
+		panel.max_hp = character.max_hp
+		panel.current_resource = character.current_resource
+		panel.max_resource = character.max_resource
+		panel.update_panel()
+
+		seen_characters.append(character.name)
+
+	# Remove panels for characters no longer in battle
+	for panel in character_hud_container.get_children():
+		if panel is CharacterHUD and not seen_characters.has(panel.character_name):
+			panel.queue_free()
+
+func clear_character_panels():
+	for panel in character_hud_container.get_children():
+		if panel is CharacterHUD:
+			character_hud_container.remove_child(panel)
+			panel.free()
+
+func _spawn_enemies():
+	var used_slots: Array = []
+	for i in range(BattleManager.data.enemies.size()):
+		var enemy: Enemy = BattleManager.data.enemies[i]
+		var slot = _find_compatible_slot(enemy, used_slots)
+		if not slot:
+			print("No available slot for enemy", enemy.name)
+			continue
+
+		var container := _create_enemy_sprite(enemy, slot)
+		sprite_layer.add_child(container)
+		container.position = sprite_layer.to_local(slot.global_position)
+		used_slots.append(slot)
+
+func _find_compatible_slot(enemy: Enemy, used_slots: Array) -> Node2D:
+	for enemy_slot in enemy_slots:
+		if enemy_slot.size == enemy.size and not used_slots.has(enemy_slot):
+			return enemy_slot
+	return null
+
+func _create_enemy_sprite(enemy: Enemy, slot: Node2D) -> Node2D:
+	var container := Node2D.new()
+	container.position = slot.global_position
+	container.set_meta("battle_actor", enemy)
 	
-func _spawn_players():
-	for i in range(4):
-		var square = ColorRect.new()
-		square.color = Color(1, 0.3, 0.3)
-		square.size = Vector2(32, 32)
-		square.position = Vector2(900, 300 + i * 50)
-		$SpriteLayer.add_child(square)
-		
-func _on_end_battle():
-	BattleManager.end_battle()
+	var enemy_sprite = SceneRegistry.ENEMY_SPRITE_SCENE.instantiate()
+	enemy_sprite.set_enemy(enemy)
+	enemy_sprite.add_to_group("battle_actor_sprites")
+	enemy_sprite.set_targetable(false)
+	enemy_sprite.clicked.connect(_on_enemy_clicked)
+	container.add_child(enemy_sprite)
+
+	return container
+
+func _find_sprite_for_actor(actor: BattleActor) -> Node:
+	for node in sprite_layer.get_children():
+		if node.has_meta("battle_actor") and node.get_meta("battle_actor") == actor:
+			return node
+	return null
+
+func _show_command_menu(actor: Character):
+	if command_menu:
+		command_menu.queue_free()
+
+	command_menu = SceneRegistry.COMMAND_MENU_SCENE.instantiate()
+	add_child(command_menu)
+
+	command_menu.command_selected.connect(_on_command_selected)
+	
+	command_menu.skill_selected.connect(func(skill: Skill):
+		command_menu.queue_free()
+		command_menu = null
+		BattleManager.start_targeting(BattleActions.Actions.SKILL, skill)
+	)
+
+	command_menu.item_selected.connect(func(item: Item):
+		command_menu.queue_free()
+		command_menu = null
+		BattleManager.start_targeting(BattleActions.Actions.ITEM, item)
+	)
+
+	var sprite = _find_sprite_for_actor(actor)
+	command_menu.global_position = sprite.global_position + Vector2(-72, -10) if sprite else Vector2(200, 300)
+
+func _on_command_selected(command: String):
+	match command:
+		"Attack":
+			command_menu.queue_free()
+			command_menu = null
+			BattleManager.start_targeting(BattleActions.Actions.ATTACK)
+
+		"Defend":
+			command_menu.queue_free()
+			command_menu = null
+			BattleManager.execute_current_turn_action([], BattleActions.Actions.DEFEND)
+
+		"Skill":
+			var actor = BattleManager.get_current_turn_actor()
+			if actor and actor.skills and actor.skills.size() > 0:
+				command_menu.show_skills_for_actor(actor)
+			else:
+				print("No skills to show.")
+
+		"Item":
+			command_menu.show_items()
+			
+		"Run":
+			command_menu.queue_free()
+			command_menu = null
+			BattleManager.end_battle()
+
+func _unhandled_input(event):
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
+		if BattleManager.targeting_system.is_targeting:
+			BattleManager.cancel_targeting()
+			
+func _enter_targeting_ui():
+	for enemy_sprite in get_tree().get_nodes_in_group("battle_actor_sprites"):
+		enemy_sprite.set_targetable(true)
+
+func _exit_targeting_ui():
+	for enemy_sprite in get_tree().get_nodes_in_group("battle_actor_sprites"):
+		enemy_sprite.set_targetable(false)
+
+func _on_enemy_clicked(enemy: Enemy):
+	if not BattleManager.targeting_system or not BattleManager.targeting_system.is_targeting:
+		return
+	
+	BattleManager.targeting_system.handle_click(enemy)
+
+func _on_ally_clicked(character: Character):
+	if not BattleManager.targeting_system or not BattleManager.targeting_system.is_targeting:
+		return
+	
+	BattleManager.targeting_system.handle_click(character)
+
+func wait(seconds: float) -> void:
+	await get_tree().create_timer(seconds).timeout
