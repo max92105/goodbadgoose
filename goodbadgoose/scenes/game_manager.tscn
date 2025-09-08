@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://u5p7hc0tqwn8"]
+
+[node name="GameManager" type="Node"]
+
+[node name="Main" type="Node2D" parent="."]
+
+[node name="GUI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
