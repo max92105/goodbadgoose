@@ -37,8 +37,7 @@ func attach_event(attach: bool) -> void:
 				action.disconnect("pressed", callback)
 		
 func new_game() -> void:
-	Globals.game_manager.clear_gui_scene(true)
-	Globals.game_manager.change_main_scene(SceneRegistry.MAP1)
+	Globals.game_manager.start_game();
 	
 func continue_game() -> void:
 	push_error("Not implemented")	

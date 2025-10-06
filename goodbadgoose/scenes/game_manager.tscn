@@ -14,3 +14,4 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 1153.0
 offset_bottom = 650.0
+mouse_filter = 1

@@ -1,7 +1,8 @@
+class_name BattleVFX
 extends Node
 
 func show_floating_text(parent: Node, text: String, color: Color, offset := Vector2(0, -10)):
-	var floating_text = SceneRegistry.FLOATING_TEXT_SCENE.instantiate()
+	var floating_text = load(SceneRegistry.FLOATING_TEXT_SCENE).instantiate()
 	floating_text.text = text
 	floating_text.position = offset
 	

@@ -72,9 +72,9 @@ func clear_gui_scene(delete: bool = true, keep_running: bool = false) -> void:
 	#MapManager.prepare_player()
 	#MapManager.enter_new_map(target_map_scene_path, spawn_point)
 	
-#func enter_exploration():
-	#unload_current_scene()
-	#MapManager.resume_map_after_battle()
+func enter_exploration():
+	clear_gui_scene()
+	Globals.map_manager.resume_map_after_battle()
 
 #func unload_current_scene():
 #	if current_ui_scene:
@@ -84,6 +84,10 @@ func clear_gui_scene(delete: bool = true, keep_running: bool = false) -> void:
 	
 func add_child_to_main(node :Node):
 	var root = get_node("Main")
+	root.add_child(node)
+	
+func add_child_to_gui(node :Node):
+	var root = get_node("GUI")
 	root.add_child(node)
 	
 #func _process(_delta):
