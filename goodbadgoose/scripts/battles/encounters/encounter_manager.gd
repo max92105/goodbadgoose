@@ -43,7 +43,7 @@ func trigger_encounter():
 			Globals.map_manager.player.disable_camera()
 			
 			Globals.battle_manager.initialize(set_battle_data(encounter, region))
-			Globals.game_manager.change_ui_scene(SceneRegistry.BATTLE_SCREEN)
+			Globals.game_manager.change_gui_scene(SceneRegistry.BATTLE_SCREEN)
 
 func set_battle_data(encounter : Array[Enemy], region : EncounterRegion) -> BattleData:
 	var battle_data = BattleData.new()

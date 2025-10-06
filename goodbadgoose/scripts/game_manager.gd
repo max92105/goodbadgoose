@@ -20,11 +20,15 @@ func _ready() -> void:
 	randomize()
 
 	add_child(game_state)
+	Globals.init_manager()
+	
 	#change_gui_scene(SceneRegistry.GAME_MENU)
-	
 	#game_menu.visible = false	
-
 	
+func start_game():
+	Globals.map_manager.prepare_player()
+	Globals.game_manager.clear_gui_scene(true)
+	Globals.map_manager.enter_new_map(SceneRegistry.MAP1, "Start")
 
 func change_main_scene(new_scene: String, delete: bool = true, keep_running: bool = false) -> void:
 	if current_main_scene != null:
@@ -78,9 +82,9 @@ func clear_gui_scene(delete: bool = true, keep_running: bool = false) -> void:
 #		current_ui_scene.queue_free()
 #		current_ui_scene = null
 	
-#func add_child_to_main(node :Node):
-#	var root = get_tree().get_root().get_node("Main")#
-#	root.add_child(node)
+func add_child_to_main(node :Node):
+	var root = get_node("Main")
+	root.add_child(node)
 	
 #func _process(_delta):
 #	if Input.is_action_just_pressed("ui_cancel"):

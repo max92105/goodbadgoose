@@ -18,6 +18,8 @@ func enter_new_map(target_map_scene_path: String, spawn_point_name: String):
 	
 	Globals.game_manager.change_main_scene(target_map_scene_path)
 	
+	current_map = Globals.game_manager.current_main_scene
+	
 	_setup_region()
 	_setup_player_at_spawn(spawn_point_name)
 
@@ -54,14 +56,14 @@ func _disable_map_triggers():
 		trigger.disable()
 
 func _reactivate_map_triggers():
-	await get_tree().create_timer(0.1).timeout
+	await current_map.get_tree().create_timer(0.1).timeout
 
 	for trigger in current_map.get_tree().get_nodes_in_group("map_transitions"):
 		trigger.enable()
 
 func prepare_player():
 	if player == null:
-		player = SceneRegistry.PLAYER_SCENE.instantiate()
+		player = load(SceneRegistry.PLAYER_SCENE).instantiate()
 		Globals.game_manager.add_child_to_main(player)
 		Globals.encounter_manager.bind_player_signals(player)
 

@@ -4,7 +4,7 @@ var all_characters: Array[Character] = []
 var active_party_order: Array[Character] = []
 var max_party_size: int = 4
 
-func _ready():
+func _init() -> void:
 	_initialize_characters()
 
 func _initialize_characters():

@@ -1,0 +1,12 @@
+extends Control
+<<<<<<< Updated upstream
+=======
+
+@export var target_map_Path: String
+
+func _ready():
+	$PanelContainer/VBoxContainer/Sandbox.pressed.connect(_sandbox_pressed)
+	
+func _sandbox_pressed():
+	Globals.game_manager.start_game()
+>>>>>>> Stashed changes

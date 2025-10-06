@@ -17,7 +17,7 @@ func show_results(battle_reward : BattleReward, characters: Array):
 	var exp_gain_per_character = battle_reward.experience / characters.size()
 	
 	for character in characters:
-		var panel = SceneRegistry.CHARACTER_PANEL_SCENE.instantiate()
+		var panel = load(SceneRegistry.CHARACTER_PANEL_SCENE).instantiate()
 		panel.initialize(character)
 
 		character_panel_container.add_child(panel)	
@@ -25,9 +25,9 @@ func show_results(battle_reward : BattleReward, characters: Array):
 		
 	if battle_reward.loot.size() > 0:
 		for entry in battle_reward.loot:
-			var row = SceneRegistry.ITEM_LOOTED_ROW_SCENE.instantiate()
+			var row = load(SceneRegistry.ITEM_LOOTED_ROW_SCENE).instantiate()
 			row.initialize(entry.item.name, entry.quantity)
-			loot_container.add_child(row)			
+			loot_container.add_child(row)
 	else:
 		var label = Label.new()
 		label.text = "No loot"

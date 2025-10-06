@@ -46,8 +46,11 @@ func display_victory_screen(battle_reward : BattleReward):
 
 	battle_scene.clear_character_panels()
 		
-	var victory_screen = SceneRegistry.VICTORY_SCREEN.instantiate()
-	add_child(victory_screen)
+	var victory_screen = load(SceneRegistry.VICTORY_SCREEN).instantiate()
+	Globals.game_manager.add_child_to_main(victory_screen)
+	
+	await victory_screen.ready
+	
 	victory_screen.show_results(battle_reward, data.characters)	
 	
 	await victory_screen.continue_pressed

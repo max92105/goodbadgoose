@@ -16,16 +16,16 @@ func _ready():
 	
 	$Camera2D.make_current()
 	
-	await BattleManager.register_battle_scene(self)
+	await Globals.battle_manager.register_battle_scene(self)
 
-	BattleManager.targeting_system.targeting_started.connect(func(_type):
+	Globals.battle_manager.targeting_system.targeting_started.connect(func(_type):
 		_enter_targeting_ui()
 	)
-	BattleManager.targeting_system.targeting_canceled.connect(func():
+	Globals.battle_manager.targeting_system.targeting_canceled.connect(func():
 		_exit_targeting_ui()
 	)
 	
-	BattleManager.start()
+	Globals.battle_manager.start()
 	
 	set_process_unhandled_input(true)
 
@@ -35,12 +35,12 @@ func _ready():
 	_spawn_enemies()
 
 func _show_background():
-	var bg_path = BattleManager.data.background_path
+	var bg_path = Globals.battle_manager.data.background_path
 	if bg_path != "":
 		$BattleBackground.texture = load(bg_path)
 
 func _load_slot_layout():
-	var layout_path =  BattleManager.data.slot_layout_path
+	var layout_path =  Globals.battle_manager.data.slot_layout_path
 
 	if ResourceLoader.exists(layout_path):
 		var layout_scene = load(layout_path).instantiate()
@@ -58,14 +58,14 @@ func _load_slot_layout():
 		print("[BattleScene] No slot layout found")
 
 func _spawn_characters():
-	for i in range(min(player_slots.size(), BattleManager.data.characters.size())):
-		var actor: Character = BattleManager.data.characters[i]
+	for i in range(min(player_slots.size(), Globals.battle_manager.data.characters.size())):
+		var actor: Character = Globals.battle_manager.data.characters[i]
 		var container := Node2D.new()
 		container.position = player_slots[i].global_position
 		container.set_meta("battle_actor", actor)
 
 		# Instantiate the character's sprite scene
-		var character_sprite: Node2D = actor.battle_sprite_scene.instantiate()
+		var character_sprite: Node2D = load(actor.battle_sprite_scene).instantiate()
 		character_sprite.call("set_character", actor)
 		character_sprite.add_to_group("battle_actor_sprites")
 		character_sprite.clicked.connect(_on_ally_clicked)
@@ -88,7 +88,7 @@ func update_character_panels(characters: Array):
 		var panel: CharacterHUD = existing_panels.get(character.name)
 
 		if panel == null:
-			panel = SceneRegistry.CHARACTER_HUD_SCENE.instantiate() as CharacterHUD
+			panel = load(SceneRegistry.CHARACTER_HUD_SCENE).instantiate() as CharacterHUD
 			if panel == null:
 				push_error("Failed to cast to CharacterHUD!")
 				continue
@@ -118,8 +118,8 @@ func clear_character_panels():
 
 func _spawn_enemies():
 	var used_slots: Array = []
-	for i in range(BattleManager.data.enemies.size()):
-		var enemy: Enemy = BattleManager.data.enemies[i]
+	for i in range(Globals.battle_manager.data.enemies.size()):
+		var enemy: Enemy = Globals.battle_manager.data.enemies[i]
 		var slot = _find_compatible_slot(enemy, used_slots)
 		if not slot:
 			print("No available slot for enemy", enemy.name)
@@ -141,7 +141,7 @@ func _create_enemy_sprite(enemy: Enemy, slot: Node2D) -> Node2D:
 	container.position = slot.global_position
 	container.set_meta("battle_actor", enemy)
 	
-	var enemy_sprite = SceneRegistry.ENEMY_SPRITE_SCENE.instantiate()
+	var enemy_sprite = load(SceneRegistry.ENEMY_SPRITE_SCENE).instantiate()
 	enemy_sprite.set_enemy(enemy)
 	enemy_sprite.add_to_group("battle_actor_sprites")
 	enemy_sprite.set_targetable(false)
@@ -160,7 +160,7 @@ func _show_command_menu(actor: Character):
 	if command_menu:
 		command_menu.queue_free()
 
-	command_menu = SceneRegistry.COMMAND_MENU_SCENE.instantiate()
+	command_menu = load(SceneRegistry.COMMAND_MENU_SCENE).instantiate()
 	add_child(command_menu)
 
 	command_menu.command_selected.connect(_on_command_selected)
@@ -168,13 +168,13 @@ func _show_command_menu(actor: Character):
 	command_menu.skill_selected.connect(func(skill: Skill):
 		command_menu.queue_free()
 		command_menu = null
-		BattleManager.start_targeting(BattleActions.Actions.SKILL, skill)
+		Globals.battle_manager.start_targeting(BattleActions.Actions.SKILL, skill)
 	)
 
 	command_menu.item_selected.connect(func(item: Item):
 		command_menu.queue_free()
 		command_menu = null
-		BattleManager.start_targeting(BattleActions.Actions.ITEM, item)
+		Globals.battle_manager.start_targeting(BattleActions.Actions.ITEM, item)
 	)
 
 	var sprite = _find_sprite_for_actor(actor)
@@ -185,15 +185,15 @@ func _on_command_selected(command: String):
 		"Attack":
 			command_menu.queue_free()
 			command_menu = null
-			BattleManager.start_targeting(BattleActions.Actions.ATTACK)
+			Globals.battle_manager.start_targeting(BattleActions.Actions.ATTACK)
 
 		"Defend":
 			command_menu.queue_free()
 			command_menu = null
-			BattleManager.execute_current_turn_action([], BattleActions.Actions.DEFEND)
+			Globals.battle_manager.execute_current_turn_action([], BattleActions.Actions.DEFEND)
 
 		"Skill":
-			var actor = BattleManager.get_current_turn_actor()
+			var actor = Globals.battle_manager.get_current_turn_actor()
 			if actor and actor.skills and actor.skills.size() > 0:
 				command_menu.show_skills_for_actor(actor)
 			else:
@@ -205,12 +205,12 @@ func _on_command_selected(command: String):
 		"Run":
 			command_menu.queue_free()
 			command_menu = null
-			BattleManager.end_battle()
+			Globals.battle_manager.end_battle()
 
 func _unhandled_input(event):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
-		if BattleManager.targeting_system.is_targeting:
-			BattleManager.cancel_targeting()
+		if Globals.battle_manager.targeting_system.is_targeting:
+			Globals.battle_manager.cancel_targeting()
 			
 func _enter_targeting_ui():
 	for enemy_sprite in get_tree().get_nodes_in_group("battle_actor_sprites"):
@@ -221,16 +221,16 @@ func _exit_targeting_ui():
 		enemy_sprite.set_targetable(false)
 
 func _on_enemy_clicked(enemy: Enemy):
-	if not BattleManager.targeting_system or not BattleManager.targeting_system.is_targeting:
+	if not Globals.battle_manager.targeting_system or not Globals.battle_manager.targeting_system.is_targeting:
 		return
 	
-	BattleManager.targeting_system.handle_click(enemy)
+	Globals.battle_manager.targeting_system.handle_click(enemy)
 
 func _on_ally_clicked(character: Character):
-	if not BattleManager.targeting_system or not BattleManager.targeting_system.is_targeting:
+	if not Globals.battle_manager.targeting_system or not Globals.battle_manager.targeting_system.is_targeting:
 		return
 	
-	BattleManager.targeting_system.handle_click(character)
+	Globals.battle_manager.targeting_system.handle_click(character)
 
 func wait(seconds: float) -> void:
 	await get_tree().create_timer(seconds).timeout
