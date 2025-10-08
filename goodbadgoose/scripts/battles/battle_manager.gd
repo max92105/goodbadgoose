@@ -177,12 +177,20 @@ func use_skill(user: BattleActor, skill: Skill, targets: Array) -> void:
 		if tn != null:
 			target_nodes.append(tn)
 
-	# 🔹 Play the VFX defined on the Skill (data-driven)
-	# (Will do cast -> projectile/impact depending on your VfxSpec)
-	if skill.vfx != null:
-		await battle_VFX.play_for_skill(caster_node, target_nodes, skill.vfx)
+	# --- VFX: cast once, then impact on all targets in parallel ---
+	if skill.vfx != null and caster_node != null and target_nodes.size() > 0:
+		# 1) Optional cast on the user (await its end so timing feels right)
+		if skill.vfx.cast_scene != "" and skill.vfx.cast_scene != null:
+			var cast_inst: Node = battle_VFX.play_one_shot(skill.vfx.cast_scene, caster_node)
+			if cast_inst != null:
+				await cast_inst.tree_exited
 
-	# Apply effects and show numbers
+		# 2) Impacts on every target at the same time
+		if skill.vfx.impact_scene != "" and skill.vfx.impact_scene != null:
+			# Runs in parallel internally; returns after the last one finishes
+			await battle_VFX.play_on_targets(skill.vfx.impact_scene, target_nodes, Vector2.ZERO)
+
+	# --- Apply effects and show numbers ---
 	var color: Color = Color.WHITE
 	for target in targets:
 		match skill.effect_type:
@@ -195,12 +203,11 @@ func use_skill(user: BattleActor, skill: Skill, targets: Array) -> void:
 				color = Color.GREEN
 
 			EffectTypes.Types.RESSOURCE_RECOVERY:
-				# TODO: implement your resource logic; using a blue-ish text color for now
+				# Implement resource logic when ready
 				# target.recover_resource(skill.effect_value)
 				color = Color(0.25, 0.6, 1.0)
 
 			_:
-				# Unknown type; do nothing
 				pass
 
 		# Floating text + optional fade behavior
@@ -208,12 +215,10 @@ func use_skill(user: BattleActor, skill: Skill, targets: Array) -> void:
 		if sprite != null:
 			battle_VFX.show_floating_text(sprite, str(abs(skill.effect_value)), color)
 
-			# Keep your previous behavior for DAMAGE fades
 			if skill.effect_type == EffectTypes.Types.DAMAGE and target.is_dead():
 				battle_VFX.fade_out_node(sprite)
-			# NOTE: if you want revive-on-heal in the future, add a fade-in here.
 
-	# Short pacing delay (feel free to tweak)
+	# Pacing (optional)
 	await battle_scene.wait(0.5)
 	
 func use_item(item: Item, targets: Array):

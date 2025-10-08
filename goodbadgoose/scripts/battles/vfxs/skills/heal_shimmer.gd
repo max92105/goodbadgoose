@@ -13,51 +13,44 @@ extends Node2D
 
 func _ready():
 	assert(texture != null, "Assign the healing PNG to 'texture' in the inspector for VFX_HealShimmer.")
+	add_to_group("self_despawn")
 
-	# Build frames
-	var frames: SpriteFrames = SpriteFrames.new()
-	const ANIM: StringName = &"shimmer"
-	frames.add_animation(ANIM)
-	frames.set_animation_loop(ANIM, false)
-	frames.set_animation_speed(ANIM, max(1.0, fps))
+	# Always use a brand-new SpriteFrames to avoid shared-resource leftovers
+	var frames := SpriteFrames.new()
 
-	var fw: int = texture.get_width() / max(1, hframes)
-	var fh: int = texture.get_height() / max(1, vframes)
+	var anim_name := "default"
+	if not frames.has_animation(anim_name):
+		frames.add_animation(anim_name)
+	frames.set_animation_loop(anim_name, false)
+	frames.set_animation_speed(anim_name, max(1.0, fps))
 
-	for y in range(vframes):
-		for x in range(hframes):
-			var atlas := AtlasTexture.new()
-			atlas.atlas = texture
-			atlas.region = Rect2(x * fw, y * fh, fw, fh)
-			frames.add_frame(ANIM, atlas)
+	var frame_w := int(texture.get_width() / max(1, hframes))
+	var frame_h := int(texture.get_height() / max(1, vframes))
+	var total := hframes * vframes
+
+	for i in total:
+		var cx := i % hframes
+		var cy := i / hframes
+		var atlas := AtlasTexture.new()
+		atlas.atlas = texture
+		atlas.region = Rect2(cx * frame_w, cy * frame_h, frame_w, frame_h)
+		frames.add_frame(anim_name, atlas)
 
 	flipbook.sprite_frames = frames
-	flipbook.centered = true
-	flipbook.visible = true
-	flipbook.play(ANIM)
+	flipbook.play(anim_name)
 
-	var total_frames: int = frames.get_frame_count(ANIM)
-	if total_frames <= 0:
-		push_warning("HealShimmer: total_frames = 0. Check hframes/vframes vs PNG.")
-		total_frames = 1  # avoid zero duration
+	# Nice presentation: start transparent → pulse → fade
+	modulate.a = start_alpha
+	scale = Vector2.ONE
+	z_index = 999  # keep above actors
 
-	var fps_safe: float = max(1.0, fps)
-	var duration: float = float(total_frames) / fps_safe
+	var duration := float(total) / frames.get_animation_speed(anim_name)
+	duration = max(0.016, duration)
 
-	# Make it visually obvious the first time
-	self.modulate.a = start_alpha
-	self.scale = Vector2.ONE
-	z_index = 999  # above sprites
-	# If VFX lives under SpriteLayer/VFXLayer, this will render above actors
-
-	var tw: Tween = create_tween().set_parallel(false)
+	var tw := create_tween().set_parallel(false)
 	tw.tween_property(self, "modulate:a", mid_alpha, duration * 0.25)
-	tw.tween_property(self, "scale", Vector2(scale_pulse, scale_pulse), duration * 0.5)\
-		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.tween_property(self, "scale", Vector2(scale_pulse, scale_pulse), duration * 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	tw.tween_property(self, "modulate:a", end_alpha, duration * 0.25)
-
-	# Helpful debug once:
-	print("HealShimmer at ", global_position, " frames:", total_frames, " fps:", fps_safe, " dur:", duration)
 
 	await tw.finished
 	queue_free()

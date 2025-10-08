@@ -34,60 +34,72 @@ func fade_out_node(node: Node, duration: float = 0.5):
 	tween.tween_property(node, "modulate:a", 0.0, duration)
 	tween.tween_callback(node.queue_free)
 
-func play_one_shot(scene_path: String, anchor: Node, offset: Vector2 = Vector2.ZERO, z: int = 60) -> void:
-	if scene_path == "" or not is_instance_valid(anchor):
-		return
+func play_one_shot(scene_path: String, attach_to: Node, offset: Vector2 = Vector2.ZERO) -> Node:
+	if scene_path == "" or not is_instance_valid(attach_to):
+		return null
 
-	var parent: Node = _resolve_parent(anchor.get_parent())
 	var ps: PackedScene = load(scene_path)
 	if ps == null:
-		return
+		return null
 
-	var vfx_node: Node = ps.instantiate()
-	parent.add_child(vfx_node)
+	var inst: Node = ps.instantiate()
 
-	# Position near the anchor
-	var anchor_pos: Vector2 = Vector2.ZERO
-	if anchor is Node2D:
-		anchor_pos = (anchor as Node2D).global_position
-	elif anchor is Control:
-		anchor_pos = (anchor as Control).global_position
-
-	if vfx_node is Node2D:
-		var vfx2d: Node2D = vfx_node
-		vfx2d.global_position = anchor_pos + offset
-		vfx2d.z_index = z
-	elif vfx_node is Control:
-		var vfx_ui: Control = vfx_node
-		vfx_ui.global_position = anchor_pos + offset
-
-	# ✅ CRUCIAL: ensure the VFX scene's _ready() has run (so it builds frames / starts tweens)
-	await vfx_node.ready
-
-	# Optional: if the VFX scene doesn’t auto-play, “poke” it safely
-	var ap_node: Node = vfx_node.find_child("AnimationPlayer", true, false)
-	if ap_node is AnimationPlayer:
-		var ap: AnimationPlayer = ap_node
-		if not ap.is_playing():
-			var anims := ap.get_animation_list()
-			var anim: StringName = ap.assigned_animation if ap.assigned_animation != "" else (anims[0] if anims.size() > 0 else StringName(""))
-			if String(anim) != "":
-				ap.play(anim)
+	# Choose parent
+	var parent: Node = null
+	if is_instance_valid(attach_to.get_parent()):
+		parent = attach_to.get_parent()
 	else:
-		var as2d: AnimatedSprite2D = null
-		if vfx_node is AnimatedSprite2D:
-			as2d = vfx_node as AnimatedSprite2D
-		else:
-			var fb: Node = vfx_node.get_node_or_null("Flipbook")
-			if fb is AnimatedSprite2D:
-				as2d = fb as AnimatedSprite2D
-		if as2d != null and as2d.sprite_frames != null and not as2d.is_playing():
-			var names := as2d.sprite_frames.get_animation_names()
-			var anim_name: StringName = (names[0] if names.size() > 0 else &"default")
-			as2d.play(anim_name)
+		parent = get_tree().current_scene
+	parent.add_child(inst)
 
-	# ✅ Let the VFX scene control its life; we just wait for it to free
-	await vfx_node.tree_exited
+	# Position for 2D / UI
+	if inst is Node2D and attach_to is Node2D:
+		var n2d: Node2D = inst
+		var a2d: Node2D = attach_to
+		n2d.global_position = a2d.global_position + offset
+	elif inst is Control and attach_to is Control:
+		var nc: Control = inst
+		var ac: Control = attach_to
+		nc.global_position = ac.global_position + offset
+
+	# DO NOT touch AnimatedSprite2D at all.
+	# If the scene has an AnimationPlayer, try to play something.
+	var used_animplayer: bool = false
+	var ap: AnimationPlayer = inst.find_child("AnimationPlayer", true, false)
+	if ap != null:
+		var anim: StringName = ap.assigned_animation
+		if String(anim) == "":
+			var list: PackedStringArray = ap.get_animation_list()
+			if list.size() > 0:
+				anim = StringName(list[0])
+		if String(anim) != "":
+			ap.play(anim)
+			used_animplayer = true
+
+	# Auto-despawn only if the VFX doesn't self-despawn
+	if not inst.is_in_group("self_despawn") and inst.get_tree() != null:
+		var secs: float = 0.8  # safe default since we don't measure duration
+		var tmr: SceneTreeTimer = inst.get_tree().create_timer(secs)
+		tmr.timeout.connect(func ():
+			if is_instance_valid(inst) and not inst.is_queued_for_deletion():
+				inst.queue_free()
+		)
+
+	return inst
+	
+func play_on_targets(scene_path: String, targets: Array, offset: Vector2 = Vector2.ZERO) -> void:
+	# 1) Spawn all first → parallel
+	var nodes: Array[Node] = []
+	for t in targets:
+		if is_instance_valid(t):
+			var n: Node = play_one_shot(scene_path, t, offset)
+			if n != null:
+				nodes.append(n)
+
+	# 2) Await exits (no serial awaits in the loop above)
+	for n in nodes:
+		if is_instance_valid(n):
+			await n.tree_exited
 	
 func play_projectile(projectile_scene: String, from_node: Node, to_node: Node, speed_px_s: float = 900.0, impact_scene: String = "", impact_offset: Vector2 = Vector2.ZERO) -> void:
 	if projectile_scene == "" or not is_instance_valid(from_node) or not is_instance_valid(to_node):
