@@ -4,6 +4,8 @@ var all_characters: Array[Character] = []
 var active_party_order: Array[Character] = []
 var max_party_size: int = 4
 
+const VFX_HEAL_SHIMMER: VfxSpec = preload("res://data/skills/vfx_heal_shimmer.tres")
+
 func _init() -> void:
 	_initialize_characters()
 
@@ -30,6 +32,7 @@ func _initialize_characters():
 	heal.resource_cost = 2
 	heal.effect_value = 10
 	heal.effect_type = EffectTypes.Types.HEAL
+	heal.vfx = VFX_HEAL_SHIMMER
 
 	var mass_heal = Skill.new()
 	mass_heal.name = "Mass Heal"
@@ -37,6 +40,7 @@ func _initialize_characters():
 	mass_heal.resource_cost = 2
 	mass_heal.effect_value = 20
 	mass_heal.effect_type = EffectTypes.Types.HEAL
+	mass_heal.vfx = VFX_HEAL_SHIMMER
 		
 	var character1 = Character.new()
 	character1.name = "Lazarus"

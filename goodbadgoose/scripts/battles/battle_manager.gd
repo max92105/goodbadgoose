@@ -12,6 +12,8 @@ func _init():
 
 func register_battle_scene(scene: Node):
 	battle_scene = scene
+	var layer: Node = battle_scene.get_node_or_null("SpriteLayer/VfxLayer")
+	battle_VFX.set_parent(layer if layer != null else battle_scene)
 	
 func initialize(battle_data: BattleData):
 		data = battle_data
@@ -161,32 +163,58 @@ func attack(attacker: BattleActor, targets: Array):
 func defend():
 	print("Do Nothing")
 
-func use_skill(user: BattleActor, skill: Skill, targets: Array):
-	
+func use_skill(user: BattleActor, skill: Skill, targets: Array) -> void:
+	# Resource check
 	if user.current_resource < skill.resource_cost:
 		return
-		
-	user.use_resource(skill.resource_cost);
-	
-	var color = null;
-	
+	user.use_resource(skill.resource_cost)
+
+	# Resolve scene nodes for caster & targets (filter out nulls)
+	var caster_node: Node = battle_scene._find_sprite_for_actor(user)
+	var target_nodes: Array[Node] = []
+	for t in targets:
+		var tn: Node = battle_scene._find_sprite_for_actor(t)
+		if tn != null:
+			target_nodes.append(tn)
+
+	# 🔹 Play the VFX defined on the Skill (data-driven)
+	# (Will do cast -> projectile/impact depending on your VfxSpec)
+	if skill.vfx != null:
+		await battle_VFX.play_for_skill(caster_node, target_nodes, skill.vfx)
+
+	# Apply effects and show numbers
+	var color: Color = Color.WHITE
 	for target in targets:
-		if skill.effect_type == EffectTypes.Types.DAMAGE:
-			target.take_damage(skill.effect_value)
-			color = Color.RED
-		if skill.effect_type == EffectTypes.Types.HEAL:
-			target.heal(skill.effect_value)
-			color = Color.GREEN
-		if skill.effect_type == EffectTypes.Types.RESSOURCE_RECOVERY:
-			print("Not Handle yet")
+		match skill.effect_type:
+			EffectTypes.Types.DAMAGE:
+				target.take_damage(skill.effect_value)
+				color = Color.RED
 
-		var sprite = battle_scene._find_sprite_for_actor(target)
-		if sprite:	
+			EffectTypes.Types.HEAL:
+				target.heal(skill.effect_value)
+				color = Color.GREEN
+
+			EffectTypes.Types.RESSOURCE_RECOVERY:
+				# TODO: implement your resource logic; using a blue-ish text color for now
+				# target.recover_resource(skill.effect_value)
+				color = Color(0.25, 0.6, 1.0)
+
+			_:
+				# Unknown type; do nothing
+				pass
+
+		# Floating text + optional fade behavior
+		var sprite: Node = battle_scene._find_sprite_for_actor(target)
+		if sprite != null:
 			battle_VFX.show_floating_text(sprite, str(abs(skill.effect_value)), color)
-			if target.is_dead() and skill.effect_value > 0:
-				battle_VFX.fade_out_node(sprite)
 
-	await battle_scene.wait(1)
+			# Keep your previous behavior for DAMAGE fades
+			if skill.effect_type == EffectTypes.Types.DAMAGE and target.is_dead():
+				battle_VFX.fade_out_node(sprite)
+			# NOTE: if you want revive-on-heal in the future, add a fade-in here.
+
+	# Short pacing delay (feel free to tweak)
+	await battle_scene.wait(0.5)
 	
 func use_item(item: Item, targets: Array):
 		

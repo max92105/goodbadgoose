@@ -15,6 +15,7 @@ const CHARACTER_HUD_SCENE := "res://scenes/battles/ui/CharacterHUD.tscn"
 const CHARACTER_PANEL_SCENE := "res://scenes/battles/ui/CharacterPanel.tscn"
 const ITEM_LOOTED_ROW_SCENE := "res://scenes/battles/ui/ItemLootedRow.tscn"
 
-const FLOATING_TEXT_SCENE := "res://scenes/battles/vfx/FloatingText.tscn"
+const FLOATING_TEXT_SCENE := "res://scenes/battles/vfxs/FloatingText.tscn"
+const HEAL_SHIMMER := "res://scenes/battles/vfxs/skills/HealShimmer.tscn"
 
 const PLAYER_SCENE := "res://scenes/Player.tscn"

@@ -23,6 +23,9 @@ expand_mode = 3
 
 [node name="SpriteLayer" type="Node2D" parent="."]
 
+[node name="VfxLayer" type="Node2D" parent="SpriteLayer"]
+z_index = 10
+
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(576, 324)
 
