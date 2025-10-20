@@ -66,7 +66,7 @@ func _spawn_characters():
 
 		# Instantiate the character's sprite scene
 		var character_sprite: Node2D = load(actor.battle_sprite_scene).instantiate()
-		character_sprite.call("set_character", actor)
+		character_sprite.call("set_battle_actor", actor)
 		character_sprite.add_to_group("battle_actor_sprites")
 		character_sprite.clicked.connect(_on_ally_clicked)
 		character_sprite.name = "CharacterSprite"
@@ -141,8 +141,8 @@ func _create_enemy_sprite(enemy: Enemy, slot: Node2D) -> Node2D:
 	container.position = slot.global_position
 	container.set_meta("battle_actor", enemy)
 	
-	var enemy_sprite = load(SceneRegistry.ENEMY_SPRITE_SCENE).instantiate()
-	enemy_sprite.set_enemy(enemy)
+	var enemy_sprite = load(SceneRegistry.BATTLE_ACTOR_SPRITE_SCENE).instantiate()
+	enemy_sprite.set_battle_actor(enemy)
 	enemy_sprite.add_to_group("battle_actor_sprites")
 	enemy_sprite.set_targetable(false)
 	enemy_sprite.clicked.connect(_on_enemy_clicked)

@@ -8,8 +8,7 @@ const VICTORY_SCREEN := "res://scenes/battles/ui/VictoryScreen.tscn"
 const COMMAND_MENU_SCENE := "res://scenes/menus/CommandMenu.tscn"
 const GAME_MENU := "res://scenes/menus/GameMenu.tscn"
 
-const CHARACTER_SPRITE_SCENE := "res://scenes/actors/CharacterSprite.tscn"
-const ENEMY_SPRITE_SCENE := "res://scenes/actors/EnemySprite.tscn"
+const BATTLE_ACTOR_SPRITE_SCENE := "res://scenes/actors/BattleActorSprite.tscn"
 
 const CHARACTER_HUD_SCENE := "res://scenes/battles/ui/CharacterHUD.tscn"
 const CHARACTER_PANEL_SCENE := "res://scenes/battles/ui/CharacterPanel.tscn"

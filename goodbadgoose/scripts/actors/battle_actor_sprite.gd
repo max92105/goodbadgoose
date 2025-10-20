@@ -1,28 +1,28 @@
-class_name CharacterSprite
+class_name BattleActorSprite
 extends Node2D
-
-signal clicked(enemy)
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var glow: ColorRect = $Glow
 @onready var area: Area2D = $Area2D
 
-var _character: Character
+signal clicked(batlle_actor)
+
+var _battle_actor: BattleActor = null
 var _targetable: bool = false
 
-func set_character(character: Character):
-	_character = character
+func set_battle_actor(battle_actor: BattleActor):
+	_battle_actor = battle_actor
 
 func _ready():
 	area.input_event.connect(_on_input_event)
 	area.mouse_entered.connect(_on_mouse_entered)
 	area.mouse_exited.connect(_on_mouse_exited)
-
+#
 func _on_input_event(viewport, event, shape_idx):
 	if not _targetable:
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		clicked.emit(_character)
+		clicked.emit(_battle_actor)
 
 func set_targetable(enabled: bool) -> void:
 	_targetable = enabled
