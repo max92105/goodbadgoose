@@ -19,6 +19,11 @@ config/features=PackedStringArray("4.4", "GL Compatibility")
 Globals="*res://scripts/globals.gd"
 SceneRegistry="*res://scripts/Registries/scene_registry.gd"
 
+[display]
+
+window/stretch/mode="viewport"
+window/stretch/scale_mode="integer"
+
 [dotnet]
 
 project/assembly_name="GoodbadGoose"
