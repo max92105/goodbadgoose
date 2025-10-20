@@ -9,6 +9,8 @@ const COMMAND_MENU_SCENE := "res://scenes/menus/CommandMenu.tscn"
 const GAME_MENU := "res://scenes/menus/GameMenu.tscn"
 
 const BATTLE_ACTOR_SPRITE_SCENE := "res://scenes/actors/BattleActorSprite.tscn"
+const NINJA_SPRITE_SCENE := "res://scenes/actors/NinjaSprite.tscn"
+const PRIEST_SPRITE_SCENE := "res://scenes/actors/PriestSprite.tscn"
 
 const CHARACTER_HUD_SCENE := "res://scenes/battles/ui/CharacterHUD.tscn"
 const CHARACTER_PANEL_SCENE := "res://scenes/battles/ui/CharacterPanel.tscn"

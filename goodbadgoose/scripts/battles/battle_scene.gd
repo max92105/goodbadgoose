@@ -141,7 +141,7 @@ func _create_enemy_sprite(enemy: Enemy, slot: Node2D) -> Node2D:
 	container.position = slot.global_position
 	container.set_meta("battle_actor", enemy)
 	
-	var enemy_sprite = load(SceneRegistry.BATTLE_ACTOR_SPRITE_SCENE).instantiate()
+	var enemy_sprite = load(enemy.battle_sprite_scene).instantiate()
 	enemy_sprite.set_battle_actor(enemy)
 	enemy_sprite.add_to_group("battle_actor_sprites")
 	enemy_sprite.set_targetable(false)

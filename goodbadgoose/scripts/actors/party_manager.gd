@@ -47,7 +47,7 @@ func _initialize_characters():
 	character1.max_hp = 20
 	character1.current_hp = 20
 	character1.initiative = randi_range(5, 20)
-	character1.battle_sprite_scene = SceneRegistry.BATTLE_ACTOR_SPRITE_SCENE
+	character1.battle_sprite_scene = SceneRegistry.PRIEST_SPRITE_SCENE
 	character1.skills.append(fireblast)
 	character1.skills.append(fireball)
 	character1.skills.append(heal)
@@ -58,21 +58,21 @@ func _initialize_characters():
 	character2.max_hp = 20
 	character2.current_hp = 20
 	character2.initiative = randi_range(5, 20)
-	character2.battle_sprite_scene = SceneRegistry.BATTLE_ACTOR_SPRITE_SCENE
+	character2.battle_sprite_scene = SceneRegistry.PRIEST_SPRITE_SCENE
 	
 	var character3 = Character.new()
 	character3.name = "Sarxian"
 	character3.max_hp = 20
 	character3.current_hp = 20
 	character3.initiative = randi_range(5, 20)
-	character3.battle_sprite_scene = SceneRegistry.BATTLE_ACTOR_SPRITE_SCENE
+	character3.battle_sprite_scene = SceneRegistry.PRIEST_SPRITE_SCENE
 	
 	var character4 = Character.new()
 	character4.name = "Jazog"
 	character4.max_hp = 20
 	character4.current_hp = 20
 	character4.initiative = randi_range(5, 20)
-	character4.battle_sprite_scene = SceneRegistry.BATTLE_ACTOR_SPRITE_SCENE
+	character4.battle_sprite_scene = SceneRegistry.PRIEST_SPRITE_SCENE
 	character4.skills.append(fireblast)
 	character4.skills.append(fireball)
 	character4.skills.append(heal)

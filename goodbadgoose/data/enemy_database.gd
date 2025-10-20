@@ -7,19 +7,22 @@ const ENEMIES := {
 		name = "Slime",
 		size = Slot.Size.SMALL,
 		max_hp = 20,
-		initiative = 10
+		initiative = 10,
+		battle_sprite_scene = 'res://scenes/actors/SlimeSprite.tscn'
 	},
 	"bat": {
 		name = "Bat",
 		size = Slot.Size.SMALL,
 		max_hp = 10,
-		initiative = 18
+		initiative = 18,
+		battle_sprite_scene = 'res://scenes/actors/BatSprite.tscn'
 	},
 	"ogre": {
 		name = "Ogre",
 		size = Slot.Size.MEDIUM,
 		max_hp = 80,
-		initiative = 6
+		initiative = 6,
+		battle_sprite_scene = 'res://scenes/actors/OgreSprite.tscn'
 	}
 }
 

@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://4hviynfnph2u"]
+
+[ext_resource type="PackedScene" uid="uid://ca8fnuf41d26" path="res://scenes/actors/BattleActorSprite.tscn" id="1_ek6jk"]
+[ext_resource type="Texture2D" uid="uid://ck0fjsw1yeuka" path="res://assets/Bat.png" id="2_sh6tj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kojnk"]
+size = Vector2(57, 46)
+
+[node name="BattleActorSprite" instance=ExtResource("1_ek6jk")]
+
+[node name="Sprite2D" parent="." index="1"]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("2_sh6tj")
+
+[node name="CollisionShape2D" parent="Area2D" index="0"]
+position = Vector2(-1.5, -1)
+shape = SubResource("RectangleShape2D_kojnk")

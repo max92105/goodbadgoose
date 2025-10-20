@@ -10,6 +10,8 @@ extends Resource
 @export var power: int = 10
 @export var skills: Array[Skill] = []
 
+@export var battle_sprite_scene: String
+
 func take_damage(amount: int):
 	current_hp = max(0, current_hp - amount)
 	
