@@ -14,7 +14,6 @@ signal item_selected(item: InventoryItem)
 @onready var option_main_container = $MainPanel/HBox/OptionMargin
 @onready var option_btn_container = $MainPanel/HBox/OptionMargin/OptionScroll/OptionMargin/OptionsContainer
 
-
 func _ready():
 	attack_btn.pressed.connect(func(): command_selected.emit("Attack"))
 	defend_btn.pressed.connect(func(): command_selected.emit("Defend"))
@@ -22,8 +21,6 @@ func _ready():
 	item_btn.pressed.connect(_on_item_pressed)
 	run_btn.pressed.connect(func(): command_selected.emit("Run"))
 	
-
-
 func _on_skill_pressed():
 	command_selected.emit("Skill")
 
@@ -62,7 +59,7 @@ func show_items():
 		option_btn_container.remove_child(child)
 		child.queue_free()
 
-	for inv_item in InventoryManager.get_items():
+	for inv_item in Globals.inventory_manager.get_items():
 		if inv_item.item is Consumable and inv_item.quantity > 0:
 			var btn = Button.new()
 			btn.text = "%s (x%d)" % [inv_item.item.name, inv_item.quantity]

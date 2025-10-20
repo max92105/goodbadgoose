@@ -1,0 +1,46 @@
+[gd_scene load_steps=3 format=3 uid="uid://c77nlrx8fpdu6"]
+
+[ext_resource type="Script" uid="uid://bmkwthqvoduq7" path="res://scripts/menus/title_screen.gd" id="1_gll47"]
+[ext_resource type="Script" uid="uid://b5uccmcbak4dr" path="res://scripts/menus/title_screen_menu.gd" id="2_b5l2e"]
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gll47")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Menu" type="VBoxContainer" parent="PanelContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("2_b5l2e")
+
+[node name="NewGame" type="Button" parent="PanelContainer/Menu"]
+layout_mode = 2
+text = "New game"
+
+[node name="Continue" type="Button" parent="PanelContainer/Menu"]
+layout_mode = 2
+text = "Continue"
+
+[node name="Exit" type="Button" parent="PanelContainer/Menu"]
+layout_mode = 2
+text = "Exit"
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/Menu"]
+layout_mode = 2
+
+[node name="Sandbox" type="Button" parent="PanelContainer/Menu"]
+layout_mode = 2
+text = "Sandbox"

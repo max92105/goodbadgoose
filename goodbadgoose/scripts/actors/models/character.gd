@@ -5,8 +5,6 @@ var level : int = 1
 var current_experience : int = 0
 var experience_to_next_level: int = 100
 
-@export var battle_sprite_scene: PackedScene
-
 func gain_exp(experience: int):
 	current_experience += experience
 
