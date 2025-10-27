@@ -30,10 +30,18 @@ func start():
 
 	Globals.game_manager.game_state.current_mode = GameState.Mode.BATTLE
 	
+	# Start battle music
+	if Globals.audio_manager:
+		Globals.audio_manager.play_music("res://assets/audio/music/BGM7　Twilight Battle.ogg", 1.0, true)
+	
 	next_turn()
 
 func end_battle():
 	var battle_reward = RewardSystem.generate_rewards(data.enemies)
+	
+	# Stop battle music with fade out
+	if Globals.audio_manager:
+		Globals.audio_manager.stop_music(1.5)
 	
 	await display_victory_screen(battle_reward)
 	
@@ -45,6 +53,10 @@ func end_battle():
 		Globals.map_manager.current_map.visible = true
 	if Globals.map_manager.player:
 		Globals.map_manager.player.visible = true
+		
+	# Resume exploration music if it exists
+	if Globals.audio_manager:
+		Globals.audio_manager.play_music("res://assets/audio/music/exploration_music.ogg", 1.0, true)
 		
 	Globals.game_manager.enter_exploration()
 	
@@ -146,7 +158,11 @@ func execute_enemy_action(enemy : Enemy, targets : Array, battle_action : Battle
 			if targets.size() > 0:
 				attack(enemy, targets)
 
-func attack(attacker: BattleActor, targets: Array):	
+func attack(attacker: BattleActor, targets: Array):
+	# Play attack SFX
+	if Globals.audio_manager:
+		Globals.audio_manager.play_sfx("res://assets/audio/sfx/attack_hit.wav", 0.0)
+	
 	for target in targets:
 		var damage = attacker.deal_damage()
 		target.take_damage(damage)
@@ -200,7 +216,7 @@ func use_skill(user: BattleActor, skill: Skill, targets: Array) -> void:
 	if caster_sprite.has_method("play_and_wait"):
 		await caster_sprite.play_and_wait(&"cast")
 
-	# ------- VFX & EFFECTS (unchanged) -------
+	# ------- VFX & EFFECTS with SFX -------
 	var target_nodes: Array[Node] = []
 	for t in targets:
 		var tn: Node = battle_scene._find_sprite_for_actor(t)
@@ -209,12 +225,20 @@ func use_skill(user: BattleActor, skill: Skill, targets: Array) -> void:
 
 	if skill.vfx != null and caster_sprite != null and target_nodes.size() > 0:
 		if skill.vfx.cast_scene != "" and skill.vfx.cast_scene != null:
-			var cast_inst: Node = battle_VFX.play_one_shot(skill.vfx.cast_scene, caster_sprite)
+			var cast_inst: Node = battle_VFX.play_one_shot_with_sfx(skill.vfx.cast_scene, caster_sprite, skill.vfx.cast_sfx, skill.vfx.cast_sfx_volume)
 			if cast_inst != null:
 				await cast_inst.tree_exited
+		elif skill.vfx.cast_sfx != "":
+			# Play cast SFX even without visual effect
+			if Globals.audio_manager:
+				Globals.audio_manager.play_sfx(skill.vfx.cast_sfx, skill.vfx.cast_sfx_volume)
 
 		if skill.vfx.impact_scene != "" and skill.vfx.impact_scene != null:
-			await battle_VFX.play_on_targets(skill.vfx.impact_scene, target_nodes, Vector2.ZERO)
+			await battle_VFX.play_on_targets_with_sfx(skill.vfx.impact_scene, target_nodes, skill.vfx.impact_sfx, skill.vfx.impact_sfx_volume, Vector2.ZERO)
+		elif skill.vfx.impact_sfx != "":
+			# Play impact SFX even without visual effect
+			if Globals.audio_manager:
+				Globals.audio_manager.play_sfx(skill.vfx.impact_sfx, skill.vfx.impact_sfx_volume)
 
 	var color: Color = Color.WHITE
 	for target in targets:

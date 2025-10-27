@@ -64,7 +64,7 @@ func play_one_shot(scene_path: String, attach_to: Node, offset: Vector2 = Vector
 
 	# DO NOT touch AnimatedSprite2D at all.
 	# If the scene has an AnimationPlayer, try to play something.
-	var used_animplayer: bool = false
+	var _used_animplayer: bool = false
 	var ap: AnimationPlayer = inst.find_child("AnimationPlayer", true, false)
 	if ap != null:
 		var anim: StringName = ap.assigned_animation
@@ -74,7 +74,7 @@ func play_one_shot(scene_path: String, attach_to: Node, offset: Vector2 = Vector
 				anim = StringName(list[0])
 		if String(anim) != "":
 			ap.play(anim)
-			used_animplayer = true
+			_used_animplayer = true
 
 	# Auto-despawn only if the VFX doesn't self-despawn
 	if not inst.is_in_group("self_despawn") and inst.get_tree() != null:
@@ -86,6 +86,15 @@ func play_one_shot(scene_path: String, attach_to: Node, offset: Vector2 = Vector
 		)
 
 	return inst
+
+func play_one_shot_with_sfx(scene_path: String, attach_to: Node, sfx_path: String = "", sfx_volume: float = 0.0, offset: Vector2 = Vector2.ZERO) -> Node:
+	"""Play a one-shot VFX with optional sound effect"""
+	# Play the sound effect if provided
+	if sfx_path != "" and Globals.audio_manager:
+		Globals.audio_manager.play_sfx(sfx_path, sfx_volume)
+	
+	# Play the visual effect
+	return play_one_shot(scene_path, attach_to, offset)
 	
 func play_on_targets(scene_path: String, targets: Array, offset: Vector2 = Vector2.ZERO) -> void:
 	# 1) Spawn all first → parallel
@@ -100,6 +109,15 @@ func play_on_targets(scene_path: String, targets: Array, offset: Vector2 = Vecto
 	for n in nodes:
 		if is_instance_valid(n):
 			await n.tree_exited
+
+func play_on_targets_with_sfx(scene_path: String, targets: Array, sfx_path: String = "", sfx_volume: float = 0.0, offset: Vector2 = Vector2.ZERO) -> void:
+	"""Play VFX on multiple targets with optional sound effect"""
+	# Play the sound effect once (not per target to avoid audio spam)
+	if sfx_path != "" and Globals.audio_manager and targets.size() > 0:
+		Globals.audio_manager.play_sfx(sfx_path, sfx_volume)
+	
+	# Play visual effects on all targets
+	await play_on_targets(scene_path, targets, offset)
 	
 func play_projectile(projectile_scene: String, from_node: Node, to_node: Node, speed_px_s: float = 900.0, impact_scene: String = "", impact_offset: Vector2 = Vector2.ZERO) -> void:
 	if projectile_scene == "" or not is_instance_valid(from_node) or not is_instance_valid(to_node):
@@ -153,7 +171,7 @@ func play_projectile(projectile_scene: String, from_node: Node, to_node: Node, s
 
 	# Impact
 	if impact_scene != "":
-		await play_one_shot(impact_scene, to_node, impact_offset)
+		play_one_shot(impact_scene, to_node, impact_offset)
 
 	proj_node.queue_free()
 
@@ -161,16 +179,25 @@ func play_for_skill(caster_node: Node, targets_nodes: Array, spec: VfxSpec) -> v
 	if spec == null:
 		return
 
-	# 1) cast on caster
+	# 1) cast on caster with SFX
 	if spec.cast_scene != "":
-		await play_one_shot(spec.cast_scene, caster_node, spec.caster_offset)
+		play_one_shot_with_sfx(spec.cast_scene, caster_node, spec.cast_sfx, spec.cast_sfx_volume, spec.caster_offset)
+	elif spec.cast_sfx != "":
+		# Play cast SFX even if there's no visual effect
+		if Globals.audio_manager:
+			Globals.audio_manager.play_sfx(spec.cast_sfx, spec.cast_sfx_volume)
 
 	# 2) projectile OR direct impact on each target
 	if spec.projectile_scene != "":
 		for i in targets_nodes.size():
 			var tnode: Node = targets_nodes[i]
 			await play_projectile(spec.projectile_scene, caster_node, tnode, spec.speed_px_s, spec.impact_scene, spec.target_offset)
+			# Play impact SFX with projectile impact
+			if spec.impact_sfx != "" and Globals.audio_manager:
+				Globals.audio_manager.play_sfx(spec.impact_sfx, spec.impact_sfx_volume)
 	elif spec.impact_scene != "":
-		for j in targets_nodes.size():
-			var tnode2: Node = targets_nodes[j]
-			await play_one_shot(spec.impact_scene, tnode2, spec.target_offset)
+		await play_on_targets_with_sfx(spec.impact_scene, targets_nodes, spec.impact_sfx, spec.impact_sfx_volume, spec.target_offset)
+	elif spec.impact_sfx != "":
+		# Play impact SFX even if there's no visual effect
+		if Globals.audio_manager and targets_nodes.size() > 0:
+			Globals.audio_manager.play_sfx(spec.impact_sfx, spec.impact_sfx_volume)

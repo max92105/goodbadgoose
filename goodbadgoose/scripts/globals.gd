@@ -13,6 +13,7 @@ var encounter_manager : EncounterManager
 var battle_manager : BattleManager
 var party_manager : PartyManager
 var inventory_manager : InventoryManager
+var audio_manager : AudioManager
 
 func init_manager() -> bool:
 	if(!is_initialized):
@@ -21,6 +22,10 @@ func init_manager() -> bool:
 		battle_manager = BattleManager.new()
 		party_manager = PartyManager.new()
 		inventory_manager = InventoryManager.new()
+		audio_manager = AudioManager.new()
+		
+		# Add AudioManager to the scene tree so it can play audio
+		add_child(audio_manager)
 		
 		is_initialized = true
 		
