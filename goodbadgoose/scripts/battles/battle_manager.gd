@@ -30,10 +30,18 @@ func start():
 
 	Globals.game_manager.game_state.current_mode = GameState.Mode.BATTLE
 	
+	# Start battle music
+	if Globals.audio_manager:
+		Globals.audio_manager.play_music("res://assets/audio/music/BGM7　Twilight Battle.ogg", 1.0, true)
+	
 	next_turn()
 
 func end_battle():
 	var battle_reward = RewardSystem.generate_rewards(data.enemies)
+	
+	# Stop battle music with fade out
+	if Globals.audio_manager:
+		Globals.audio_manager.stop_music(1.5)
 	
 	await display_victory_screen(battle_reward)
 	
@@ -45,6 +53,10 @@ func end_battle():
 		Globals.map_manager.current_map.visible = true
 	if Globals.map_manager.player:
 		Globals.map_manager.player.visible = true
+		
+	# Resume exploration music if it exists
+	if Globals.audio_manager:
+		Globals.audio_manager.play_music("res://assets/audio/music/exploration_music.ogg", 1.0, true)
 		
 	Globals.game_manager.enter_exploration()
 	
@@ -146,7 +158,11 @@ func execute_enemy_action(enemy : Enemy, targets : Array, battle_action : Battle
 			if targets.size() > 0:
 				attack(enemy, targets)
 
-func attack(attacker: BattleActor, targets: Array):	
+func attack(attacker: BattleActor, targets: Array):
+	# Play attack SFX
+	if Globals.audio_manager:
+		Globals.audio_manager.play_sfx("res://assets/audio/sfx/attack_hit.wav", 0.0)
+	
 	for target in targets:
 		var damage = attacker.deal_damage()
 		target.take_damage(damage)
@@ -169,56 +185,91 @@ func use_skill(user: BattleActor, skill: Skill, targets: Array) -> void:
 		return
 	user.use_resource(skill.resource_cost)
 
-	# Resolve scene nodes for caster & targets (filter out nulls)
-	var caster_node: Node = battle_scene._find_sprite_for_actor(user)
+	var caster_sprite := battle_scene._find_sprite_for_actor(user) as BattleActorSprite
+	if caster_sprite == null:
+		push_warning("No BattleActorSprite found for user.")
+		return
+
+	# Remember starting spot
+	caster_sprite.remember_home()
+
+	# Determine current facing (right if NOT flipped)
+	var facing_right := true
+	if caster_sprite.as2d:
+		facing_right = not caster_sprite.as2d.flip_h
+	elif caster_sprite.sprite:
+		facing_right = not caster_sprite.sprite.flip_h
+
+	# Forward vector (tweak distance/duration to taste)
+	var forward: Vector2
+	if facing_right:
+		forward = Vector2(-128, 0)
+	else:
+		forward = Vector2(128, 0)
+
+	var move_time := 0.8
+
+	# —— MOVE IN while "move" anim plays ——
+	await caster_sprite.move_with_anim(forward, move_time, &"move", false)
+
+	# —— CAST (no movement) ——
+	if caster_sprite.has_method("play_and_wait"):
+		await caster_sprite.play_and_wait(&"cast")
+
+	# ------- VFX & EFFECTS with SFX -------
 	var target_nodes: Array[Node] = []
 	for t in targets:
 		var tn: Node = battle_scene._find_sprite_for_actor(t)
 		if tn != null:
 			target_nodes.append(tn)
 
-	# --- VFX: cast once, then impact on all targets in parallel ---
-	if skill.vfx != null and caster_node != null and target_nodes.size() > 0:
-		# 1) Optional cast on the user (await its end so timing feels right)
+	if skill.vfx != null and caster_sprite != null and target_nodes.size() > 0:
 		if skill.vfx.cast_scene != "" and skill.vfx.cast_scene != null:
-			var cast_inst: Node = battle_VFX.play_one_shot(skill.vfx.cast_scene, caster_node)
+			var cast_inst: Node = battle_VFX.play_one_shot_with_sfx(skill.vfx.cast_scene, caster_sprite, skill.vfx.cast_sfx, skill.vfx.cast_sfx_volume)
 			if cast_inst != null:
 				await cast_inst.tree_exited
+		elif skill.vfx.cast_sfx != "":
+			# Play cast SFX even without visual effect
+			if Globals.audio_manager:
+				Globals.audio_manager.play_sfx(skill.vfx.cast_sfx, skill.vfx.cast_sfx_volume)
 
-		# 2) Impacts on every target at the same time
 		if skill.vfx.impact_scene != "" and skill.vfx.impact_scene != null:
-			# Runs in parallel internally; returns after the last one finishes
-			await battle_VFX.play_on_targets(skill.vfx.impact_scene, target_nodes, Vector2.ZERO)
+			await battle_VFX.play_on_targets_with_sfx(skill.vfx.impact_scene, target_nodes, skill.vfx.impact_sfx, skill.vfx.impact_sfx_volume, Vector2.ZERO)
+		elif skill.vfx.impact_sfx != "":
+			# Play impact SFX even without visual effect
+			if Globals.audio_manager:
+				Globals.audio_manager.play_sfx(skill.vfx.impact_sfx, skill.vfx.impact_sfx_volume)
 
-	# --- Apply effects and show numbers ---
 	var color: Color = Color.WHITE
 	for target in targets:
 		match skill.effect_type:
 			EffectTypes.Types.DAMAGE:
-				target.take_damage(skill.effect_value)
-				color = Color.RED
-
+				target.take_damage(skill.effect_value); color = Color.RED
 			EffectTypes.Types.HEAL:
-				target.heal(skill.effect_value)
-				color = Color.GREEN
-
+				target.heal(skill.effect_value); color = Color.GREEN
 			EffectTypes.Types.RESSOURCE_RECOVERY:
-				# Implement resource logic when ready
-				# target.recover_resource(skill.effect_value)
 				color = Color(0.25, 0.6, 1.0)
-
 			_:
 				pass
 
-		# Floating text + optional fade behavior
 		var sprite: Node = battle_scene._find_sprite_for_actor(target)
 		if sprite != null:
 			battle_VFX.show_floating_text(sprite, str(abs(skill.effect_value)), color)
-
 			if skill.effect_type == EffectTypes.Types.DAMAGE and target.is_dead():
 				battle_VFX.fade_out_node(sprite)
+				
+	# —— Flip to go back, MOVE BACK while "move" anim plays ——
+	if facing_right:
+		caster_sprite.face_left()	
+	else:
+		caster_sprite.face_right()
 
-	# Pacing (optional)
+	await caster_sprite.go_home_with_anim(move_time, &"move", true)
+
+	# End state: face right + idle
+	caster_sprite.face_right()
+	caster_sprite.play_idle()
+
 	await battle_scene.wait(0.5)
 	
 func use_item(item: Item, targets: Array):
@@ -247,7 +298,9 @@ func use_item(item: Item, targets: Array):
 func check_battle_end():
 	if data.enemies.all(func(enemy): return enemy.is_dead()):
 		print("🎉 Victory!")
+		Globals.game_manager.game_state.current_mode = GameState.Mode.VICTORY
 		end_battle()
 	elif data.characters.all(func(character): return character.is_dead()):
 		print("💀 Defeat! Game Over.")
+		Globals.game_manager.game_state.current_mode = GameState.Mode.DEFEAT
 		end_battle()

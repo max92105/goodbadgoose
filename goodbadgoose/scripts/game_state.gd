@@ -1,7 +1,7 @@
 class_name GameState
 extends Node
 
-enum Mode { EXPLORATION, BATTLE, MENU, TRANSITIONING}
+enum Mode { EXPLORATION, BATTLE, VICTORY, DEFEAT, MENU, TRANSITIONING }
 var current_mode: Mode = Mode.EXPLORATION
 
 func can_trigger_encounter() -> bool:

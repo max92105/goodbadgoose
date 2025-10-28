@@ -70,6 +70,7 @@ func _spawn_characters():
 		character_sprite.add_to_group("battle_actor_sprites")
 		character_sprite.clicked.connect(_on_ally_clicked)
 		character_sprite.name = "CharacterSprite"
+		character_sprite.call_deferred("face_right")
 		container.add_child(character_sprite)
 		
 		sprite_layer.add_child(container)
@@ -146,14 +147,27 @@ func _create_enemy_sprite(enemy: Enemy, slot: Node2D) -> Node2D:
 	enemy_sprite.add_to_group("battle_actor_sprites")
 	enemy_sprite.set_targetable(false)
 	enemy_sprite.clicked.connect(_on_enemy_clicked)
+	enemy_sprite.call_deferred("face_right")
 	container.add_child(enemy_sprite)
 
 	return container
 
-func _find_sprite_for_actor(actor: BattleActor) -> Node:
+# In BattleScene.gd
+func _find_sprite_for_actor(actor: BattleActor) -> BattleActorSprite:
 	for node in sprite_layer.get_children():
-		if node.has_meta("battle_actor") and node.get_meta("battle_actor") == actor:
+		# Prefer the type check if your script has `class_name BattleActorSprite`
+		if node is BattleActorSprite and node.get(" _battle_actor") == actor:
 			return node
+
+		# Fallback to meta if you still use it
+		if node.has_meta("battle_actor") and node.get_meta("battle_actor") == actor:
+			# If the meta is on a wrapper, try to find the scripted child
+			if node is BattleActorSprite:
+				return node
+			for child in node.get_children():
+				if child is BattleActorSprite:
+					return child
+			return node as BattleActorSprite  # may be null if not scripted
 	return null
 
 func _show_command_menu(actor: Character):
