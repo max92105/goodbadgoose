@@ -3,6 +3,7 @@ extends Node
 var is_initialized : bool = false
 
 var game_manager : GameManager = null : set = set_game_manager
+var event_bus : EventBus = null
 
 func set_game_manager(value: GameManager) -> void:
 	if game_manager == null:
@@ -17,6 +18,8 @@ var audio_manager : AudioManager
 
 func init_manager() -> bool:
 	if(!is_initialized):
+		event_bus = EventBus.new()	
+
 		map_manager = MapManager.new()
 		encounter_manager = EncounterManager.new()
 		battle_manager = BattleManager.new()
@@ -24,9 +27,12 @@ func init_manager() -> bool:
 		inventory_manager = InventoryManager.new()
 		audio_manager = AudioManager.new()
 		
-		# Add AudioManager to the scene tree so it can play audio
 		add_child(audio_manager)
+		add_child(event_bus)
 		
+		event_bus.music_change_requested.connect(audio_manager.play_music)
+		event_bus.sfx_play_requested.connect(audio_manager.play_sfx)
+
 		is_initialized = true
 		
 	return is_initialized

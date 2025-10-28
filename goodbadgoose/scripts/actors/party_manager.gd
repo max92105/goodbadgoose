@@ -4,89 +4,25 @@ var all_characters: Array[Character] = []
 var active_party_order: Array[Character] = []
 var max_party_size: int = 4
 
-const VFX_HEAL_SHIMMER: VfxSpec = preload("res://data/skills/vfx_heal_shimmer.tres")
-
 func _init() -> void:
-	_initialize_characters()
+	_initialize_default_party()
 
-func _initialize_characters():
+func _initialize_default_party():
 	all_characters.clear()
-
-	var fireblast = Skill.new()
-	fireblast.name = "Fireblast"
-	fireblast.target_type = TargetingSystem.TargetTypes.ENEMY
-	fireblast.resource_cost = 1
-	fireblast.effect_value = 20
-	fireblast.effect_type = EffectTypes.Types.DAMAGE
-
-	var fireball = Skill.new()
-	fireball.name = "Fireball"
-	fireball.target_type = TargetingSystem.TargetTypes.ALL_ENEMIES
-	fireball.resource_cost = 2
-	fireball.effect_value = 10
-	fireball.effect_type = EffectTypes.Types.DAMAGE
-
-	var heal = Skill.new()
-	heal.name = "Heal"
-	heal.target_type = TargetingSystem.TargetTypes.ALLY
-	heal.resource_cost = 2
-	heal.effect_value = 10
-	heal.effect_type = EffectTypes.Types.HEAL
-	heal.vfx = VFX_HEAL_SHIMMER
-
-	var mass_heal = Skill.new()
-	mass_heal.name = "Mass Heal"
-	mass_heal.target_type = TargetingSystem.TargetTypes.ALL_ALLIES
-	mass_heal.resource_cost = 2
-	mass_heal.effect_value = 20
-	mass_heal.effect_type = EffectTypes.Types.HEAL
-	mass_heal.vfx = VFX_HEAL_SHIMMER
-		
-	var character1 = Character.new()
-	character1.name = "Lazarus"
-	character1.max_hp = 20
-	character1.current_hp = 20
-	character1.initiative = randi_range(5, 20)
-	character1.battle_sprite_scene = SceneRegistry.PRIEST_SPRITE_SCENE
-	character1.skills.append(fireblast)
-	character1.skills.append(fireball)
-	character1.skills.append(heal)
-	character1.skills.append(mass_heal)
-
-	var character2 = Character.new()
-	character2.name = "Faolyhn"
-	character2.max_hp = 20
-	character2.current_hp = 20
-	character2.initiative = randi_range(5, 20)
-	character2.battle_sprite_scene = SceneRegistry.PRIEST_SPRITE_SCENE
+	active_party_order.clear()
 	
-	var character3 = Character.new()
-	character3.name = "Sarxian"
-	character3.max_hp = 20
-	character3.current_hp = 20
-	character3.initiative = randi_range(5, 20)
-	character3.battle_sprite_scene = SceneRegistry.PRIEST_SPRITE_SCENE
-	
-	var character4 = Character.new()
-	character4.name = "Jazog"
-	character4.max_hp = 20
-	character4.current_hp = 20
-	character4.initiative = randi_range(5, 20)
-	character4.battle_sprite_scene = SceneRegistry.PRIEST_SPRITE_SCENE
-	character4.skills.append(fireblast)
-	character4.skills.append(fireball)
-	character4.skills.append(heal)
-	character4.skills.append(mass_heal)
+	# Load from resources
+	var char1 = CharacterDatabase.create("teelle")
+	var char2 = CharacterDatabase.create("teelle")
+	var char3 = CharacterDatabase.create("teelle")
+	var char4 = CharacterDatabase.create("teelle")
 
-	all_characters.append(character1)
-	all_characters.append(character2)
-	all_characters.append(character3) 
-	all_characters.append(character4)
+	all_characters.append(char1)
+	all_characters.append(char2)
+	all_characters.append(char3)
+	all_characters.append(char4)
 	
-	active_party_order.append(character1)
-	active_party_order.append(character2)
-	active_party_order.append(character3) 
-	active_party_order.append(character4)
+	active_party_order = all_characters.duplicate()
 
 func set_party_order(new_order: Array[Character]):
 	var valid_order := new_order.filter(func(c): return all_characters.has(c)).slice(0, max_party_size)

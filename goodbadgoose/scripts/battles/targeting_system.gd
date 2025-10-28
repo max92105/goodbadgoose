@@ -81,17 +81,17 @@ func handle_click(target):
 
 	match current_type:
 		TargetTypes.ENEMY:
-			if target is Enemy:
+			if target.is_enemy:
 				selected_targets = [target]
 				emit_signal("target_confirmed", selected_targets)
 
 		TargetTypes.ALLY:
-			if target is Character and not target.is_dead():
+			if !target.is_enemy and not target.is_dead():
 				selected_targets = [target]
 				emit_signal("target_confirmed", selected_targets)
 
 		TargetTypes.FAINTED_ALLY:
-			if target is Character and target.is_dead():
+			if !target.is_enemy and target.is_dead():
 				selected_targets = [target]
 				emit_signal("target_confirmed", selected_targets)		
 
