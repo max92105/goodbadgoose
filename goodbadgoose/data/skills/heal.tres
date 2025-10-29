@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_m5sqj")
-name = "heal"
+name = "Heal"
 effect_value = 15
 target_type = 3
 resource_cost = 2

@@ -9,9 +9,6 @@ var ai_pattern: EnemyResource.AIPattern = EnemyResource.AIPattern.RANDOM
 
 var size: Slot.Size = Slot.Size.SMALL
 
-func create_instance() -> Enemy:
-    return Enemy.from_resource(self)
-
 ## Factory: Create enemy from resource data
 static func from_resource(resource: EnemyResource) -> Enemy:
 	var enemy = Enemy.new()

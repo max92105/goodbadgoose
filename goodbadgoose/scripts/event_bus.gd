@@ -10,7 +10,7 @@ signal skill_used(user: BattleActor, skill: Skill, targets: Array)
 
 # Map Events
 signal map_changed(map_path: String)
-signal encounter_triggered(encounter: Encounter)
+signal encounter_triggered(encounter: EncounterResource)
 
 # Audio Events
 signal music_change_requested(music_path: String, fade_duration: float)

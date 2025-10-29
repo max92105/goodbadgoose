@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Encounter" load_steps=2 format=3 uid="uid://umtdlfp0grpv"]
+[gd_resource type="Resource" script_class="EncounterResource" load_steps=2 format=3 uid="uid://umtdlfp0grpv"]
 
 [ext_resource type="Script" uid="uid://6m31h277rgy4" path="res://data/encounters/encounter_resource.gd" id="1_jnmip"]
 

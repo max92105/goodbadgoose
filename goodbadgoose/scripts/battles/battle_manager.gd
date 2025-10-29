@@ -30,18 +30,17 @@ func start():
 
 	Globals.game_manager.game_state.current_mode = GameState.Mode.BATTLE
 	
-	# Start battle music
-	if Globals.audio_manager:
-		Globals.audio_manager.play_music("res://assets/audio/music/BGM7　Twilight Battle.ogg", 1.0, true)
+	# Start battle music from BattleData
+	if data.battle_music:
+		Globals.event_bus.music_change_requested.emit(data.battle_music.resource_path, 1.0)
 	
 	next_turn()
 
 func end_battle():
 	var battle_reward = RewardSystem.generate_rewards(data.enemies)
 	
-	# Stop battle music with fade out
-	if Globals.audio_manager:
-		Globals.audio_manager.stop_music(1.5)
+	# Stop battle music with fade
+	Globals.event_bus.music_change_requested.emit("", 1.5)  # Empty path = stop
 	
 	await display_victory_screen(battle_reward)
 	
@@ -53,11 +52,8 @@ func end_battle():
 		Globals.map_manager.current_map.visible = true
 	if Globals.map_manager.player:
 		Globals.map_manager.player.visible = true
-		
-	# Resume exploration music if it exists
-	if Globals.audio_manager:
-		Globals.audio_manager.play_music("res://assets/audio/music/exploration_music.ogg", 1.0, true)
-		
+	
+	# Resume handled by MapManager.resume_map_after_battle()
 	Globals.game_manager.enter_exploration()
 	
 func display_victory_screen(battle_reward : BattleReward):

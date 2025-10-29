@@ -33,25 +33,53 @@ func trigger_encounter():
 		print("[EncounterManager] Skipping encounter: game is busy")
 		return
 	
-	var region =  Globals.map_manager.current_region
-	if region:
-		var encounter = region.get_random_encounter()
-		if not encounter.is_empty():
-			print("[EncounterManager] Encounter triggered!")
-			disable_step_counter()
-			
-			Globals.map_manager.player.disable_camera()
-			
-			Globals.battle_manager.initialize(set_battle_data(encounter, region))
-			Globals.game_manager.change_gui_scene(SceneRegistry.BATTLE_SCREEN)
-
-func set_battle_data(encounter : Array[Enemy], region : EncounterRegion) -> BattleData:
-	var battle_data = BattleData.new()
-		
-	battle_data.characters = Globals.party_manager.active_party_order;
+	var region = Globals.map_manager.current_region
+	if not region or not region.encounter_enabled:
+		print("[EncounterManager] Encounters disabled for this region")
+		return
 	
-	battle_data.background_path = region.background_path
-	battle_data.slot_layout_path = region.slots_layout_path
-	battle_data.enemies = encounter
+	var encounter = _get_random_encounter(region)
+	if encounter.is_empty():
+		print("[EncounterManager] No valid encounters available")
+		return
+	
+	print("[EncounterManager] Encounter triggered!")
+	disable_step_counter()
+	
+	Globals.map_manager.player.disable_camera()
+	
+	var battle_data = _create_battle_data(encounter, region)
+	Globals.battle_manager.initialize(battle_data)
+	Globals.game_manager.change_gui_scene(SceneRegistry.BATTLE_SCREEN)
+
+func _get_random_encounter(region: RegionResource) -> Array[Enemy]:
+	if region.encounter_pool.is_empty():
+		return []
+	
+	var encounter_resource: EncounterResource = region.encounter_pool.pick_random()
+	return _create_encounter(encounter_resource)
+	
+func _create_encounter(encounter_resource: EncounterResource) -> Array[Enemy]:
+	var enemies: Array[Enemy] = []
+
+	for id in encounter_resource.enemy_counts.keys():
+		var count = encounter_resource.enemy_counts[id]
+		for i in count:
+			var enemy = EnemyDatabase.create(id)
+			if enemy:
+				enemies.append(enemy)
+
+	return enemies
+
+func _create_battle_data(enemies: Array[Enemy], region: RegionResource) -> BattleData:
+	var battle_data = BattleData.new()
+	
+	battle_data.characters = Globals.party_manager.active_party_order
+	battle_data.enemies = enemies
+	
+	# Use region data
+	battle_data.background_path = region.background_texture.resource_path if region.background_texture else ""
+	battle_data.slot_layout_path = region.slot_layout_scene.resource_path if region.slot_layout_scene else ""
+	battle_data.battle_music = region.battle_music
 	
 	return battle_data

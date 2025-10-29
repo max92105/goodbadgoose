@@ -28,11 +28,15 @@ func _init():
 	add_child(sfx_player)
 
 func play_music(music_path: String, fade_in_duration: float = 1.0, loop: bool = true):
-	"""Play background music with optional fade-in"""
-	if music_path == "" or not ResourceLoader.exists(music_path):
-		print("[AudioManager] Music file not found: ", music_path)
+	 
+	if music_path == "":
+		stop_music(fade_in_duration)
 		return
 	
+	if not ResourceLoader.exists(music_path):
+		print("[AudioManager] Music file not found: ", music_path)
+		return
+
 	var audio_stream = load(music_path) as AudioStream
 	if audio_stream == null:
 		print("[AudioManager] Failed to load music: ", music_path)
@@ -53,13 +57,12 @@ func play_music(music_path: String, fade_in_duration: float = 1.0, loop: bool = 
 	
 	music_player.play()
 	is_music_playing = true
-	
 	# Fade in if requested
 	if fade_in_duration > 0:
-		music_player.volume_db = -80.0  # Start very quiet
+		music_player.volume_db = -80.0
 		var tween = create_tween()
 		tween.tween_property(music_player, "volume_db", 0.0, fade_in_duration)
-
+		
 func stop_music(fade_out_duration: float = 1.0):
 	"""Stop background music with optional fade-out"""
 	if not is_music_playing:

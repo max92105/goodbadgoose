@@ -6,14 +6,11 @@ var character_data: CharacterResource
 
 # Progression
 var level: int = 1
-var experience: int = 0
+var current_experience: int = 0
 var experience_to_next_level: int = 100
 
 # Unique character data
 var profession_name: String = "Adventurer"
-
-func create_instance(level: int = 1) -> Character:
-    return Character.from_resource(self, level)
 
 ## Factory: Create character from class resource
 static func from_resource(resource: CharacterResource, start_level: int = 1) -> Character:
@@ -45,15 +42,15 @@ static func from_resource(resource: CharacterResource, start_level: int = 1) -> 
 	
 	return character
 
-func gain_experience(amount: int) -> bool:
-	experience += amount
-	if experience >= experience_to_next_level:
+func gain_exp(amount: int) -> bool:
+	current_experience += amount
+	if current_experience >= experience_to_next_level:
 		return true
 	return false
 
 func level_up() -> void:
 	level += 1
-	experience = 0
+	current_experience = 0
 	experience_to_next_level = int(100 * pow(1.5, level - 1))
 	
 	if character_data:

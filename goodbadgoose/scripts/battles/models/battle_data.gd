@@ -1,7 +1,7 @@
-class_name BattleData
-extends Node
+class_name BattleData extends Node
 
-var background_path : String
-var slot_layout_path : String
-var enemies : Array
-var characters : Array
+var background_path: String
+var slot_layout_path: String
+var enemies: Array[Enemy] = []
+var characters: Array[Character] = []
+var battle_music: AudioStream = null
