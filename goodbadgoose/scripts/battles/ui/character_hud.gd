@@ -14,9 +14,24 @@ class_name CharacterHUD
 @onready var resource_label = $MainPanel/Margin/VBox/ResourceMargin/ResourceVBox/ResourceHBox/ResourceValue
 
 func _ready():
-	print("[CharacterPanel] ready")
+	print("[CharacterHUD] ready for: ", character_name)
+	update_panel()
+
+func initialize(character: Character) -> void:
+	character_name = character.name
+	current_hp = character.current_hp
+	max_hp = character.max_hp
+	current_resource = character.current_resource
+	max_resource = character.max_resource
+	
+	# If already in tree, update immediately
+	if is_inside_tree():
+		update_panel()
 
 func update_panel():
+	if not is_inside_tree():
+		return  # Wait for _ready()
+	
 	name_label.text = character_name
 
 	hp_bar.max_value = max_hp

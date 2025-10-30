@@ -77,39 +77,37 @@ func _spawn_characters():
 
 func update_character_panels(characters: Array):
 	var existing_panels := {}
-	# Index existing panels by character name
 	for panel in character_hud_container.get_children():
 		if panel is CharacterHUD:
 			existing_panels[panel.character_name] = panel
 
-	# Track which characters were updated (for cleanup)
 	var seen_characters := []
 
 	for character in characters:
 		var panel: CharacterHUD = existing_panels.get(character.name)
 
 		if panel == null:
+			# Create new panel
 			panel = load(SceneRegistry.CHARACTER_HUD_SCENE).instantiate() as CharacterHUD
 			if panel == null:
 				push_error("Failed to cast to CharacterHUD!")
 				continue
+			
+			# Initialize with character data
+			panel.initialize(character)
+			
+			# Add to tree
 			character_hud_container.add_child(panel)
 		else:
-			print("   ~ Updating existing panel for:", character.name)
-
-		panel.character_name = character.name
-		panel.current_hp = character.current_hp
-		panel.max_hp = character.max_hp
-		panel.current_resource = character.current_resource
-		panel.max_resource = character.max_resource
-		panel.update_panel()
+			# Update existing panel
+			panel.initialize(character)
 
 		seen_characters.append(character.name)
 
-	# Remove panels for characters no longer in battle
+	# Cleanup
 	for panel in character_hud_container.get_children():
-		if panel is CharacterHUD and not seen_characters.has(panel.character_name):
-			panel.queue_free()
+			if panel is CharacterHUD and not seen_characters.has(panel.character_name):
+				panel.queue_free()
 
 func clear_character_panels():
 	for panel in character_hud_container.get_children():

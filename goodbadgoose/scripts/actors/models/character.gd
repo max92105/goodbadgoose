@@ -18,6 +18,7 @@ static func from_resource(resource: CharacterResource, start_level: int = 1) -> 
 	
 	# Identity
 	character.name = resource.name
+	character.display_name = resource.name
 	character.profession_name = resource.profession_name
 	
 	# Store class reference
