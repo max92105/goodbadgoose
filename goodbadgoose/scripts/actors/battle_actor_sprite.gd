@@ -16,6 +16,9 @@ var _targetable: bool = false
 func set_battle_actor(battle_actor: BattleActor) -> void:
 	_battle_actor = battle_actor
 
+func get_battle_actor() -> BattleActor:
+	return _battle_actor
+
 func _ready() -> void:
 	_init_glow_box_from_collision()
 	_autoplay_default_if_possible()

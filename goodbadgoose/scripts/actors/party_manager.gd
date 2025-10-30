@@ -20,9 +20,9 @@ func _initialize_default_party():
 	char2.name = "Téelle2"
 	char2.display_name = "Téelle2"
 	char3.name = "Téelle3"
-	char2.display_name = "Téelle3"
+	char3.display_name = "Téelle3"
 	char4.name = "Téelle4"
-	char2.display_name = "Téelle4"
+	char4.display_name = "Téelle4"
 
 	all_characters.append(char1)
 	all_characters.append(char2)

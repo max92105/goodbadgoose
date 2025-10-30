@@ -7,6 +7,7 @@ signal battle_ended(victory: bool, rewards: BattleReward)
 signal turn_started(actor: BattleActor)
 signal turn_ended(actor: BattleActor)
 signal skill_used(user: BattleActor, skill: Skill, targets: Array)
+signal actor_died(actor: BattleActor)
 
 # Map Events
 signal map_changed(map_path: String)

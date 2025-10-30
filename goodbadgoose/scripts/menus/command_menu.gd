@@ -15,6 +15,9 @@ signal item_selected(item: InventoryItem)
 @onready var option_btn_container = $MainPanel/HBox/OptionMargin/OptionScroll/OptionMargin/OptionsContainer
 
 func _ready():
+	call_deferred("_connect_signals")
+
+func _connect_signals():
 	attack_btn.pressed.connect(func(): command_selected.emit("Attack"))
 	defend_btn.pressed.connect(func(): command_selected.emit("Defend"))
 	skill_btn.pressed.connect(_on_skill_pressed)

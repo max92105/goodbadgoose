@@ -3,8 +3,8 @@ class_name TargetingSystem
 extends Node
 
 signal target_confirmed(targets: Array)
-signal targeting_started(type)
-signal targeting_canceled
+signal targeting_started(target_type)
+signal targeting_canceled()
 
 enum TargetTypes {
 	NONE,
@@ -26,7 +26,6 @@ var action_type = null
 var action_data = null
 
 func start_targeting(current_actor, ennemies, characters, _action_type, _action_data = null):
-	emit_signal("targeting_started", current_type)
 	is_targeting = true
 	
 	actor = current_actor
@@ -34,6 +33,7 @@ func start_targeting(current_actor, ennemies, characters, _action_type, _action_
 	action_data = _action_data
 	selected_targets.clear()
 	
+	# ✅ SET current_type FIRST, before checking anything
 	if action_type == BattleActions.Actions.ATTACK:
 		current_type = TargetTypes.ENEMY
 	elif action_type == BattleActions.Actions.DEFEND:
@@ -44,7 +44,11 @@ func start_targeting(current_actor, ennemies, characters, _action_type, _action_
 		current_type = action_data.target_type
 	else:
 		current_type = TargetTypes.NONE
-
+	
+	# ✅ NOW emit the signal with correct type
+	emit_signal("targeting_started", current_type)
+	
+	# Handle auto-target types
 	match current_type:
 		TargetTypes.SELF:
 			selected_targets = [actor]
@@ -96,10 +100,16 @@ func handle_click(target):
 				emit_signal("target_confirmed", selected_targets)		
 
 func cancel():
+	if not is_targeting:
+		return
+	
+	reset()
+	emit_signal("targeting_canceled")
+
+func reset():
 	is_targeting = false
 	selected_targets.clear()
 	current_type = TargetTypes.NONE
 	actor = null
 	action_type = null
 	action_data = null
-	emit_signal("targeting_canceled")

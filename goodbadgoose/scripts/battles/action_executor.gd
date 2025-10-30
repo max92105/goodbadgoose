@@ -4,7 +4,7 @@ class_name ActionExecutor extends Node
 signal action_completed(result: Dictionary)
 
 ## Execute a basic attack
-func execute_attack(attacker: BattleActor, targets: Array) -> Dictionary:  # Changed
+func execute_attack(attacker: BattleActor, targets: Array) -> Dictionary:
 	var result = {
 		"action_type": BattleActions.Actions.ATTACK,
 		"attacker": attacker,
@@ -26,7 +26,7 @@ func execute_attack(attacker: BattleActor, targets: Array) -> Dictionary:  # Cha
 	return result
 
 ## Execute a skill
-func execute_skill(user: BattleActor, skill: Skill, targets: Array) -> Dictionary:  # Changed
+func execute_skill(user: BattleActor, skill: Skill, targets: Array) -> Dictionary:
 	var result = {
 		"action_type": BattleActions.Actions.SKILL,
 		"user": user,
@@ -54,7 +54,7 @@ func execute_skill(user: BattleActor, skill: Skill, targets: Array) -> Dictionar
 	return result
 
 ## Execute item use
-func execute_item(item: Item, targets: Array) -> Dictionary:  # Changed
+func execute_item(item: Item, targets: Array) -> Dictionary:
 	var result = {
 		"action_type": BattleActions.Actions.ITEM,
 		"item": item,

@@ -10,6 +10,7 @@ enemy_id = "ogre"
 display_name = "Ogre"
 description = "Big stupid goblinoid"
 max_hp = 50
+max_resource = 0
 power = 10
 defense = 3
 initiative_min = 5
