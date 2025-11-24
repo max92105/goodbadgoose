@@ -1,9 +1,9 @@
 [gd_scene load_steps=2 format=3 uid="uid://u5p7hc0tqwn8"]
 
-[ext_resource type="Script" uid="uid://bkkt4wit6xkmh" path="res://scripts/game_manager.gd" id="1_hwd4i"]
+[ext_resource type="Script" uid="uid://bkkt4wit6xkmh" path="res://scripts/game_manager.gd" id="1_34tde"]
 
 [node name="GameManager" type="Node" node_paths=PackedStringArray("main", "gui")]
-script = ExtResource("1_hwd4i")
+script = ExtResource("1_34tde")
 main = NodePath("Main")
 gui = NodePath("GUI")
 

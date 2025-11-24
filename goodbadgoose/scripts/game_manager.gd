@@ -17,6 +17,21 @@ func _ready() -> void:
 	Globals.init_manager()
 	change_gui_scene(SceneRegistry.TITLE_SCREEN)
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		if game_state.current_mode == GameState.Mode.EXPLORATION:
+			open_game_menu()
+
+func open_game_menu() -> void:
+	change_gui_scene(SceneRegistry.GAME_MENU)
+	get_tree().paused = true
+	game_state.current_mode = GameState.Mode.MENU
+
+func close_game_menu() -> void:
+	clear_gui_scene(true)
+	get_tree().paused = false
+	game_state.current_mode = GameState.Mode.EXPLORATION
+
 func start_game() -> void:
 	Globals.map_manager.prepare_player()
 	clear_gui_scene(true)
@@ -50,19 +65,6 @@ func clear_gui_scene(delete: bool = true, keep_running: bool = false) -> void:
 			current_gui_scene.visible = false
 		else:
 			gui.remove_child(current_gui_scene)
-	
-
-#func change_ui_scene(scene_resource: PackedScene):
-	#unload_current_scene()
-
-	#var scene = scene_resource.instantiate()
-	#add_child(scene)  
-	#current_ui_scene = scene
-	
-#func load_map(target_map_scene_path: String, spawn_point: String):
-	#unload_current_scene()
-	#MapManager.prepare_player()
-	#MapManager.enter_new_map(target_map_scene_path, spawn_point)
 	
 func enter_exploration() -> void:
 	clear_gui_scene()
