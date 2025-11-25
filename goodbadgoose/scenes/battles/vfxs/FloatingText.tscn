@@ -5,5 +5,6 @@
 [sub_resource type="LabelSettings" id="LabelSettings_6xxpb"]
 
 [node name="FloatingText" type="Label"]
+scale = Vector2(1.5, 1.5)
 label_settings = SubResource("LabelSettings_6xxpb")
 script = ExtResource("1_g8umm")

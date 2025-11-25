@@ -65,6 +65,11 @@ func can_use_skill(skill: Skill) -> bool:
 func deal_damage() -> int:
 	return power + randi_range(-2, 2)
 
+func get_health_percent() -> float:
+	if max_hp <= 0:
+		return 1.0
+	return float(current_hp) / float(max_hp)
+
 func _on_death() -> void:
 	is_active = false
 	Globals.event_bus.actor_died.emit(self)

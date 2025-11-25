@@ -12,27 +12,46 @@ func _init(scene: Node):
 	battle_scene = scene
 
 func sequence_attack(result: Dictionary) -> void:
+	var attacker = _find_sprite(result.attacker)
+	if not attacker:
+		return
+	
+	# 1. MOVEMENT PHASE
+	await _move_forward(attacker)
+	
+	# 2. ATTACK ANIMATION
+	if attacker.animator:
+		await attacker.play_animation_and_wait(&"attack")
+	
+	# Attack SFX
 	Globals.audio_manager.play_sfx("res://assets/audio/sfx/attack_hit.wav")
 	
+	# 3. APPLY EFFECTS
 	for hit in result.hits:
-		var sprite = _find_sprite(hit.target)
-		if sprite:
-			_spawn_damage_text(sprite, str(hit.damage), Color.RED)
+		var target_sprite = _find_sprite(hit.target)
+		if target_sprite:
+			_spawn_damage_text(target_sprite, str(hit.damage), Color.RED)
 			
-			if hit.killed:
-				_fade_out_sprite(sprite)
+			# Refresh idle animation based on new health
+			if target_sprite.animator:
+				var health_pct = hit.target.get_health_percent()
+				target_sprite.animator.play_idle(health_pct)
+			
+			if hit.killed and hit.target.is_enemy:
+				_fade_out_sprite(target_sprite)
 	
-	await _wait(0.5)
+	# 4. RETURN PHASE
+	await _move_back(attacker, result.attacker)
+	
+	await _wait(0.3)
 
 func sequence_skill(result: Dictionary, skill: Skill) -> void:
 	var caster = _find_sprite(result.user)
 	if not caster:
 		return
 	
-	# 1. MOVEMENT PHASE - Use animated movement
-	caster.mover.set_home()
-	var move_dir = Vector2(-128, 0) if not caster.animator.is_flipped() else Vector2(128, 0)
-	await caster.move_by_animated(move_dir, MOVE_DURATION)
+	# 1. MOVEMENT PHASE
+	await _move_forward(caster)
 	
 	# 2. CAST PHASE
 	if caster.animator:
@@ -47,7 +66,46 @@ func sequence_skill(result: Dictionary, skill: Skill) -> void:
 		Globals.audio_manager.play_sfx(skill.sfx.cast_sound, skill.sfx.cast_volume)
 	
 	# 3. PROJECTILE PHASE
-	var targets = _get_target_sprites(result.effects)
+	await _handle_projectiles(caster, result.effects, skill)
+	
+	# 4. SHOW EFFECTS
+	_apply_effects(result.effects)
+	
+	# 5. RETURN PHASE
+	await _move_back(caster, result.user)
+	
+	await _wait(0.3)
+
+func sequence_item(result: Dictionary, item: Item) -> void:
+	await _wait(0.5)
+
+func sequence_defend(result: Dictionary) -> void:
+	var defender = _find_sprite(result.actor)
+	if not defender:
+		return
+	
+	if defender.animator:
+		await defender.play_animation_and_wait(&"defend")
+	
+	_spawn_damage_text(defender, "Defending!", Color.CORNFLOWER_BLUE)
+	
+	await _wait(0.5)
+
+## Move sprite forward based on their facing direction
+func _move_forward(sprite: BattleActorSprite) -> void:
+	sprite.mover.set_home()
+	var move_dir = Vector2(-128, 0) if not sprite.animator.is_flipped() else Vector2(128, 0)
+	await sprite.move_by_animated(move_dir, MOVE_DURATION)
+
+## Move sprite back to home position
+func _move_back(sprite: BattleActorSprite, user: BattleActor) -> void:
+	sprite.animator.set_flip_h(not sprite.animator.is_flipped())
+	await sprite.return_home_animated(MOVE_DURATION, user.get_health_percent())
+	sprite.animator.set_flip_h(user.is_enemy)
+
+## Handle projectile spawning and impacts
+func _handle_projectiles(caster: BattleActorSprite, effects: Array, skill: Skill) -> void:
+	var targets = _get_target_sprites(effects)
 	
 	if skill.vfx and skill.vfx.projectile_scene and targets.size() > 0:
 		for target in targets:
@@ -69,38 +127,22 @@ func sequence_skill(result: Dictionary, skill: Skill) -> void:
 			Globals.vfx_service.spawn_on_node(skill.vfx.impact_scene, target, skill.vfx.target_offset)
 		if skill.sfx and skill.sfx.impact_sound:
 			Globals.audio_manager.play_sfx(skill.sfx.impact_sound, skill.sfx.impact_volume)
-	
-	# 4. SHOW EFFECTS
-	for effect in result.effects:
+
+## Apply visual effects (damage numbers, death animations)
+func _apply_effects(effects: Array) -> void:
+	for effect in effects:
 		var target_sprite = _find_sprite(effect.target)
 		if target_sprite:
 			var color = _effect_color(effect.effect_type)
 			_spawn_damage_text(target_sprite, str(abs(effect.value)), color)
 			
-			if effect.get("killed", false):
+			# Refresh idle animation based on new health state
+			if target_sprite.animator:
+				var health_pct = effect.target.get_health_percent()
+				target_sprite.animator.play_idle(health_pct)
+			
+			if effect.get("killed", false) and effect.target.is_enemy:
 				_fade_out_sprite(target_sprite)
-	
-	# 5. RETURN PHASE - Use animated movement
-	caster.animator.set_flip_h(not caster.animator.is_flipped())
-	await caster.return_home_animated(MOVE_DURATION)
-	caster.animator.set_flip_h(false)
-	
-	await _wait(0.3)
-
-func sequence_item(result: Dictionary, item: Item) -> void:
-	await _wait(0.5)
-
-func sequence_defend(result: Dictionary) -> void:
-	var defender = _find_sprite(result.user)
-	if not defender:
-		return
-	
-	if defender.animator:
-		await defender.play_animation_and_wait(&"defend")
-	
-	_spawn_damage_text(defender, "Defending!", Color.CORNFLOWER_BLUE)
-	
-	await _wait(0.5)
 
 func _find_sprite(actor: BattleActor) -> BattleActorSprite:
 	return battle_scene._find_sprite_for_actor(actor)

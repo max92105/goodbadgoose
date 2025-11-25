@@ -27,6 +27,25 @@ func play_and_wait(anim: StringName) -> void:
 func play(anim: StringName) -> void:
 	_play_safe(anim)
 
+func play_idle(health_percent: float = 1.0) -> void:
+	if not animated_sprite:
+		return
+	
+	# Fainted state (0% HP)
+	if health_percent <= 0.0:
+		if _has_animation(&"faint"):
+			animated_sprite.play(&"faint")
+			return
+	
+	# Hurt state (30% HP or less)
+	if health_percent <= 0.3:
+		if _has_animation(&"idle_hurt"):
+			animated_sprite.play(&"idle_hurt")
+			return
+	
+	# Default idle
+	_play_safe(&"idle")
+
 func set_flip_h(flipped: bool) -> void:
 	if animated_sprite:
 		animated_sprite.flip_h = flipped

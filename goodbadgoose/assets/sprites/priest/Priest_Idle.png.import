@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://doj6bbmrlquye"
-path="res://.godot/imported/s06.png-60367617306d85ef24df643c03b78c6c.ctex"
+uid="uid://u100kd2d85mg"
+path="res://.godot/imported/Priest_Idle.png-0551604ff362d671fe47d32b75adc5c3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/s06.png"
-dest_files=["res://.godot/imported/s06.png-60367617306d85ef24df643c03b78c6c.ctex"]
+source_file="res://assets/sprites/priest/Priest_Idle.png"
+dest_files=["res://.godot/imported/Priest_Idle.png-0551604ff362d671fe47d32b75adc5c3.ctex"]
 
 [params]
 

@@ -39,23 +39,23 @@ func play_animation_and_wait(anim: StringName) -> void:
 		await animator.play_and_wait(anim)
 
 ## Movement with animation coordination (HIGH-LEVEL)
-func move_by_animated(delta: Vector2, duration: float) -> void:
+func move_by_animated(delta: Vector2, duration: float, health_percent: float = 1.0) -> void:
 	if animator:
 		animator.play(&"move")
 	
 	await mover.move_by(delta, duration)
 	
 	if animator:
-		animator.play(&"idle")
+		animator.play_idle(health_percent)
 
-func return_home_animated(duration: float) -> void:
+func return_home_animated(duration: float, health_percent: float = 1.0) -> void:
 	if animator:
 		animator.play(&"move")
 	
 	await mover.return_home(duration)
 	
 	if animator:
-		animator.play(&"idle")
+		animator.play_idle(health_percent)
 
 ## Raw movement (no animation)
 func move_by(delta: Vector2, duration: float) -> void:

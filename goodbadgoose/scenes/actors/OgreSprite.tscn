@@ -12,6 +12,8 @@ size = Vector2(141, 145)
 scale = Vector2(0.15, 0.15)
 texture = ExtResource("2_xoonp")
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="2"]
+
 [node name="CollisionShape2D" parent="Area2D" index="0"]
 position = Vector2(4.5, -0.5)
 shape = SubResource("RectangleShape2D_xoonp")

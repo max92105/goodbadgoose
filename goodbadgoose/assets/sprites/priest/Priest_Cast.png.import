@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://542p0rwwmphr"
-path="res://.godot/imported/Nintendo Switch - Octopath Traveler - Ophilia - Ophilia (Cleric _ Base).png-de3a07d235567fe18c171144f2081d18.ctex"
+uid="uid://cqgbgyanscjg8"
+path="res://.godot/imported/Priest_Cast.png-f97882a64b23799ce45a1e74b106eb05.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Nintendo Switch - Octopath Traveler - Ophilia - Ophilia (Cleric _ Base).png"
-dest_files=["res://.godot/imported/Nintendo Switch - Octopath Traveler - Ophilia - Ophilia (Cleric _ Base).png-de3a07d235567fe18c171144f2081d18.ctex"]
+source_file="res://assets/sprites/priest/Priest_Cast.png"
+dest_files=["res://.godot/imported/Priest_Cast.png-f97882a64b23799ce45a1e74b106eb05.ctex"]
 
 [params]
 
