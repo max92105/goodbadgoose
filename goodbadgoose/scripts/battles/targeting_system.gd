@@ -33,7 +33,6 @@ func start_targeting(current_actor, ennemies, characters, _action_type, _action_
 	action_data = _action_data
 	selected_targets.clear()
 	
-	# ✅ SET current_type FIRST, before checking anything
 	if action_type == BattleActions.Actions.ATTACK:
 		current_type = TargetTypes.ENEMY
 	elif action_type == BattleActions.Actions.DEFEND:
@@ -45,7 +44,6 @@ func start_targeting(current_actor, ennemies, characters, _action_type, _action_
 	else:
 		current_type = TargetTypes.NONE
 	
-	# ✅ NOW emit the signal with correct type
 	emit_signal("targeting_started", current_type)
 	
 	# Handle auto-target types

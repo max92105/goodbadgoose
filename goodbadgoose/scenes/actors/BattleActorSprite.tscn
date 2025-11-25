@@ -1,11 +1,14 @@
-[gd_scene load_steps=3 format=3 uid="uid://ca8fnuf41d26"]
+[gd_scene load_steps=6 format=3 uid="uid://ca8fnuf41d26"]
 
 [ext_resource type="Script" uid="uid://clebjgc5elbc0" path="res://scripts/actors/battle_actor_sprite.gd" id="1_h4rrm"]
+[ext_resource type="Script" uid="uid://c3xxmefujclwo" path="res://scripts/actors/actor_animator.gd" id="2_d7w83"]
+[ext_resource type="Script" uid="uid://dyj7wn3j6y2hq" path="res://scripts/actors/actor_mover.gd" id="3_k5lxe"]
+[ext_resource type="Script" uid="uid://byj5w1lky3f68" path="res://scripts/actors/targatable.gd" id="4_olc1w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k0gqw"]
 size = Vector2(53.5, 69)
 
-[node name="BattleActorSprite2" type="Node2D"]
+[node name="BattleActorSprite" type="Node2D"]
 script = ExtResource("1_h4rrm")
 
 [node name="Glow" type="ColorRect" parent="."]
@@ -23,3 +26,13 @@ color = Color(1, 1, 1, 0.509804)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("RectangleShape2D_k0gqw")
+
+[node name="ActorAnimator" type="Node" parent="."]
+script = ExtResource("2_d7w83")
+
+[node name="ActorMover" type="Node" parent="."]
+script = ExtResource("3_k5lxe")
+
+[node name="Targetable" type="Node" parent="."]
+script = ExtResource("4_olc1w")
+metadata/_custom_type_script = "uid://byj5w1lky3f68"

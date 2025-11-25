@@ -15,6 +15,7 @@ var battle_manager : BattleManager
 var party_manager : PartyManager
 var inventory_manager : InventoryManager
 var audio_manager : AudioManager
+var vfx_service : VfxService
 
 func init_manager() -> bool:
 	if(!is_initialized):
@@ -26,9 +27,12 @@ func init_manager() -> bool:
 		party_manager = PartyManager.new()
 		inventory_manager = InventoryManager.new()
 		audio_manager = AudioManager.new()
+		vfx_service = VfxService.new()
 		
 		add_child(audio_manager)
 		add_child(event_bus)
+		add_child(vfx_service)
+		add_child(battle_manager)
 		
 		event_bus.music_change_requested.connect(audio_manager.play_music)
 		event_bus.sfx_play_requested.connect(audio_manager.play_sfx)
