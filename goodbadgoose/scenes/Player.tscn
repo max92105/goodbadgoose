@@ -19,7 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://cfyov4fmi7j2m" path="res://assets/sprites/player/Walk_Back_Right.png" id="17_ebwui"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3li8b"]
-size = Vector2(16.25, 35.75)
+size = Vector2(16.25, 12.5)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_viqgg"]
 atlas = ExtResource("2_0rnld")
@@ -674,7 +674,7 @@ visible = false
 position_smoothing_enabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(-0.625, -6.875)
+position = Vector2(-0.625, 4.75)
 shape = SubResource("RectangleShape2D_3li8b")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
