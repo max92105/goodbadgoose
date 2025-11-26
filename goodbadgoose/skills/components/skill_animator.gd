@@ -12,7 +12,7 @@ extends Node2D
 @onready var flipbook: AnimatedSprite2D = $Flipbook
 
 func _ready():
-	assert(texture != null, "Assign the healing PNG to 'texture' in the inspector for VFX_HealShimmer.")
+	assert(texture != null, "Assign the PNG to 'texture' ")
 	add_to_group("self_despawn")
 
 	# Always use a brand-new SpriteFrames to avoid shared-resource leftovers

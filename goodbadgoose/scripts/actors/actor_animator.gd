@@ -37,8 +37,8 @@ func play_idle(health_percent: float = 1.0) -> void:
 			animated_sprite.play(&"faint")
 			return
 	
-	# Hurt state (30% HP or less)
-	if health_percent <= 0.3:
+	# Hurt state (80% HP or less)
+	if health_percent <= 0.8:
 		if _has_animation(&"idle_hurt"):
 			animated_sprite.play(&"idle_hurt")
 			return

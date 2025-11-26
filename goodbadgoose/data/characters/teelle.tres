@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://qtdo7iw0eoaf" path="res://data/characters/character_resource.gd" id="1_6krq6"]
 [ext_resource type="PackedScene" uid="uid://br17bja6xwvhv" path="res://scenes/actors/PriestSprite.tscn" id="1_ys4f5"]
-[ext_resource type="Script" uid="uid://dpejgeerpuws2" path="res://scripts/actors/models/skill.gd" id="2_ut672"]
-[ext_resource type="Resource" uid="uid://cjwdbsedgwwsl" path="res://data/skills/fireball.tres" id="5_0y471"]
-[ext_resource type="Resource" uid="uid://c0uuwv7vt1foa" path="res://data/skills/mass_heal.tres" id="6_paq4h"]
-[ext_resource type="Resource" uid="uid://cnv4lexb8gsi6" path="res://data/skills/heal.tres" id="7_m6p13"]
+[ext_resource type="Script" uid="uid://dpejgeerpuws2" path="res://skills/resources/skill.gd" id="2_ut672"]
+[ext_resource type="Resource" uid="uid://cjwdbsedgwwsl" path="res://skills/fires/fireball.tres" id="5_0y471"]
+[ext_resource type="Resource" uid="uid://c0uuwv7vt1foa" path="res://skills/healings/mass_heal.tres" id="6_paq4h"]
+[ext_resource type="Resource" uid="uid://cnv4lexb8gsi6" path="res://skills/healings/heal.tres" id="7_m6p13"]
 
 [resource]
 script = ExtResource("1_6krq6")

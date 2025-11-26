@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://4hviynfnph2u" path="res://scenes/actors/BatSprite.tscn" id="1_3p0q2"]
 [ext_resource type="Script" uid="uid://deywdtf6nf7m6" path="res://data/enemies/enemy_resource.gd" id="1_w5w5p"]
-[ext_resource type="Script" uid="uid://dpejgeerpuws2" path="res://scripts/actors/models/skill.gd" id="2_3p0q2"]
+[ext_resource type="Script" uid="uid://dpejgeerpuws2" path="res://skills/resources/skill.gd" id="2_3p0q2"]
 
 [resource]
 script = ExtResource("1_w5w5p")

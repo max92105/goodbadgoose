@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=4 format=3 uid="uid://cnv4lexb8gsi6"]
+
+[ext_resource type="Script" uid="uid://dpejgeerpuws2" path="res://skills/resources/skill.gd" id="1_i7oyk"]
+[ext_resource type="Resource" uid="uid://c54j4h0j43gql" path="res://skills/healings/sfx/sfx_heal_config.tres" id="2_xjrhu"]
+[ext_resource type="Resource" uid="uid://d4mdr5v0r1ycu" path="res://skills/healings/vfx/vfx_heal_config.tres" id="3_sino0"]
+
+[resource]
+script = ExtResource("1_i7oyk")
+name = "Heal"
+effect_value = 15
+target_type = 3
+resource_cost = 2
+effect_type = 1
+vfx = ExtResource("3_sino0")
+sfx = ExtResource("2_xjrhu")
+metadata/_custom_type_script = "uid://dpejgeerpuws2"

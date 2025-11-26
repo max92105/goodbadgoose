@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://duqo65afkfafd" path="res://scenes/actors/OgreSprite.tscn" id="1_833kp"]
 [ext_resource type="Script" uid="uid://deywdtf6nf7m6" path="res://data/enemies/enemy_resource.gd" id="1_q844f"]
-[ext_resource type="Script" uid="uid://dpejgeerpuws2" path="res://scripts/actors/models/skill.gd" id="2_833kp"]
+[ext_resource type="Script" uid="uid://dpejgeerpuws2" path="res://skills/resources/skill.gd" id="2_833kp"]
 
 [resource]
 script = ExtResource("1_q844f")
