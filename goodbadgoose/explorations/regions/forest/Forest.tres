@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RegionResource" load_steps=11 format=3 uid="uid://dx3unjs1l7vnj"]
+
+[ext_resource type="Script" uid="uid://6m31h277rgy4" path="res://explorations/models/encounters/encounter_resource.gd" id="1_1lig3"]
+[ext_resource type="Texture2D" uid="uid://c3wub47jmupxt" path="res://explorations/regions/forest/battle_bgs/Forest3.png" id="1_cvqa4"]
+[ext_resource type="AudioStream" uid="uid://ceu7f7ajwe7q1" path="res://explorations/regions/forest/battle_musics/forest_battle.ogg" id="2_k0g3x"]
+[ext_resource type="Script" uid="uid://bo4in7yuka4iy" path="res://explorations/models/regions/region_resource.gd" id="2_le40k"]
+[ext_resource type="Resource" uid="uid://dgjesiou134p5" path="res://explorations/regions/forest/encounters/bat.tres" id="4_fkryx"]
+[ext_resource type="Resource" uid="uid://dtxfrj4sok8jr" path="res://explorations/regions/forest/encounters/bat_and_slime.tres" id="5_f1aey"]
+[ext_resource type="Resource" uid="uid://umtdlfp0grpv" path="res://explorations/regions/forest/encounters/ogre.tres" id="6_bts1f"]
+[ext_resource type="Resource" uid="uid://ddcvhe8jxyj11" path="res://explorations/regions/forest/encounters/ogre_and_bat.tres" id="7_o3vf5"]
+[ext_resource type="Resource" uid="uid://b7nwghadbxe6s" path="res://explorations/regions/forest/encounters/slime.tres" id="8_6ssg2"]
+[ext_resource type="PackedScene" uid="uid://t1wxh5acioib" path="res://explorations/regions/forest/battle_layouts/ForestSlotLayout.tscn" id="10_y5i13"]
+
+[resource]
+script = ExtResource("2_le40k")
+region_id = "forest"
+region_name = "Forest Area"
+encounter_pool = Array[ExtResource("1_1lig3")]([ExtResource("4_fkryx"), ExtResource("5_f1aey"), ExtResource("6_bts1f"), ExtResource("7_o3vf5"), ExtResource("8_6ssg2")])
+min_steps = 30
+max_steps = 50
+encounter_enabled = true
+background_texture = ExtResource("1_cvqa4")
+slot_layout_scene = ExtResource("10_y5i13")
+battle_music = ExtResource("2_k0g3x")
+ambient_sounds = Array[AudioStream]([])
+metadata/_custom_type_script = "uid://bo4in7yuka4iy"
