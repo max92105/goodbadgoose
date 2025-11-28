@@ -1,0 +1,33 @@
+[gd_scene load_steps=3 format=3 uid="uid://xjgpwrt6b6km"]
+
+[ext_resource type="Resource" uid="uid://dx3unjs1l7vnj" path="res://explorations/regions/forest/Forest.tres" id="1_8b31y"]
+[ext_resource type="PackedScene" uid="uid://beyrs2ab324nq" path="res://explorations/models/maps/MapTransitionArea.tscn" id="2_7227x"]
+
+[node name="Map1" type="Node2D"]
+metadata/region = ExtResource("1_8b31y")
+
+[node name="ToMap2" parent="." instance=ExtResource("2_7227x")]
+position = Vector2(21, 401)
+scale = Vector2(2, 2)
+target_map_path = "res://scenes/maps/Map2.tscn"
+spawn_point = "StartFromMap1"
+
+[node name="Start" type="Node2D" parent="."]
+position = Vector2(588, 401)
+
+[node name="StartFromMap2" type="Node2D" parent="."]
+position = Vector2(57, 398)
+
+[node name="MapLabel" type="Label" parent="."]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 642.951
+offset_top = 353.7
+offset_right = 690.951
+offset_bottom = 376.7
+grow_horizontal = 0
+grow_vertical = 2
+text = "Map 1"

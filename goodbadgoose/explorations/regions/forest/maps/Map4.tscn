@@ -1,0 +1,36 @@
+[gd_scene load_steps=2 format=3 uid="uid://ba6lr8ndyf2sv"]
+
+[ext_resource type="PackedScene" uid="uid://beyrs2ab324nq" path="res://explorations/models/maps/MapTransitionArea.tscn" id="1_7x2bu"]
+
+[node name="Map4" type="Node2D"]
+
+[node name="ToMap1" parent="." instance=ExtResource("1_7x2bu")]
+position = Vector2(551, 27)
+scale = Vector2(2, 2)
+target_map_path = "res://scenes/maps/Map1.tscn"
+spawn_point = "Start"
+
+[node name="ToMap2" parent="." instance=ExtResource("1_7x2bu")]
+position = Vector2(817, 625)
+scale = Vector2(2, 2)
+target_map_path = "res://scenes/maps/Map2.tscn"
+spawn_point = "StartFromMap4"
+
+[node name="ToMap3" parent="." instance=ExtResource("1_7x2bu")]
+position = Vector2(272, 624)
+scale = Vector2(2, 2)
+target_map_path = "res://scenes/maps/Map3.tscn"
+spawn_point = "StartFromMap4"
+
+[node name="StartFromMap2" type="Node2D" parent="."]
+position = Vector2(818, 582)
+
+[node name="StartFromMap3" type="Node2D" parent="."]
+position = Vector2(271, 580)
+
+[node name="MapLabel" type="Label" parent="."]
+offset_left = 532.78
+offset_top = 337.863
+offset_right = 572.78
+offset_bottom = 360.863
+text = "Map 4"

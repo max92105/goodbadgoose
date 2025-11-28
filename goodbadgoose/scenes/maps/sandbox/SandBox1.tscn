@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=4 uid="uid://cmfx3ndnujy8y"]
 
 [ext_resource type="TileSet" uid="uid://ctkx2h3xc3r6g" path="res://assets/new_tile_set.tres" id="1_4tp11"]
-[ext_resource type="PackedScene" uid="uid://beyrs2ab324nq" path="res://scenes/maps/MapTransitionArea.tscn" id="2_t5pf6"]
+[ext_resource type="PackedScene" uid="uid://beyrs2ab324nq" path="res://explorations/models/maps/MapTransitionArea.tscn" id="2_t5pf6"]
 [ext_resource type="PackedScene" uid="uid://bgt8jn1a5eu07" path="res://scenes/Player.tscn" id="3_2as64"]
 [ext_resource type="PackedScene" uid="uid://b7d8e2jeynb23" path="res://scenes/NPC.tscn" id="4_sljw0"]
 
