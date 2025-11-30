@@ -1,0 +1,40 @@
+[gd_scene load_steps=2 format=3 uid="uid://bakpojugmoi2y"]
+
+[ext_resource type="Script" uid="uid://3vj5rbq4tpwb" path="res://battles/ui/main/battle_scene.gd" id="1_gct0n"]
+
+[node name="BattleScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_gct0n")
+
+[node name="BattleBackground" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 3
+
+[node name="SpriteLayer" type="Node2D" parent="."]
+
+[node name="VfxLayer" type="Node2D" parent="SpriteLayer"]
+z_index = 10
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="CharacterHUDContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -155.0
+offset_top = 5.0
+offset_bottom = 5.0
+grow_horizontal = 0

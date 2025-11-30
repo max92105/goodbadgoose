@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://dhsxwy3v05dbv"]
+
+[ext_resource type="Script" uid="uid://bwg8b2mdvfuka" path="res://battles/ui/floating_text/floating_text.gd" id="1_kexdp"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6xxpb"]
+
+[node name="FloatingText" type="Label"]
+scale = Vector2(1.5, 1.5)
+label_settings = SubResource("LabelSettings_6xxpb")
+script = ExtResource("1_kexdp")

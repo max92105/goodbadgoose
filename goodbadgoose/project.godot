@@ -11,16 +11,24 @@ config_version=5
 [application]
 
 config/name="GoodbadGoose"
+config/version="Prototype 1"
 run/main_scene="uid://u5p7hc0tqwn8"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 
+[audio]
+
+buses/default_bus_layout=""
+
 [autoload]
 
-Globals="*res://scripts/globals.gd"
-SceneRegistry="*res://scripts/Registries/scene_registry.gd"
+Globals="*res://systems/globals.gd"
+SceneRegistry="*res://registries/scene_registry.gd"
 
 [display]
 
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/resizable=false
 window/stretch/mode="viewport"
 window/stretch/scale_mode="integer"
 
@@ -61,5 +69,6 @@ ui_down={
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"

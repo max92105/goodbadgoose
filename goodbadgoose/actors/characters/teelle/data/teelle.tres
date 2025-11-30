@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CharacterResource" load_steps=7 format=3 uid="uid://dv40g06b3v03v"]
+
+[ext_resource type="Script" uid="uid://qtdo7iw0eoaf" path="res://actors/characters/character_resource.gd" id="1_6krq6"]
+[ext_resource type="PackedScene" uid="uid://br17bja6xwvhv" path="res://actors/characters/teelle/sprite/PriestSprite.tscn" id="1_ys4f5"]
+[ext_resource type="Script" uid="uid://dpejgeerpuws2" path="res://skills/resources/skill.gd" id="2_ut672"]
+[ext_resource type="Resource" uid="uid://cjwdbsedgwwsl" path="res://skills/fires/fireball.tres" id="5_0y471"]
+[ext_resource type="Resource" uid="uid://c0uuwv7vt1foa" path="res://skills/healings/mass_heal.tres" id="6_paq4h"]
+[ext_resource type="Resource" uid="uid://cnv4lexb8gsi6" path="res://skills/healings/heal.tres" id="7_m6p13"]
+
+[resource]
+script = ExtResource("1_6krq6")
+character_id = "teelle"
+name = "Téelle"
+profession_name = "Priest"
+description = "Half elf priestress"
+base_hp = 20
+base_resource = 10
+base_power = 5
+base_defense = 3
+base_initiative_min = 5
+base_initiative_max = 20
+battle_sprite_scene = ExtResource("1_ys4f5")
+starting_skills = Array[ExtResource("2_ut672")]([ExtResource("5_0y471"), ExtResource("7_m6p13"), ExtResource("6_paq4h")])
+hp_per_level = 10.0
+resource_per_level = 5.0
+power_per_level = 1.2
+defense_per_level = 1.0
+metadata/_custom_type_script = "uid://qtdo7iw0eoaf"

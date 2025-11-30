@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=4 uid="uid://cmfx3ndnujy8y"]
+[gd_scene load_steps=5 format=4 uid="uid://cmfx3ndnujy8y"]
 
 [ext_resource type="TileSet" uid="uid://ctkx2h3xc3r6g" path="res://assets/new_tile_set.tres" id="1_4tp11"]
-[ext_resource type="PackedScene" uid="uid://beyrs2ab324nq" path="res://scenes/maps/MapTransitionArea.tscn" id="2_t5pf6"]
+[ext_resource type="PackedScene" uid="uid://beyrs2ab324nq" path="res://explorations/models/maps/MapTransitionArea.tscn" id="2_t5pf6"]
 [ext_resource type="PackedScene" uid="uid://bgt8jn1a5eu07" path="res://scenes/Player.tscn" id="3_2as64"]
+[ext_resource type="PackedScene" uid="uid://b7d8e2jeynb23" path="res://scenes/NPC.tscn" id="4_sljw0"]
 
 [node name="SandBox1" type="Node2D"]
 
@@ -23,6 +24,9 @@ spawn_point = "StartFromSandBox1"
 [node name="Node2D" type="Node2D" parent="MapTransitionArea"]
 z_index = 10
 position = Vector2(48, 136)
+
+[node name="NPC" parent="." instance=ExtResource("4_sljw0")]
+position = Vector2(296, 92)
 
 [node name="Player" parent="." instance=ExtResource("3_2as64")]
 position = Vector2(149, 83)

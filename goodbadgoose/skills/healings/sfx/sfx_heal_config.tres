@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SfxResource" load_steps=2 format=3 uid="uid://c54j4h0j43gql"]
+
+[ext_resource type="Script" uid="uid://b0gu5whft5liv" path="res://skills/resources/sfx_resource.gd" id="1_dss4d"]
+
+[resource]
+script = ExtResource("1_dss4d")
+cast_sound = "res://skills/healings/sfx/heal.mp3"
+impact_sound = "res://res://skills/healings/sfx/heal.mp3/healing/sfx/heal.mp3"
+cast_volume = 0.0
+impact_volume = 0.0
+metadata/_custom_type_script = "uid://b0gu5whft5liv"

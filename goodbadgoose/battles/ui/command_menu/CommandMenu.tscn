@@ -1,0 +1,100 @@
+[gd_scene load_steps=3 format=3 uid="uid://dxidhgk542dj7"]
+
+[ext_resource type="Script" uid="uid://dmb5ctx6msqvf" path="res://battles/ui/command_menu/command_menu.gd" id="1_2a5va"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4c8sy"]
+bg_color = Color(0, 0, 0, 0.6)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.93408, 0.93408, 0.93408, 1)
+border_blend = true
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="CommandMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2a5va")
+metadata/_edit_use_anchors_ = true
+
+[node name="MainPanel" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_4c8sy")
+
+[node name="HBox" type="HBoxContainer" parent="MainPanel"]
+layout_mode = 2
+
+[node name="MainMargin" type="MarginContainer" parent="MainPanel/HBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="MainVBox" type="VBoxContainer" parent="MainPanel/HBox/MainMargin"]
+layout_mode = 2
+
+[node name="Attack" type="Button" parent="MainPanel/HBox/MainMargin/MainVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Attack"
+
+[node name="Defend" type="Button" parent="MainPanel/HBox/MainMargin/MainVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Defend"
+
+[node name="Skill" type="Button" parent="MainPanel/HBox/MainMargin/MainVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Skill"
+
+[node name="Item" type="Button" parent="MainPanel/HBox/MainMargin/MainVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Item"
+
+[node name="Run" type="Button" parent="MainPanel/HBox/MainMargin/MainVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Run"
+
+[node name="OptionMargin" type="MarginContainer" parent="MainPanel/HBox"]
+visible = false
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="OptionScroll" type="ScrollContainer" parent="MainPanel/HBox/OptionMargin"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_scroll_mode = 0
+
+[node name="OptionMargin" type="MarginContainer" parent="MainPanel/HBox/OptionMargin/OptionScroll"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 0
+
+[node name="OptionsContainer" type="VBoxContainer" parent="MainPanel/HBox/OptionMargin/OptionScroll/OptionMargin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
