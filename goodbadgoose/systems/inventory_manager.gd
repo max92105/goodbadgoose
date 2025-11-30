@@ -77,10 +77,20 @@ func _create_item_by_id(id: String) -> Item:
 				id = "revivefeather",
 				name = "Revive Feather",
 				icon_file = "Consumable.png",
+				description = "Revives a fallen ally.",
+				effect_value = 15,
+				effect_type = EffectTypes.Types.HEAL,
+				target_type = TargetingSystem.TargetTypes.FAINTED_ALLY
+			})
+		"reviveallfeather":
+			return Consumable.new().update({
+				id = "reviveallfeather",
+				name = "Revive All Feather",
+				icon_file = "Consumable.png",
 				description = "Revives all fallen allies.",
 				effect_value = 15,
 				effect_type = EffectTypes.Types.HEAL,
-				target_type = TargetingSystem.TargetTypes.ALL_ALLIES
+				target_type = TargetingSystem.TargetTypes.ALL_FAINTED_ALLIES
 			})
 		"BronzeSword":
 			return Weapon.new().update({

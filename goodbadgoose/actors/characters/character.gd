@@ -43,16 +43,15 @@ static func from_resource(resource: CharacterResource, start_level: int = 1) -> 
 	
 	return character
 
-func gain_exp(amount: int) -> bool:
+func gain_exp(amount: int):
 	current_experience += amount
 	if current_experience >= experience_to_next_level:
-		return true
-	return false
+		level_up()
 
 func level_up() -> void:
 	level += 1
 	current_experience = 0
-	experience_to_next_level = int(100 * pow(1.5, level - 1))
+	experience_to_next_level = RewardSystem.get_experience_to_next_level(level)
 	
 	if character_data:
 		# Recalculate stats (matching BattleActor names)

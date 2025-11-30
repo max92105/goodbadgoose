@@ -11,6 +11,14 @@ static func generate_rewards(enemies: Array) -> BattleReward:
 		item =  Globals.inventory_manager._create_item_by_id("bomb"),
 		quantity = 1
 	}))
+	battle_reward.loot.append(InventoryItem.new().update({
+		item =  Globals.inventory_manager._create_item_by_id("reviveallfeather"),
+		quantity = 1
+	}))
+	battle_reward.loot.append(InventoryItem.new().update({
+		item =  Globals.inventory_manager._create_item_by_id("revivefeather"),
+		quantity = 1
+	}))
 
 	return battle_reward
 
@@ -24,4 +32,4 @@ static func apply_rewards(battle_reward : BattleReward, characters: Array,):
 		Globals.inventory_manager.add(item.item, item.quantity)
 		
 static func get_experience_to_next_level(level : int):
-	return int(100 * pow(1.1, level - 1))  
+	return int(100 * pow(1.5, level - 1))

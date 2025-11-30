@@ -77,6 +77,9 @@ func sequence_skill(result: Dictionary, skill: Skill) -> void:
 	await _wait(0.3)
 
 func sequence_item(result: Dictionary, item: Item) -> void:
+	
+	_apply_effects(result.effects)
+	
 	await _wait(0.5)
 
 func sequence_defend(result: Dictionary) -> void:

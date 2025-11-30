@@ -19,13 +19,12 @@ func _ready():
 		targetable.target_clicked.connect(_on_target_clicked)
 	elif targetable:
 		targetable.target_clicked.connect(_on_target_clicked)
+	
+	animator.play_idle(_battle_actor.get_health_percent())
 
 func set_battle_actor(actor: BattleActor) -> void:
 	_battle_actor = actor
 	
-	if is_node_ready() and targetable:
-		targetable.set_battle_actor(actor)
-
 func get_battle_actor() -> BattleActor:
 	return _battle_actor
 

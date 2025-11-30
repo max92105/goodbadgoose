@@ -206,15 +206,16 @@ func check_battle_end() -> bool:
 func _handle_victory() -> void:
 	print("[BattleManager] 🎉 Victory!")
 	
-	# Generate and apply rewards
 	var battle_reward = RewardSystem.generate_rewards(config.enemies)
-	RewardSystem.apply_rewards(battle_reward, config.characters)
 	
 	# Stop battle music
 	Globals.event_bus.music_change_requested.emit("", 1.5)
 	
 	# Emit completion
 	battle_complete.emit(true, battle_reward)
+	
+	# Aplly reward
+	RewardSystem.apply_rewards(battle_reward, config.characters)
 
 ## Handle defeat sequence
 func _handle_defeat() -> void:

@@ -8,16 +8,15 @@ class_name CharacterPanel
 @onready var xp_progressbar: ProgressBar = $MainPanel/MainVBox/Info/InfoVBox/EXPProgressBar
 
 var _name: String
-var _experience: int
+var _initial_experience: int
 var _experience_to_next_level: int
 var _level: int
 
 var _total_xp := 0
 
 func initialize(character: Character) -> void:
-	
 	_name = character.name
-	_experience = character.current_experience
+	_initial_experience = character.current_experience
 	_level = character.level
 	_experience_to_next_level = character.experience_to_next_level
 
@@ -27,10 +26,10 @@ func _ready():
 	
 	xp_progressbar.min_value = 0
 	xp_progressbar.max_value = _experience_to_next_level
-	xp_progressbar.value = _experience
+	xp_progressbar.value = _initial_experience
 	
 	xp_needed_Label.text = str(_experience_to_next_level)
-	current_xp_label.text = str(_experience)
+	current_xp_label.text = str(_initial_experience)
 
 func animate_experience_gain(xp_gain: int, xp_gain_speed := 60) -> void:
 	_total_xp = 0
@@ -49,10 +48,10 @@ func animate_experience_gain(xp_gain: int, xp_gain_speed := 60) -> void:
 
 		var gain_step := int(max(1, min(xp_gain_speed * gain_timer.wait_time, remaining)))
 		_total_xp += gain_step
-		_experience += gain_step
+		_initial_experience += gain_step
 		
-		while _experience >= _experience_to_next_level:
-			_experience -= _experience_to_next_level
+		while _initial_experience >= _experience_to_next_level:
+			_initial_experience -= _experience_to_next_level
 			_level += 1
 			_experience_to_next_level = RewardSystem.get_experience_to_next_level(_level)
 
@@ -63,8 +62,8 @@ func animate_experience_gain(xp_gain: int, xp_gain_speed := 60) -> void:
 
 func update_display():
 	level_label.text = str(_level)
-	current_xp_label.text = str(_experience)
+	current_xp_label.text = str(_initial_experience)
 	xp_needed_Label.text = str(_experience_to_next_level)
 	
-	xp_progressbar.value = _experience
+	xp_progressbar.value = _initial_experience
 	xp_progressbar.max_value = _experience_to_next_level
