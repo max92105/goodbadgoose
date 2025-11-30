@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LootTable" load_steps=10 format=3 uid="uid://bsn4lf7cr7rtp"]
+
+[ext_resource type="Script" uid="uid://jb08h8qjax88" path="res://battles/rewards/loot_tables/loot_table.gd" id="1_7gmqs"]
+[ext_resource type="Script" uid="uid://cexd4gw8itwik" path="res://inventories/models/item.gd" id="2_7k06r"]
+[ext_resource type="Resource" uid="uid://csnsbe622hke1" path="res://inventories/consumables/bomb/bomb.tres" id="3_sivd1"]
+[ext_resource type="Resource" uid="uid://bgbm0lyxtp8m" path="res://inventories/consumables/bomb_all/bomb_all.tres" id="4_5x6iu"]
+[ext_resource type="Resource" uid="uid://cgkg4dtkwocdi" path="res://inventories/consumables/elixir/elixir.tres" id="5_4uyxa"]
+[ext_resource type="Resource" uid="uid://d0e134ql2gdld" path="res://inventories/consumables/potion/potion.tres" id="6_tphmx"]
+[ext_resource type="Resource" uid="uid://byppuyjp4gtv2" path="res://inventories/consumables/hi_potion/hi_potion.tres" id="7_nri86"]
+[ext_resource type="Resource" uid="uid://beexmtydk8cdl" path="res://inventories/consumables/resurrection_stone/resurrection_stone.tres" id="8_sivd1"]
+[ext_resource type="Resource" uid="uid://tunbhj513g4k" path="res://inventories/consumables/resurrection_gem/resurrection_gem.tres" id="9_5x6iu"]
+
+[resource]
+script = ExtResource("1_7gmqs")
+name = "Loot Tier 1"
+items = Array[ExtResource("2_7k06r")]([ExtResource("3_sivd1"), ExtResource("4_5x6iu"), ExtResource("5_4uyxa"), ExtResource("6_tphmx"), ExtResource("7_nri86"), ExtResource("8_sivd1"), ExtResource("9_5x6iu")])
+metadata/_custom_type_script = "uid://jb08h8qjax88"

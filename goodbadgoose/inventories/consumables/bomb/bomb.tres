@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Consumable" load_steps=2 format=3 uid="uid://csnsbe622hke1"]
+
+[ext_resource type="Script" uid="uid://djmbdi6njwmle" path="res://inventories/models/consumable.gd" id="1_itki1"]
+
+[resource]
+script = ExtResource("1_itki1")
+effect_value = 15
+effect_type = 0
+target_type = 2
+id = "bomb"
+name = "Bomb"
+icon_file = "Consumable.png"
+description = "Damage an enemy."
+max_stack = 99
+can_be_used_from_inventory = false
+metadata/_custom_type_script = "uid://djmbdi6njwmle"

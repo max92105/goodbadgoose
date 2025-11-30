@@ -1,6 +1,6 @@
 class_name BattleReward
 extends Resource
 
-var experience := 120
-var gold := 50
+var experience := 0
+var gold := 0
 var loot: Array[InventoryItem] = []

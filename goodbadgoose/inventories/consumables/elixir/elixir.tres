@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Consumable" load_steps=2 format=3 uid="uid://cgkg4dtkwocdi"]
+
+[ext_resource type="Script" uid="uid://djmbdi6njwmle" path="res://inventories/models/consumable.gd" id="1_y0fkx"]
+
+[resource]
+script = ExtResource("1_y0fkx")
+effect_value = 100
+effect_type = 2
+target_type = 3
+id = "elixir"
+name = "Elixir"
+icon_file = "Consumable.png"
+description = "\"Restores MP."
+max_stack = 99
+can_be_used_from_inventory = true
+metadata/_custom_type_script = "uid://djmbdi6njwmle"

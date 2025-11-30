@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LootTable" load_steps=8 format=3 uid="uid://d8w8l4me6rcg"]
+
+[ext_resource type="Script" uid="uid://jb08h8qjax88" path="res://battles/rewards/loot_tables/loot_table.gd" id="1_m87oj"]
+[ext_resource type="Script" uid="uid://cexd4gw8itwik" path="res://inventories/models/item.gd" id="2_jiy6y"]
+[ext_resource type="Resource" uid="uid://csnsbe622hke1" path="res://inventories/consumables/bomb/bomb.tres" id="2_ouldn"]
+[ext_resource type="Resource" uid="uid://bgbm0lyxtp8m" path="res://inventories/consumables/bomb_all/bomb_all.tres" id="3_qp2be"]
+[ext_resource type="Resource" uid="uid://cgkg4dtkwocdi" path="res://inventories/consumables/elixir/elixir.tres" id="4_s2qmp"]
+[ext_resource type="Resource" uid="uid://d0e134ql2gdld" path="res://inventories/consumables/potion/potion.tres" id="5_g1uhb"]
+[ext_resource type="Resource" uid="uid://byppuyjp4gtv2" path="res://inventories/consumables/hi_potion/hi_potion.tres" id="6_4c7u4"]
+
+[resource]
+script = ExtResource("1_m87oj")
+name = "Loot Tier 1"
+items = Array[ExtResource("2_jiy6y")]([ExtResource("2_ouldn"), ExtResource("3_qp2be"), ExtResource("4_s2qmp"), ExtResource("5_g1uhb"), ExtResource("6_4c7u4")])
+metadata/_custom_type_script = "uid://jb08h8qjax88"

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Consumable" load_steps=2 format=3 uid="uid://d0e134ql2gdld"]
+
+[ext_resource type="Script" uid="uid://djmbdi6njwmle" path="res://inventories/models/consumable.gd" id="1_uwqft"]
+
+[resource]
+script = ExtResource("1_uwqft")
+effect_value = 15
+effect_type = 1
+target_type = 3
+id = "potion"
+name = "Potion"
+icon_file = "Consumable.png"
+description = "Restores a small amount of HP."
+max_stack = 99
+can_be_used_from_inventory = true
+metadata/_custom_type_script = "uid://djmbdi6njwmle"

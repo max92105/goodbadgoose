@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Consumable" load_steps=2 format=3 uid="uid://bgbm0lyxtp8m"]
+
+[ext_resource type="Script" uid="uid://djmbdi6njwmle" path="res://inventories/models/consumable.gd" id="1_ccl37"]
+
+[resource]
+script = ExtResource("1_ccl37")
+effect_value = 30
+effect_type = 0
+target_type = 4
+id = "bomball"
+name = "Bomb All"
+icon_file = "Consumable.png"
+description = "Heavily damage all enemies."
+max_stack = 99
+can_be_used_from_inventory = false
+metadata/_custom_type_script = "uid://djmbdi6njwmle"

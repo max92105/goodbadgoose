@@ -33,6 +33,7 @@ enum AIPattern {
 @export var xp_reward: int = 10
 @export var gold_min: int = 5
 @export var gold_max: int = 10
+@export var loot_table: LootTable
 
 @export_group("Audio")
 @export var hit_sound: AudioStream

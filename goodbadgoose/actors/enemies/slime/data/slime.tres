@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="EnemyResource" load_steps=4 format=3 uid="uid://cmscahft5lbpr"]
+[gd_resource type="Resource" script_class="EnemyResource" load_steps=5 format=3 uid="uid://cmscahft5lbpr"]
 
 [ext_resource type="Script" uid="uid://deywdtf6nf7m6" path="res://actors/enemies/enemy_resource.gd" id="1_f5jfp"]
 [ext_resource type="PackedScene" uid="uid://ej10a4dcsw80" path="res://actors/enemies/slime/sprite/SlimeSprite.tscn" id="1_s20qs"]
+[ext_resource type="Resource" uid="uid://d8w8l4me6rcg" path="res://battles/rewards/loot_tables/loot_tier_1.tres" id="2_j532p"]
 [ext_resource type="Script" uid="uid://dpejgeerpuws2" path="res://skills/resources/skill.gd" id="2_s20qs"]
 
 [resource]
@@ -20,7 +21,8 @@ battle_sprite_scene = ExtResource("1_s20qs")
 sprite_offset = Vector2(0, 0)
 skills = Array[ExtResource("2_s20qs")]([])
 ai_pattern = 0
-xp_reward = 10
-gold_min = 5
-gold_max = 10
+xp_reward = 30
+gold_min = 10
+gold_max = 20
+loot_table = ExtResource("2_j532p")
 metadata/_custom_type_script = "uid://deywdtf6nf7m6"

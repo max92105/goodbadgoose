@@ -9,6 +9,11 @@ var ai_pattern: EnemyResource.AIPattern = EnemyResource.AIPattern.RANDOM
 
 var size: Slot.Size = Slot.Size.SMALL
 
+var	xp_reward: int
+var	gold_min: int
+var	gold_max: int
+var	loot_table: LootTable
+
 ## Factory: Create enemy from resource data
 static func from_resource(resource: EnemyResource) -> Enemy:
 	var enemy = Enemy.new()
@@ -17,6 +22,7 @@ static func from_resource(resource: EnemyResource) -> Enemy:
 	enemy.actor_id = resource.enemy_id
 	enemy.display_name = resource.display_name
 	enemy.name = resource.display_name  # Node name
+	enemy.size = resource.size
 	
 	# Stats (matching BattleActor names)
 	enemy.max_hp = resource.max_hp
@@ -26,6 +32,12 @@ static func from_resource(resource: EnemyResource) -> Enemy:
 	enemy.power = resource.power
 	enemy.defense = resource.defense
 	enemy.initiative = randi_range(resource.initiative_min, resource.initiative_max)
+	
+	# Rewards
+	enemy.xp_reward = resource.xp_reward
+	enemy.gold_min = resource.gold_min
+	enemy.gold_max = resource.gold_max
+	enemy.loot_table = resource.loot_table
 	
 	# References
 	enemy.battle_sprite_scene = resource.battle_sprite_scene.resource_path if resource.battle_sprite_scene else ""

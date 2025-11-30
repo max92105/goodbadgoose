@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Consumable" load_steps=2 format=3 uid="uid://tunbhj513g4k"]
+
+[ext_resource type="Script" uid="uid://djmbdi6njwmle" path="res://inventories/models/consumable.gd" id="1_14yiw"]
+
+[resource]
+script = ExtResource("1_14yiw")
+effect_value = 1
+effect_type = 1
+target_type = 7
+id = "resurrectiongem"
+name = "Resurrection Gem"
+icon_file = "Consumable.png"
+description = "Revives all fallen allies to 1 hp."
+max_stack = 99
+can_be_used_from_inventory = true
+metadata/_custom_type_script = "uid://djmbdi6njwmle"

@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="EnemyResource" load_steps=4 format=3 uid="uid://7pk62d1mekqm"]
+[gd_resource type="Resource" script_class="EnemyResource" load_steps=5 format=3 uid="uid://7pk62d1mekqm"]
 
 [ext_resource type="PackedScene" uid="uid://duqo65afkfafd" path="res://actors/enemies/ogre/sprite/OgreSprite.tscn" id="1_833kp"]
 [ext_resource type="Script" uid="uid://deywdtf6nf7m6" path="res://actors/enemies/enemy_resource.gd" id="1_q844f"]
+[ext_resource type="Resource" uid="uid://bsn4lf7cr7rtp" path="res://battles/rewards/loot_tables/loot_tier_2.tres" id="2_0xspc"]
 [ext_resource type="Script" uid="uid://dpejgeerpuws2" path="res://skills/resources/skill.gd" id="2_833kp"]
 
 [resource]
@@ -20,7 +21,8 @@ battle_sprite_scene = ExtResource("1_833kp")
 sprite_offset = Vector2(0, 0)
 skills = Array[ExtResource("2_833kp")]([])
 ai_pattern = 0
-xp_reward = 10
-gold_min = 5
-gold_max = 10
+xp_reward = 50
+gold_min = 15
+gold_max = 30
+loot_table = ExtResource("2_0xspc")
 metadata/_custom_type_script = "uid://deywdtf6nf7m6"
