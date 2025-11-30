@@ -6,16 +6,11 @@ var vfx_layer: Node2D
 func set_layer(layer: Node2D) -> void:
 	vfx_layer = layer
 
-func spawn_at_position(vfx_path: String, world_pos: Vector2, parent: Node = null) -> Node:
-	if vfx_path.is_empty():
+func spawn_at_position(vfx_scene: PackedScene, world_pos: Vector2, parent: Node = null) -> Node:
+	if not vfx_scene:
 		return null
 	
-	var scene = load(vfx_path) as PackedScene
-	if not scene:
-		push_error("[VfxService] Failed to load: " + vfx_path)
-		return null
-	
-	var instance = scene.instantiate()
+	var instance = vfx_scene.instantiate()
 	var spawn_parent = parent if parent else vfx_layer if vfx_layer else get_tree().current_scene
 	spawn_parent.add_child(instance)
 	
@@ -27,13 +22,13 @@ func spawn_at_position(vfx_path: String, world_pos: Vector2, parent: Node = null
 	
 	return instance
 
-func spawn_on_node(vfx_path: String, target: Node2D, offset: Vector2 = Vector2.ZERO) -> Node:
+func spawn_on_node(vfx_scene: PackedScene, target: Node2D, offset: Vector2 = Vector2.ZERO) -> Node:
 	if not is_instance_valid(target):
 		return null
-	return spawn_at_position(vfx_path, target.global_position + offset)
+	return spawn_at_position(vfx_scene, target.global_position + offset)
 
-func spawn_projectile(vfx_path: String, from_pos: Vector2, to_pos: Vector2, speed: float) -> Signal:
-	var vfx = spawn_at_position(vfx_path, from_pos)
+func spawn_projectile(vfx_scene: PackedScene, from_pos: Vector2, to_pos: Vector2, speed: float) -> Signal:
+	var vfx = spawn_at_position(vfx_scene, from_pos)
 	if not vfx or not vfx is Node2D:
 		return Signal()
 	

@@ -27,7 +27,7 @@ expand_mode = 3
 z_index = 10
 
 [node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(576, 324)
+position = Vector2(640, 360)
 
 [node name="CharacterHUDContainer" type="VBoxContainer" parent="."]
 layout_mode = 1

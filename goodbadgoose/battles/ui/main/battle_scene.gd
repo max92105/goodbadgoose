@@ -28,7 +28,7 @@ func _ready():
 	# Connect signals
 	Globals.battle_manager.turn_actor_ready.connect(_on_turn_actor_ready)
 	Globals.battle_manager.targeting_started.connect(_on_targeting_started)
-	Globals.battle_manager.targeting_canceled.connect(_on_targeting_canceled)
+	Globals.battle_manager.targeting_system.targeting_canceled.connect(_on_targeting_canceled)
 	Globals.battle_manager.battle_complete.connect(_on_battle_complete)
 	
 	# Setup visuals
