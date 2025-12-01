@@ -1,6 +1,6 @@
 [gd_scene load_steps=142 format=3 uid="uid://b7d8e2jeynb23"]
 
-[ext_resource type="Script" path="res://scripts/npc.gd" id="1_npc"]
+[ext_resource type="Script" uid="uid://bpchr0mw2vtqs" path="res://scripts/npc.gd" id="1_npc"]
 [ext_resource type="Texture2D" uid="uid://cc1gmj0albx2m" path="res://assets/sprites/npcs/animals/cats/white/Idle_Front.png" id="2_8ryoh"]
 [ext_resource type="Texture2D" uid="uid://mxdokf4u813r" path="res://assets/sprites/npcs/animals/cats/white/Walk_Front.png" id="10_gn018"]
 [ext_resource type="Texture2D" uid="uid://dgejldifl3k3y" path="res://assets/sprites/npcs/animals/cats/white/Walk_Front_Left.png" id="11_7tade"]

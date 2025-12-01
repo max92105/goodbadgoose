@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://c77nlrx8fpdu6"]
+[gd_scene load_steps=10 format=3 uid="uid://c77nlrx8fpdu6"]
 
 [ext_resource type="Script" uid="uid://bmkwthqvoduq7" path="res://scripts/menus/title_screen.gd" id="1_gll47"]
 [ext_resource type="Script" uid="uid://b5uccmcbak4dr" path="res://scripts/menus/title_screen_menu.gd" id="2_b5l2e"]
@@ -9,10 +9,18 @@
 
 [sub_resource type="LabelSettings" id="LabelSettings_0qayp"]
 font = ExtResource("3_essp5")
-font_size = 64
+font_size = 200
 outline_size = 2
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 10
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lraua"]
+font = ExtResource("3_essp5")
+font_size = 80
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 5
 shadow_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_essp5"]
@@ -28,11 +36,14 @@ grow_vertical = 2
 script = ExtResource("1_gll47")
 
 [node name="TextureRect" type="TextureRect" parent="."]
-layout_mode = 2
-offset_right = 640.0
-offset_bottom = 360.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("2_s73p4")
-expand_mode = 4
+expand_mode = 5
 stretch_mode = 4
 
 [node name="Content" type="MarginContainer" parent="."]
@@ -56,8 +67,15 @@ size_flags_vertical = 3
 
 [node name="Title" type="Label" parent="Content/VBoxContainer"]
 layout_mode = 2
-text = "Threads of Fate: The Lost Continent"
+text = "Threads of Fate"
 label_settings = SubResource("LabelSettings_0qayp")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title2" type="Label" parent="Content/VBoxContainer"]
+layout_mode = 2
+text = "The Lost Continent"
+label_settings = SubResource("LabelSettings_lraua")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -113,11 +131,13 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="Build Version" type="Label" parent="."]
-layout_mode = 2
-offset_left = 20.0
-offset_top = 328.0
-offset_right = 96.0
-offset_bottom = 340.0
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -13.0
+offset_right = 76.0
+grow_vertical = 0
 size_flags_horizontal = 0
 size_flags_vertical = 8
 theme = ExtResource("4_e5gdh")
