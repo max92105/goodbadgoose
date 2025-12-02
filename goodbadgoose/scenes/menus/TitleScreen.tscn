@@ -1,8 +1,7 @@
-[gd_scene load_steps=10 format=3 uid="uid://c77nlrx8fpdu6"]
+[gd_scene load_steps=9 format=3 uid="uid://c77nlrx8fpdu6"]
 
 [ext_resource type="Script" uid="uid://bmkwthqvoduq7" path="res://scripts/menus/title_screen.gd" id="1_gll47"]
 [ext_resource type="Script" uid="uid://b5uccmcbak4dr" path="res://scripts/menus/title_screen_menu.gd" id="2_b5l2e"]
-[ext_resource type="Texture2D" uid="uid://6m2t5e7awlk4" path="res://assets/TitleScreen_Backgroun1.png" id="2_s73p4"]
 [ext_resource type="FontFile" uid="uid://csnjgql52mvvv" path="res://assets/fonts/Grabstein Gotik.otf" id="3_essp5"]
 [ext_resource type="Theme" uid="uid://b3kq74llqlv3x" path="res://assets/themes/MinimalUI.tres" id="4_e5gdh"]
 [ext_resource type="Script" uid="uid://bks83niyxxxtp" path="res://scripts/menus/build_version.gd" id="6_0qayp"]
@@ -42,7 +41,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_s73p4")
 expand_mode = 5
 stretch_mode = 4
 

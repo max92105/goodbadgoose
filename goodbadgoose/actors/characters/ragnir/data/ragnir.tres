@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CharacterResource" load_steps=5 format=3 uid="uid://mbts8auv0w0p"]
+
+[ext_resource type="PackedScene" uid="uid://dbs3caf5p42sm" path="res://actors/characters/ragnir/sprite/WarriorSprite.tscn" id="1_lmtih"]
+[ext_resource type="Script" uid="uid://qtdo7iw0eoaf" path="res://actors/characters/character_resource.gd" id="2_v3drq"]
+[ext_resource type="Script" uid="uid://dpejgeerpuws2" path="res://skills/resources/skill.gd" id="3_3tj3v"]
+[ext_resource type="Resource" uid="uid://b8utkjocceffm" path="res://skills/attacks/Slash.tres" id="4_y4euh"]
+
+[resource]
+script = ExtResource("2_v3drq")
+character_id = "ragnir"
+name = "Ragnir"
+profession_name = "Warrior"
+description = "Dwarf Warrior"
+base_hp = 35
+base_resource = 5
+base_power = 15
+base_defense = 8
+base_initiative_min = 5
+base_initiative_max = 15
+battle_sprite_scene = ExtResource("1_lmtih")
+starting_skills = Array[ExtResource("3_3tj3v")]([ExtResource("4_y4euh")])
+hp_per_level = 15.0
+resource_per_level = 2.0
+power_per_level = 2.0
+defense_per_level = 2.5
+metadata/_custom_type_script = "uid://qtdo7iw0eoaf"
