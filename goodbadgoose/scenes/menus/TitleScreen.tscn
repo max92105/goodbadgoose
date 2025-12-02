@@ -1,9 +1,9 @@
-[gd_scene load_steps=10 format=3 uid="uid://c77nlrx8fpdu6"]
+[gd_scene load_steps=11 format=3 uid="uid://c77nlrx8fpdu6"]
 
 [ext_resource type="Script" uid="uid://bmkwthqvoduq7" path="res://scripts/menus/title_screen.gd" id="1_gll47"]
 [ext_resource type="Script" uid="uid://b5uccmcbak4dr" path="res://scripts/menus/title_screen_menu.gd" id="2_b5l2e"]
-[ext_resource type="Texture2D" uid="uid://6m2t5e7awlk4" path="res://assets/TitleScreen_Backgroun1.png" id="2_s73p4"]
 [ext_resource type="FontFile" uid="uid://csnjgql52mvvv" path="res://assets/fonts/Grabstein Gotik.otf" id="3_essp5"]
+[ext_resource type="Theme" uid="uid://n4i8ku1kjbay" path="res://assets/themes/TitleScreenMenu.tres" id="4_0qayp"]
 [ext_resource type="Theme" uid="uid://b3kq74llqlv3x" path="res://assets/themes/MinimalUI.tres" id="4_e5gdh"]
 [ext_resource type="Script" uid="uid://bks83niyxxxtp" path="res://scripts/menus/build_version.gd" id="6_0qayp"]
 
@@ -22,6 +22,8 @@ outline_size = 2
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 5
 shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0qayp"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_essp5"]
 font_size = 9
@@ -42,7 +44,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_s73p4")
 expand_mode = 5
 stretch_mode = 4
 
@@ -102,28 +103,31 @@ script = ExtResource("2_b5l2e")
 [node name="NewGame" type="Button" parent="Content/VBoxContainer/MarginContainer/HBoxContainer/Menu"]
 layout_mode = 2
 focus_mode = 0
-theme = ExtResource("4_e5gdh")
-text = "New game"
+theme = ExtResource("4_0qayp")
+text = "New Game
+"
 
 [node name="Continue" type="Button" parent="Content/VBoxContainer/MarginContainer/HBoxContainer/Menu"]
 layout_mode = 2
 focus_mode = 0
-theme = ExtResource("4_e5gdh")
+theme = ExtResource("4_0qayp")
 text = "Continue"
 
 [node name="Exit" type="Button" parent="Content/VBoxContainer/MarginContainer/HBoxContainer/Menu"]
 layout_mode = 2
 focus_mode = 0
-theme = ExtResource("4_e5gdh")
+theme = ExtResource("4_0qayp")
 text = "Exit"
 
 [node name="HSeparator" type="HSeparator" parent="Content/VBoxContainer/MarginContainer/HBoxContainer/Menu"]
 layout_mode = 2
+theme = ExtResource("4_0qayp")
+theme_override_styles/separator = SubResource("StyleBoxFlat_0qayp")
 
 [node name="Sandbox" type="Button" parent="Content/VBoxContainer/MarginContainer/HBoxContainer/Menu"]
 layout_mode = 2
 focus_mode = 0
-theme = ExtResource("4_e5gdh")
+theme = ExtResource("4_0qayp")
 text = "Sandbox"
 
 [node name="MarginContainer2" type="MarginContainer" parent="Content/VBoxContainer/MarginContainer/HBoxContainer"]

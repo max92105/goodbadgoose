@@ -1,0 +1,30 @@
+[gd_resource type="Theme" load_steps=8 format=3 uid="uid://n4i8ku1kjbay"]
+
+[ext_resource type="FontFile" uid="uid://dejililjpejog" path="res://assets/fonts/Gnuolane Rg.otf" id="1_ovaia"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ovaia"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_73n5b"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bt1t3"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8lhbo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ovaia"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_73n5b"]
+
+[resource]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(0.968627, 0, 0.12549, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/constants/outline_size = 2
+Button/font_sizes/font_size = 24
+Button/fonts/font = ExtResource("1_ovaia")
+Button/styles/disabled = SubResource("StyleBoxTexture_ovaia")
+Button/styles/focus = SubResource("StyleBoxTexture_73n5b")
+Button/styles/hover = SubResource("StyleBoxTexture_bt1t3")
+Button/styles/normal = SubResource("StyleBoxTexture_8lhbo")
+HSeparator/constants/separation = 8
+HSeparator/styles/normal = SubResource("StyleBoxFlat_ovaia")
+HSeparator/styles/separator = SubResource("StyleBoxLine_73n5b")
