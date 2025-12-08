@@ -13,16 +13,9 @@ func _initialize_default_party():
 	
 	# Load from resources
 	var char1 = CharacterDatabase.create("teelle")
-	var char2 = CharacterDatabase.create("teelle")
-	var char3 = CharacterDatabase.create("teelle")
-	var char4 = CharacterDatabase.create("teelle")
-	
-	char2.name = "Téelle2"
-	char2.display_name = "Téelle2"
-	char3.name = "Téelle3"
-	char3.display_name = "Téelle3"
-	char4.name = "Téelle4"
-	char4.display_name = "Téelle4"
+	var char2 = CharacterDatabase.create("sarxian")
+	var char3 = CharacterDatabase.create("lazarus")
+	var char4 = CharacterDatabase.create("ragnir")
 
 	all_characters.append(char1)
 	all_characters.append(char2)

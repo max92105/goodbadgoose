@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CharacterResource" load_steps=7 format=3 uid="uid://bhad11fqb8t8n"]
+
+[ext_resource type="PackedScene" uid="uid://bpir5cnfp3atl" path="res://actors/characters/sarxian/sprite/SarxianSprite.tscn" id="1_hw1dx"]
+[ext_resource type="Script" uid="uid://qtdo7iw0eoaf" path="res://actors/characters/character_resource.gd" id="1_wmuas"]
+[ext_resource type="Script" uid="uid://dpejgeerpuws2" path="res://skills/resources/skill.gd" id="2_2lb80"]
+[ext_resource type="Resource" uid="uid://cjwdbsedgwwsl" path="res://skills/fires/fireball.tres" id="4_4unux"]
+[ext_resource type="Resource" uid="uid://e7xeu44e2ale" path="res://skills/ices/blizzard.tres" id="5_xjkmc"]
+[ext_resource type="Resource" uid="uid://dvy47cqsdnnxx" path="res://skills/resource_recovery/meditate.tres" id="6_tynmo"]
+
+[resource]
+script = ExtResource("1_wmuas")
+character_id = "sarxian"
+name = "Sarxian"
+profession_name = "Wizard"
+description = "Curious Wizard"
+base_hp = 15
+base_resource = 20
+base_power = 3
+base_defense = 3
+base_initiative_min = 10
+base_initiative_max = 20
+battle_sprite_scene = ExtResource("1_hw1dx")
+starting_skills = Array[ExtResource("2_2lb80")]([ExtResource("4_4unux"), ExtResource("5_xjkmc"), ExtResource("6_tynmo")])
+hp_per_level = 3.0
+resource_per_level = 5.0
+power_per_level = 1.0
+defense_per_level = 1.0
+metadata/_custom_type_script = "uid://qtdo7iw0eoaf"

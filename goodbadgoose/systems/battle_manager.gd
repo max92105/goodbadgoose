@@ -60,8 +60,8 @@ func start_battle() -> void:
 	
 	# Play battle music
 	if config.battle_music:
-		Globals.event_bus.music_change_requested.emit(config.battle_music.resource_path, 1.0)
-	
+		Globals.event_bus.music_change_requested.emit(config.battle_music.resource_path, 1.0, -30)
+
 	# Intro state
 	state_machine.change_state(BattleStateMachine.BattleState.INTRO)
 	await Globals.get_tree().create_timer(0.5).timeout

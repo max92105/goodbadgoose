@@ -27,7 +27,7 @@ func _init():
 	sfx_player.bus = "Master"  # Will use appropriate bus if it exists
 	add_child(sfx_player)
 
-func play_music(music_path: String, fade_in_duration: float = 1.0, loop: bool = true):
+func play_music(music_path: String, fade_in_duration: float = 1.0, volume: float = -40, loop: bool = true):
 	 
 	if music_path == "":
 		stop_music(fade_in_duration)
@@ -61,7 +61,7 @@ func play_music(music_path: String, fade_in_duration: float = 1.0, loop: bool = 
 	if fade_in_duration > 0:
 		music_player.volume_db = -80.0
 		var tween = create_tween()
-		tween.tween_property(music_player, "volume_db", 0.0, fade_in_duration)
+		tween.tween_property(music_player, "volume_db", volume, fade_in_duration)
 		
 func stop_music(fade_out_duration: float = 1.0):
 	"""Stop background music with optional fade-out"""

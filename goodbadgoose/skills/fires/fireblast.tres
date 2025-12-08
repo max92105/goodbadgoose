@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=2 format=3 uid="uid://4qxuruyoa850"]
+
+[ext_resource type="Script" uid="uid://dpejgeerpuws2" path="res://skills/resources/skill.gd" id="1_8ntn7"]
+
+[resource]
+script = ExtResource("1_8ntn7")
+name = "Fireblast"
+effect_value = 20
+target_type = 2
+resource_cost = 3
+effect_type = 0
+metadata/_custom_type_script = "uid://dpejgeerpuws2"

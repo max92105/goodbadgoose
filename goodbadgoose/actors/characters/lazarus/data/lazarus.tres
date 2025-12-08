@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CharacterResource" load_steps=5 format=3 uid="uid://bejx1jtml55h"]
+
+[ext_resource type="PackedScene" uid="uid://nm63gccpxbkp" path="res://actors/characters/lazarus/sprite/ThiefSprite.tscn" id="1_8abtr"]
+[ext_resource type="Script" uid="uid://qtdo7iw0eoaf" path="res://actors/characters/character_resource.gd" id="2_0ms0i"]
+[ext_resource type="Script" uid="uid://dpejgeerpuws2" path="res://skills/resources/skill.gd" id="3_bm6qi"]
+[ext_resource type="Resource" uid="uid://cnv4lexb8gsi6" path="res://skills/healings/heal.tres" id="5_c37ej"]
+
+[resource]
+script = ExtResource("2_0ms0i")
+character_id = "lazarus"
+name = "Lazarus"
+profession_name = "Thief"
+description = "Glamorous Thief"
+base_hp = 25
+base_resource = 5
+base_power = 10
+base_defense = 5
+base_initiative_min = 15
+base_initiative_max = 20
+battle_sprite_scene = ExtResource("1_8abtr")
+starting_skills = Array[ExtResource("3_bm6qi")]([ExtResource("5_c37ej")])
+hp_per_level = 12.0
+resource_per_level = 3.0
+power_per_level = 1.8
+defense_per_level = 2.0
+metadata/_custom_type_script = "uid://qtdo7iw0eoaf"
