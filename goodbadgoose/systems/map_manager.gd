@@ -16,8 +16,7 @@ func enter_new_map(target_map_scene_path: String, spawn_point_name: String):
 	
 	_cleanup_current_map()
 	
-	Globals.game_manager.change_main_scene(target_map_scene_path)
-	
+	await Globals.game_manager.change_main_scene(target_map_scene_path)
 	current_map = Globals.game_manager.current_main_scene
 	
 	_setup_region()

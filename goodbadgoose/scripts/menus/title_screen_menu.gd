@@ -46,5 +46,4 @@ func exit_game() -> void:
 	get_tree().quit()
 	
 func sandbox() -> void:
-	Globals.game_manager.clear_gui_scene(true)
 	Globals.game_manager.change_main_scene(SceneRegistry.SANDBOX1)

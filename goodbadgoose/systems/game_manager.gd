@@ -34,21 +34,12 @@ func close_game_menu() -> void:
 
 func start_game() -> void:
 	Globals.map_manager.prepare_player()
-	clear_gui_scene(true)
 	Globals.map_manager.enter_new_map(SceneRegistry.MAP1, "Start")
 
-func change_main_scene(new_scene: String, delete: bool = true, keep_running: bool = false) -> void:
-	if current_main_scene != null:
-		if delete:
-			current_main_scene.queue_free()
-		elif keep_running:
-			current_main_scene.visible = false
-		else:
-			gui.remove_child(current_main_scene)
-	
-	var scene: Node = load(new_scene).instantiate()
-	main.add_child(scene)
-	current_main_scene = scene
+func change_main_scene(new_scene: String) -> void:
+	clear_gui_scene(true)
+	Loader.loadScene(current_main_scene, new_scene)
+	await Loader.SCENE_LOADED
 
 func change_gui_scene(new_scene: String, delete: bool = true, keep_running: bool = false) -> void:
 	clear_gui_scene(delete, keep_running)

@@ -1,0 +1,6 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://c4dfhm63gvr3e"]
+
+[ext_resource type="FontFile" uid="uid://dejililjpejog" path="res://assets/fonts/Gnuolane Rg.otf" id="1_nm1m4"]
+
+[resource]
+Label/fonts/font = ExtResource("1_nm1m4")

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="GoodbadGoose"
-config/version="Prototype 1"
+config/version="Prototype 2"
 run/main_scene="uid://u5p7hc0tqwn8"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 
@@ -23,6 +23,7 @@ buses/default_bus_layout=""
 
 Globals="*res://systems/globals.gd"
 SceneRegistry="*res://registries/scene_registry.gd"
+Loader="*res://scripts/loader.gd"
 
 [display]
 
