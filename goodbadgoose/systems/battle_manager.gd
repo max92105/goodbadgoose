@@ -77,6 +77,14 @@ func next_turn() -> void:
 	var actor = turn_manager.current_turn.actor
 	print("[BattleManager] Turn: %s (HP: %d/%d)" % [actor.display_name, actor.current_hp, actor.max_hp])
 	
+	# Process START_OF_TURN status effects
+	await _process_turn_status_effects(actor, TriggerType.Types.START_OF_TURN)
+	
+	# Check if actor died from status effects (e.g., poison)
+	if actor.is_dead():
+		state_machine.change_state(BattleStateMachine.BattleState.TURN_END)
+		return
+	
 	Globals.event_bus.turn_started.emit(actor)
 	turn_actor_ready.emit(actor)
 	
@@ -106,11 +114,31 @@ func _handle_enemy_turn(enemy: Enemy) -> void:
 func _on_state_entered(state: BattleStateMachine.BattleState) -> void:
 	match state:
 		BattleStateMachine.BattleState.TURN_END:
+			var actor = turn_manager.current_turn.actor
+			
+			# Process END_OF_TURN status effects
+			await _process_turn_status_effects(actor, TriggerType.Types.END_OF_TURN)
+			
+			# Tick down durations
+			var expired = action_executor.tick_status_effects(actor)
+			for status in expired:
+				print("[BattleManager] Status expired: %s on %s" % [status.resource_name, actor.display_name])
+			
 			await Globals.get_tree().create_timer(0.3).timeout
 			
 			# Check for battle end conditions
 			if not await check_battle_end():
 				next_turn()
+
+func _process_turn_status_effects(actor: BattleActor, trigger: TriggerType.Types) -> void:
+	var effect_results = action_executor.process_status_effects(actor, trigger)
+	
+	if effect_results.size() > 0:
+		var trigger_name = "START" if trigger == TriggerType.Types.START_OF_TURN else "END"
+		print("[BattleManager] Processing %d %s_OF_TURN effects for %s" % [
+			effect_results.size(), trigger_name, actor.display_name
+		])
+		await sequencer.sequence_status_effects(effect_results)
 
 ## Request an action from player input
 func request_action(action_type: BattleActions.Actions, action_data = null) -> void:

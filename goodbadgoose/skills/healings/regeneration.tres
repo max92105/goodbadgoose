@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=5 format=3 uid="uid://b4m2w24rodmeb"]
+
+[ext_resource type="Script" uid="uid://mehexc8dhplb" path="res://effects/resources/effect.gd" id="1_k3j4t"]
+[ext_resource type="Script" uid="uid://dpejgeerpuws2" path="res://skills/resources/skill.gd" id="2_cd6vu"]
+[ext_resource type="Resource" uid="uid://uknnae2mh3q7" path="res://effects/effects/heal_1.tres" id="2_x4dt7"]
+[ext_resource type="Resource" uid="uid://rljjd70v3flt" path="res://effects/status_effects/regen_1.tres" id="3_p0t44"]
+
+[resource]
+script = ExtResource("2_cd6vu")
+name = "Regeneration"
+target_type = 3
+resource_cost = 2
+effects = Array[ExtResource("1_k3j4t")]([ExtResource("2_x4dt7"), ExtResource("3_p0t44")])
+metadata/_custom_type_script = "uid://dpejgeerpuws2"

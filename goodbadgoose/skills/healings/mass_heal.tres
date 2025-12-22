@@ -1,16 +1,13 @@
 [gd_resource type="Resource" script_class="Skill" load_steps=4 format=3 uid="uid://c0uuwv7vt1foa"]
 
+[ext_resource type="Script" uid="uid://mehexc8dhplb" path="res://effects/resources/effect.gd" id="1_1qfsd"]
 [ext_resource type="Script" uid="uid://dpejgeerpuws2" path="res://skills/resources/skill.gd" id="1_l8b13"]
-[ext_resource type="Resource" uid="uid://c54j4h0j43gql" path="res://skills/healings/sfx/sfx_heal_config.tres" id="2_he52q"]
-[ext_resource type="Resource" uid="uid://d4mdr5v0r1ycu" path="res://skills/healings/vfx/vfx_heal_config.tres" id="3_qdqf7"]
+[ext_resource type="Resource" uid="uid://uknnae2mh3q7" path="res://effects/effects/heal_1.tres" id="2_b788h"]
 
 [resource]
 script = ExtResource("1_l8b13")
 name = "Mass Heal"
-effect_value = 20
 target_type = 5
 resource_cost = 2
-effect_type = 1
-vfx = ExtResource("3_qdqf7")
-sfx = ExtResource("2_he52q")
+effects = Array[ExtResource("1_1qfsd")]([ExtResource("2_b788h")])
 metadata/_custom_type_script = "uid://dpejgeerpuws2"

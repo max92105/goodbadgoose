@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://uhj6sykonkaj"]
 
 [ext_resource type="Script" uid="uid://cijj7vss8va25" path="res://skills/components/skill_animator.gd" id="1_r8shs"]
-[ext_resource type="Texture2D" uid="uid://di7o28jyyx8gf" path="res://skills/healings/vfx/heal_effects.png" id="2_emdkq"]
+[ext_resource type="Texture2D" uid="uid://di7o28jyyx8gf" path="res://effects/components/heals/vfx/heal_effects.png" id="2_emdkq"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_w2ywp"]
 animations = [{

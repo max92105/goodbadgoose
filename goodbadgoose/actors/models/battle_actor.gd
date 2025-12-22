@@ -18,6 +18,7 @@ var initiative: int = 10
 
 # Battle State
 var is_active: bool = true
+var status_effects: Array[StatusEffect] = []
 var battle_sprite_scene: String = ""
 
 # Abilities

@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="VfxResource" load_steps=3 format=3 uid="uid://d4mdr5v0r1ycu"]
 
-[ext_resource type="Script" uid="uid://blrxqlldf724f" path="res://skills/resources/vfx_resource.gd" id="1_6csxk"]
-[ext_resource type="PackedScene" uid="uid://uhj6sykonkaj" path="res://skills/healings/vfx/Heal_Effects_Scene.tscn" id="1_p5bw2"]
+[ext_resource type="Script" uid="uid://blrxqlldf724f" path="res://effects/resources/vfx_resource.gd" id="1_6csxk"]
+[ext_resource type="PackedScene" uid="uid://uhj6sykonkaj" path="res://effects/components/heals/vfx/Heal_Effects_Scene.tscn" id="1_p5bw2"]
 
 [resource]
 script = ExtResource("1_6csxk")

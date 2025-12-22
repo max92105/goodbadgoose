@@ -68,20 +68,20 @@ func _choose_random_action() -> Dictionary:
 	return {"type": "skill", "skill": skills.pick_random()}
 
 func _choose_aggressive_action() -> Dictionary:
-	var damage_skills = skills.filter(func(s): return s.effect_type == EffectTypes.Types.DAMAGE)
+	var damage_skills = skills.filter(func(s): return s.effect_type == EffectType.Types.DAMAGE)
 	if damage_skills.is_empty():
 		return {"type": "attack"}
 	return {"type": "skill", "skill": damage_skills.pick_random()}
 
 func _choose_defensive_action() -> Dictionary:
 	if current_hp < max_hp * 0.5:
-		var heal_skills = skills.filter(func(s): return s.effect_type == EffectTypes.Types.HEAL)
+		var heal_skills = skills.filter(func(s): return s.effect_type == EffectType.Types.HEAL)
 		if not heal_skills.is_empty():
 			return {"type": "skill", "skill": heal_skills.pick_random()}
 	return _choose_random_action()
 
 func _choose_healer_action() -> Dictionary:
-	var heal_skills = skills.filter(func(s): return s.effect_type == EffectTypes.Types.HEAL)
+	var heal_skills = skills.filter(func(s): return s.effect_type == EffectType.Types.HEAL)
 	if not heal_skills.is_empty():
 		return {"type": "skill", "skill": heal_skills.pick_random()}
 	return _choose_random_action()

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StatusEffect" load_steps=4 format=3 uid="uid://rljjd70v3flt"]
+
+[ext_resource type="Script" uid="uid://b302kiehqkqaf" path="res://effects/resources/effect_component.gd" id="1_svkwc"]
+[ext_resource type="Resource" uid="uid://gcjihvvw3mv3" path="res://effects/components/heals/heal_component_1.tres" id="2_8tuki"]
+[ext_resource type="Script" uid="uid://biuwujmgotxxp" path="res://effects/resources/status_effect.gd" id="2_svkwc"]
+
+[resource]
+script = ExtResource("2_svkwc")
+duration_1t = 3
+is_permanent = false
+trigger_type = 1
+effect_type = 2
+effect_component = Array[ExtResource("1_svkwc")]([ExtResource("2_8tuki")])
+metadata/_custom_type_script = "uid://biuwujmgotxxp"

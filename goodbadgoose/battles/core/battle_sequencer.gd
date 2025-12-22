@@ -1,7 +1,5 @@
 class_name BattleSequencer
 extends Node
-## High-level orchestrator for battle action sequences
-## Uses VfxService for visuals, AudioManager for audio, components for animations
 
 const MOVE_DURATION = 0.8
 const CAST_DURATION = 0.6
@@ -32,7 +30,6 @@ func sequence_attack(result: Dictionary) -> void:
 		if target_sprite:
 			_spawn_damage_text(target_sprite, str(hit.damage), Color.RED)
 			
-			# Refresh idle animation based on new health
 			if target_sprite.animator:
 				var health_pct = hit.target.get_health_percent()
 				target_sprite.animator.play_idle(health_pct)
@@ -57,29 +54,98 @@ func sequence_skill(result: Dictionary, skill: Skill) -> void:
 	if caster.animator:
 		await caster.play_animation_and_wait(&"cast")
 	
-	# Cast VFX
-	if skill.vfx and skill.vfx.cast_scene:
-		Globals.vfx_service.spawn_on_node(skill.vfx.cast_scene, caster, skill.vfx.caster_offset)
+	# 3. PROCESS EACH EFFECT RESULT
+	for effect_result in result.effect_results:
+		await _sequence_effect(caster, effect_result)
 	
-	# Cast SFX
-	if skill.sfx and skill.sfx.cast_sound:
-		Globals.audio_manager.play_sfx(skill.sfx.cast_sound, skill.sfx.cast_volume)
-	
-	# 3. PROJECTILE PHASE
-	await _handle_projectiles(caster, result.effects, skill)
-	
-	# 4. SHOW EFFECTS
-	_apply_effects(result.effects)
-	
-	# 5. RETURN PHASE
+	# 4. RETURN PHASE
 	await _move_back(caster, result.user)
 	
 	await _wait(0.3)
 
+## Sequence a single effect with its VFX/SFX
+func _sequence_effect(caster: BattleActorSprite, effect_result: Dictionary) -> void:
+	var effect = effect_result.get("effect") as Effect
+	if not effect:
+		# Fallback for status effects or other types
+		_apply_effect_visuals(effect_result)
+		return
+	
+	# Get targets for projectiles
+	var target_sprites = _get_target_sprites_from_effect_result(effect_result)
+	
+	# Process each component's VFX/SFX
+	for component_data in effect_result.target_results:
+		var target = component_data.target
+		var target_sprite = _find_sprite(target)
+		
+		for comp_info in component_data.get("components", []):
+			var component = comp_info.component as EffectComponent
+			if not component:
+				continue
+			
+			# Cast VFX
+			if component.vfx and component.vfx.cast_scene:
+				Globals.vfx_service.spawn_on_node(component.vfx.cast_scene, caster, component.vfx.caster_offset)
+			
+			# Cast SFX
+			if component.sfx and component.sfx.cast_sound:
+				Globals.audio_manager.play_sfx(component.sfx.cast_sound, component.sfx.cast_volume)
+			
+			# Projectile phase
+			if component.vfx and component.vfx.projectile_scene and target_sprite:
+				var projectile_signal = Globals.vfx_service.spawn_projectile(
+					component.vfx.projectile_scene,
+					caster.global_position,
+					target_sprite.global_position,
+					component.vfx.speed_px_s
+				)
+				await projectile_signal
+			
+			# Impact VFX/SFX
+			if target_sprite:
+				if component.vfx and component.vfx.impact_scene:
+					Globals.vfx_service.spawn_on_node(component.vfx.impact_scene, target_sprite, component.vfx.target_offset)
+				if component.sfx and component.sfx.impact_sound:
+					Globals.audio_manager.play_sfx(component.sfx.impact_sound, component.sfx.impact_volume)
+	
+	# Apply visual feedback (damage numbers, etc.)
+	_apply_effect_visuals(effect_result)
+
+## Apply visual feedback for an effect result
+func _apply_effect_visuals(effect_result: Dictionary) -> void:
+	var effect_type = effect_result.get("effect_type", EffectType.Types.NONE)
+	
+	for target_result in effect_result.get("target_results", []):
+		var target = target_result.target
+		var target_sprite = _find_sprite(target)
+		if not target_sprite:
+			continue
+		
+		var value = target_result.get("value", 0)
+		var color = _effect_color(effect_type)
+		
+		if value > 0:
+			_spawn_damage_text(target_sprite, str(abs(value)), color)
+		
+		# Refresh idle animation based on new health state
+		if target_sprite.animator:
+			var health_pct = target.get_health_percent()
+			target_sprite.animator.play_idle(health_pct)
+		
+		if target_result.get("killed", false) and target.is_enemy:
+			_fade_out_sprite(target_sprite)
+
+func _get_target_sprites_from_effect_result(effect_result: Dictionary) -> Array[BattleActorSprite]:
+	var sprites: Array[BattleActorSprite] = []
+	for target_result in effect_result.get("target_results", []):
+		var sprite = _find_sprite(target_result.target)
+		if sprite:
+			sprites.append(sprite)
+	return sprites
+
 func sequence_item(result: Dictionary, item: Item) -> void:
-	
 	_apply_effects(result.effects)
-	
 	await _wait(0.5)
 
 func sequence_defend(result: Dictionary) -> void:
@@ -106,32 +172,7 @@ func _move_back(sprite: BattleActorSprite, user: BattleActor) -> void:
 	await sprite.return_home_animated(MOVE_DURATION, user.get_health_percent())
 	sprite.animator.set_flip_h(user.is_enemy)
 
-## Handle projectile spawning and impacts
-func _handle_projectiles(caster: BattleActorSprite, effects: Array, skill: Skill) -> void:
-	var targets = _get_target_sprites(effects)
-	
-	if skill.vfx and skill.vfx.projectile_scene and targets.size() > 0:
-		for target in targets:
-			var projectile_signal = Globals.vfx_service.spawn_projectile(
-				skill.vfx.projectile_scene,
-				caster.global_position,
-				target.global_position,
-				skill.vfx.speed_px_s
-			)
-			await projectile_signal
-			
-			if skill.vfx.impact_scene:
-				Globals.vfx_service.spawn_on_node(skill.vfx.impact_scene, target, skill.vfx.target_offset)
-			if skill.sfx and skill.sfx.impact_sound:
-				Globals.audio_manager.play_sfx(skill.sfx.impact_sound, skill.sfx.impact_volume)
-	
-	elif skill.vfx and skill.vfx.impact_scene:
-		for target in targets:
-			Globals.vfx_service.spawn_on_node(skill.vfx.impact_scene, target, skill.vfx.target_offset)
-		if skill.sfx and skill.sfx.impact_sound:
-			Globals.audio_manager.play_sfx(skill.sfx.impact_sound, skill.sfx.impact_volume)
-
-## Apply visual effects (damage numbers, death animations)
+## Apply visual effects (damage numbers, death animations) - for items/legacy
 func _apply_effects(effects: Array) -> void:
 	for effect in effects:
 		var target_sprite = _find_sprite(effect.target)
@@ -139,7 +180,6 @@ func _apply_effects(effects: Array) -> void:
 			var color = _effect_color(effect.effect_type)
 			_spawn_damage_text(target_sprite, str(abs(effect.value)), color)
 			
-			# Refresh idle animation based on new health state
 			if target_sprite.animator:
 				var health_pct = effect.target.get_health_percent()
 				target_sprite.animator.play_idle(health_pct)
@@ -149,14 +189,6 @@ func _apply_effects(effects: Array) -> void:
 
 func _find_sprite(actor: BattleActor) -> BattleActorSprite:
 	return battle_scene._find_sprite_for_actor(actor)
-
-func _get_target_sprites(effects: Array) -> Array[BattleActorSprite]:
-	var sprites: Array[BattleActorSprite] = []
-	for effect in effects:
-		var sprite = _find_sprite(effect.target)
-		if sprite:
-			sprites.append(sprite)
-	return sprites
 
 func _spawn_damage_text(sprite: Node2D, text: String, color: Color) -> void:
 	var floating_text = load(SceneRegistry.FLOATING_TEXT_SCENE).instantiate()
@@ -177,9 +209,50 @@ func _fade_out_sprite(sprite: Node) -> void:
 
 func _effect_color(type) -> Color:
 	match type:
-		EffectTypes.Types.DAMAGE: return Color.RED
-		EffectTypes.Types.HEAL: return Color.GREEN
+		EffectType.Types.DAMAGE: return Color.RED
+		EffectType.Types.HEAL: return Color.GREEN
+		EffectType.Types.RESSOURCE_RECOVERY: return Color.CYAN
 		_: return Color.WHITE
 
 func _wait(seconds: float) -> void:
 	await get_tree().create_timer(seconds).timeout
+
+## Sequence status effect triggers (for regen, poison, etc.)
+func sequence_status_effects(effect_results: Array[Dictionary]) -> void:
+	for effect_result in effect_results:
+		var actor = effect_result.get("actor") as BattleActor
+		var status = effect_result.get("status") as StatusEffect
+		
+		if not actor or not status:
+			continue
+		
+		var target_sprite = _find_sprite(actor)
+		if not target_sprite:
+			continue
+		
+		# Play VFX/SFX from each component
+		for target_result in effect_result.get("target_results", []):
+			for comp_info in target_result.get("components", []):
+				var component = comp_info.component as EffectComponent
+				if not component:
+					continue
+				
+				# Impact VFX on self (no projectile for status ticks)
+				if component.vfx and component.vfx.impact_scene:
+					Globals.vfx_service.spawn_on_node(
+						component.vfx.impact_scene,
+						target_sprite,
+						component.vfx.target_offset
+					)
+				
+				# Impact SFX
+				if component.sfx and component.sfx.impact_sound:
+					Globals.audio_manager.play_sfx(
+						component.sfx.impact_sound,
+						component.sfx.impact_volume
+					)
+		
+		# Show damage/heal numbers
+		_apply_effect_visuals(effect_result)
+		
+		await _wait(0.4)  # Small delay between each status effect

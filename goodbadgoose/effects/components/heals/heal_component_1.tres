@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EffectComponent" load_steps=4 format=3 uid="uid://gcjihvvw3mv3"]
+
+[ext_resource type="Script" uid="uid://b302kiehqkqaf" path="res://effects/resources/effect_component.gd" id="1_fvmb7"]
+[ext_resource type="Resource" uid="uid://c54j4h0j43gql" path="res://effects/components/heals/sfx/sfx_heal_config.tres" id="2_smhyc"]
+[ext_resource type="Resource" uid="uid://d4mdr5v0r1ycu" path="res://effects/components/heals/vfx/vfx_heal_config.tres" id="3_h8ipy"]
+
+[resource]
+script = ExtResource("1_fvmb7")
+factor = 1
+statistic = 0
+vfx = ExtResource("3_h8ipy")
+sfx = ExtResource("2_smhyc")
+metadata/_custom_type_script = "uid://b302kiehqkqaf"

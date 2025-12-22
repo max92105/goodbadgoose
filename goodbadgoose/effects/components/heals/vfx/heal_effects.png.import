@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://di7o28jyyx8gf"
-path="res://.godot/imported/heal_effects.png-c776877a5ce21ce1bfece94202bf15fa.ctex"
+path="res://.godot/imported/heal_effects.png-63d61cd0493d8f3d814fa3401290a10c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://skills/healings/vfx/heal_effects.png"
-dest_files=["res://.godot/imported/heal_effects.png-c776877a5ce21ce1bfece94202bf15fa.ctex"]
+source_file="res://effects/components/heals/vfx/heal_effects.png"
+dest_files=["res://.godot/imported/heal_effects.png-63d61cd0493d8f3d814fa3401290a10c.ctex"]
 
 [params]
 
