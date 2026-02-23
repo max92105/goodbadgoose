@@ -1,6 +1,13 @@
-[gd_scene format=3 uid="uid://cot5twxbo4av8"]
+[gd_scene load_steps=2 format=3 uid="uid://dr43krrs77234"]
+
+[sub_resource type="GDScript" id="GDScript_250vy"]
 
 [node name="GameManager" type="Node"]
+
+[node name="CommandProcessor" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+script = SubResource("GDScript_250vy")
 
 [node name="Main" type="Node2D" parent="."]
 
@@ -12,3 +19,5 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
+
+[connection signal="timeout" from="CommandProcessor" to="CommandProcessor" method="_on_timeout"]

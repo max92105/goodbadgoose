@@ -24,12 +24,12 @@ buses/default_bus_layout=""
 Globals="*res://systems/globals.gd"
 SceneRegistry="*res://registries/scene_registry.gd"
 Loader="*res://scripts/loader.gd"
+CommandDispatcher="*res://scripts/commands/CommandDispatcher.gd"
 
 [display]
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
-window/size/mode=4
 window/size/resizable=false
 window/stretch/mode="viewport"
 window/dpi/scale_mode=1

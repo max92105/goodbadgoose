@@ -16,10 +16,12 @@ func loadScene(sender, path):
 	if(sender != null):
 		sender.queue_free()
 	
-func _process(delta: float) -> void:	
+func _process(_delta: float) -> void:	
 	if(scenePath != null):	
 		var progressValue = []
 		var loaderStatus = ResourceLoader.load_threaded_get_status(scenePath, progressValue)
+		
+		LOADING_PROGRESS_UPDATED.emit(progressValue[0])
 		
 		if(loaderStatus == ResourceLoader.THREAD_LOAD_LOADED):
 			var loadedScene = ResourceLoader.load_threaded_get(scenePath).instantiate()
@@ -30,6 +32,3 @@ func _process(delta: float) -> void:
 			SCENE_LOADED.emit(loadedScene)
 			
 			scenePath = null	
-			
-		elif(loaderStatus == ResourceLoader.THREAD_LOAD_IN_PROGRESS):
-			LOADING_PROGRESS_UPDATED.emit(progressValue[0])

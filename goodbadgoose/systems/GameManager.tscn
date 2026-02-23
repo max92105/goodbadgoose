@@ -1,11 +1,16 @@
-[gd_scene load_steps=2 format=3 uid="uid://u5p7hc0tqwn8"]
+[gd_scene load_steps=3 format=3 uid="uid://u5p7hc0tqwn8"]
 
 [ext_resource type="Script" uid="uid://bkkt4wit6xkmh" path="res://systems/game_manager.gd" id="1_ojd1x"]
+[ext_resource type="Script" uid="uid://bnc0g76nkch47" path="res://systems/command_processor.gd" id="2_kekty"]
 
 [node name="GameManager" type="Node" node_paths=PackedStringArray("main", "gui")]
 script = ExtResource("1_ojd1x")
 main = NodePath("Main")
 gui = NodePath("GUI")
+
+[node name="CommandProcessor" type="Timer" parent="."]
+autostart = true
+script = ExtResource("2_kekty")
 
 [node name="Main" type="Node2D" parent="."]
 

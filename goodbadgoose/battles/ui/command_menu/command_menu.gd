@@ -9,7 +9,7 @@ signal item_selected(item: InventoryItem)
 @onready var attack_btn = $MainPanel/HBox/MainMargin/MainVBox/Attack
 @onready var defend_btn = $MainPanel/HBox/MainMargin/MainVBox/Defend
 @onready var skill_btn = $MainPanel/HBox/MainMargin/MainVBox/Skill
-@onready var item_btn = $MainPanel/HBox/MainMargin/MainVBox/Item
+@onready var items_btn = $MainPanel/HBox/MainMargin/MainVBox/Items
 @onready var run_btn = $MainPanel/HBox/MainMargin/MainVBox/Run
 @onready var option_main_container = $MainPanel/HBox/OptionMargin
 @onready var option_btn_container = $MainPanel/HBox/OptionMargin/OptionScroll/OptionMargin/OptionsContainer
@@ -21,14 +21,17 @@ func _connect_signals():
 	attack_btn.pressed.connect(func(): command_selected.emit("Attack"))
 	defend_btn.pressed.connect(func(): command_selected.emit("Defend"))
 	skill_btn.pressed.connect(_on_skill_pressed)
-	item_btn.pressed.connect(_on_item_pressed)
-	run_btn.pressed.connect(func(): command_selected.emit("Run"))
+	items_btn.pressed.connect(_on_items_pressed)
+	run_btn.pressed.connect(_on_run_pressed)
 	
 func _on_skill_pressed():
 	command_selected.emit("Skill")
 
-func _on_item_pressed():
-	command_selected.emit("Item")
+func _on_items_pressed():
+	CommandDispatcher.PROCESS_COMMAND.emit(ItemsCommand.new())
+	
+func _on_run_pressed():
+	CommandDispatcher.PROCESS_COMMAND.emit(RunCommand.new())
 
 func show_skills_for_actor(actor: Character):
 	option_main_container.visible = true

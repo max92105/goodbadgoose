@@ -1,13 +1,13 @@
 extends VBoxContainer
 
 func _ready():
-	attach_event(true)
+	CommandDispatcher.NEW_GAME.connect(on_new_game)
 	
 func _exit_tree():
-	attach_event(false)
+	CommandDispatcher.NEW_GAME.disconnect(on_new_game)
 	
-func _new_game_pressed():
-	new_game()
+func on_new_game():
+	Globals.game_manager.start_game()
 
 func _continue_pressed():
 	continue_game()
@@ -18,26 +18,24 @@ func _exit_pressed():
 func _sandbox_pressed():
 	sandbox()
 	
-func attach_event(attach: bool) -> void:	
-	var menuActions = {
-		$NewGame: "_new_game_pressed",
-		$Continue: "_continue_pressed",
-		$Exit: "_exit_pressed",
-		$Sandbox: "_sandbox_pressed"
-	}
-
-	for action in menuActions.keys():		
-		var callback = Callable(self, menuActions[action])
+#func attach_event(attach: bool) -> void:	
+#	var menuActions = {
+#		$NewGame: "_new_game_pressed",
+#		$Continue: "_continue_pressed",
+#		$Exit: "_exit_pressed",
+#		$Sandbox: "_sandbox_pressed"
+#	}
+#
+#	for action in menuActions.keys():		
+#		var callback = Callable(self, menuActions[action])
+#		
+#		if attach:
+#			if not action.is_connected("pressed", callback):
+#				action.connect("pressed", callback)
+#		else:
+#			if action.is_connected("pressed", callback):
+#				action.disconnect("pressed", callback)
 		
-		if attach:
-			if not action.is_connected("pressed", callback):
-				action.connect("pressed", callback)
-		else:
-			if action.is_connected("pressed", callback):
-				action.disconnect("pressed", callback)
-		
-func new_game() -> void:
-	Globals.game_manager.start_game();
 	
 func continue_game() -> void:
 	push_error("Not implemented")	

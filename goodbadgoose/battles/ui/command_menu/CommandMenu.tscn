@@ -59,10 +59,10 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 14
 text = "Skill"
 
-[node name="Item" type="Button" parent="MainPanel/HBox/MainMargin/MainVBox"]
+[node name="Items" type="Button" parent="MainPanel/HBox/MainMargin/MainVBox"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
-text = "Item"
+text = "Items"
 
 [node name="Run" type="Button" parent="MainPanel/HBox/MainMargin/MainVBox"]
 layout_mode = 2
