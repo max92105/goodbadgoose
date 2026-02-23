@@ -266,12 +266,12 @@ func _on_command_selected(cmd: String) -> void:
 			else:
 				push_warning("[BattleScene] No skills available for " + current_actor.display_name)
 		
-#		"Item":
-#			command_menu.show_items()
+		"Item":
+			command_menu.show_items()
 		
-#		"Run":
-#			_close_command_menu()
-#			Globals.battle_manager.end_battle()
+		"Run":
+			_close_command_menu()
+			Globals.battle_manager.end_battle()
 
 func _on_skill_selected(skill: Skill) -> void:
 	_close_command_menu()

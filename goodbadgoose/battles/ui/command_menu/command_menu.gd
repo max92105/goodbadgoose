@@ -28,10 +28,12 @@ func _on_skill_pressed():
 	command_selected.emit("Skill")
 
 func _on_items_pressed():
-	CommandDispatcher.PROCESS_COMMAND.emit(ItemsCommand.new())
+	command_selected.emit("Items")	
+	#CommandDispatcher.PROCESS_COMMAND.emit(ItemsCommand.new())
 	
 func _on_run_pressed():
-	CommandDispatcher.PROCESS_COMMAND.emit(RunCommand.new())
+	command_selected.emit("Run")	
+	#CommandDispatcher.PROCESS_COMMAND.emit(RunCommand.new())
 
 func show_skills_for_actor(actor: Character):
 	option_main_container.visible = true
