@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="EffectComponent" load_steps=2 format=3 uid="uid://c15mcyttkqulu"]
+
+[ext_resource type="Script" uid="uid://b302kiehqkqaf" path="res://effects/resources/effect_component.gd" id="1_odxkt"]
+
+[resource]
+script = ExtResource("1_odxkt")
+factor = 2
+statistic = 0
+metadata/_custom_type_script = "uid://b302kiehqkqaf"
