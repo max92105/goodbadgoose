@@ -17,7 +17,7 @@ var inventory_manager : InventoryManager
 var audio_manager : AudioManager
 var vfx_service : VfxService
 
-func init_manager() -> bool:
+func init_managers() -> bool:
 	if(!is_initialized):
 		event_bus = EventBus.new()	
 

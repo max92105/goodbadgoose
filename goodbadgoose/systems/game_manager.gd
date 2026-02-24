@@ -7,30 +7,34 @@ extends Node
 var current_main_scene: Node
 var current_gui_scene: Node
 
-@onready var game_state := GameState.new()
+@onready var _game_state := GameState.new()
 
 func _init() -> void:
 	Globals.set_game_manager(self)
 
 func _ready() -> void:
-	add_child(game_state)
-	Globals.init_manager()
+	add_child(_game_state)
+	Globals.init_managers()
+	
 	change_gui_scene(SceneRegistry.TITLE_SCREEN)
+	
+	_game_state.menu_state_setted.connect(_on_menu_state_setted)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
-		if game_state.current_mode == GameState.Mode.EXPLORATION:
-			open_game_menu()
+		_game_state.set_menu_state()
 
-func open_game_menu() -> void:
-	change_gui_scene(SceneRegistry.GAME_MENU)
-	get_tree().paused = true
-	game_state.current_mode = GameState.Mode.MENU
+func _on_menu_state_setted() -> void:
+	_open_game_menu()
+
+func _open_game_menu() -> void:
+		change_gui_scene(SceneRegistry.GAME_MENU)
+		get_tree().paused = true
 
 func close_game_menu() -> void:
 	clear_gui_scene(true)
 	get_tree().paused = false
-	game_state.current_mode = GameState.Mode.EXPLORATION
+	_game_state._current_state = GameState.States.EXPLORATION
 
 func start_game() -> void:
 	Globals.map_manager.prepare_player()

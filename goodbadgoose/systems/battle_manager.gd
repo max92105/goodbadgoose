@@ -56,7 +56,7 @@ func initialize(battle_config: BattleConfig) -> void:
 
 ## Start the battle sequence
 func start_battle() -> void:
-	Globals.game_manager.game_state.current_mode = GameState.Mode.BATTLE
+	Globals.game_manager._game_state._current_mode = GameState.States.BATTLE
 	
 	# Play battle music
 	if config.battle_music:

@@ -40,7 +40,7 @@ func _ready() -> void:
 	animated_sprite.play("idle_" + last_animation_direction)
 
 func _physics_process(_delta: float) -> void:
-	if Globals.game_manager.game_state.current_mode == GameState.Mode.BATTLE:
+	if Globals.game_manager._game_state._current_state == GameState.States.BATTLE:
 		return
 	
 	var direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")

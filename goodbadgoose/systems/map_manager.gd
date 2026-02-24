@@ -9,10 +9,10 @@ func _ready():
 	print("[MapManager] Ready")
 
 func enter_new_map(target_map_scene_path: String, spawn_point_name: String):
-	if not Globals.game_manager.game_state.can_trigger_map_transition():
+	if not Globals.game_manager._game_state.can_trigger_map_transition():
 		return
 		
-	Globals.game_manager.game_state.current_mode = GameState.Mode.TRANSITIONING
+	Globals.game_manager._game_state._current_state = GameState.States.LOADING
 	
 	_cleanup_current_map()
 	
@@ -30,7 +30,7 @@ func enter_new_map(target_map_scene_path: String, spawn_point_name: String):
 
 	await _reactivate_map_triggers()
 
-	Globals.game_manager.game_state.current_mode = GameState.Mode.EXPLORATION
+	Globals.game_manager._game_state._current_state = GameState.States.EXPLORATION
 
 func resume_map_after_battle():
 	player.enable_camera()
