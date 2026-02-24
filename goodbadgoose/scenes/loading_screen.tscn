@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://b634wdrwsglny"]
+[gd_scene load_steps=5 format=3 uid="uid://yd1ra1jxyyuw"]
 
 [ext_resource type="Script" uid="uid://cxeehkfj7v6f4" path="res://scripts/loading_screen.gd" id="1_5phy8"]
 [ext_resource type="Theme" uid="uid://c4dfhm63gvr3e" path="res://assets/themes/GeneralTheme.tres" id="1_ku3bi"]
@@ -12,6 +12,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 script = ExtResource("1_5phy8")
 loadingBar = NodePath("CenterContainer/Content/LoadingBar")
 

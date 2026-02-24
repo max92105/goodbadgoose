@@ -6,4 +6,4 @@ func _ready() -> void:
 	Loader.LOADING_PROGRESS_UPDATED.connect(_on_progress_updated)
 
 func _on_progress_updated(percentage):
-	loadingBar.value = percentage
+	loadingBar.value = percentage * 100

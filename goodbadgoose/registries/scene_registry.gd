@@ -7,7 +7,7 @@ const BATTLE_SCREEN := "res://battles/ui/main/BattleScene.tscn"
 const VICTORY_SCREEN := "res://battles/ui/victory_screen/VictoryScreen.tscn"
 const COMMAND_MENU_SCENE := "res://battles/ui/command_menu/CommandMenu.tscn"
 const GAME_MENU := "res://scenes/menus/GameMenu.tscn"
-const LOADING := "res://scenes/loading_screen.tscn"
+const LOADING := "res://scenes/LoadingScreen.tscn"
 
 const CHARACTER_HUD_SCENE := "res://battles/ui/character_hud/CharacterHUD.tscn"
 const CHARACTER_PANEL_SCENE := "res://battles/ui/victory_screen/character_panel/CharacterPanel.tscn"
