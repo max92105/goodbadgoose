@@ -8,7 +8,8 @@ enum States
 	VICTORY, 
 	DEFEAT, 
 	MENU, 
-	LOADING 
+	LOADING,
+	MAP_CHANGED
 }
 
 var _current_state: States = States.EXPLORATION
@@ -28,7 +29,8 @@ func _can_set_exploration_state() -> bool:
 	return (_current_state == States.VICTORY 
 	|| _current_state == States.DEFEAT 
 	|| _current_state == States.MENU 
-	|| _current_state == States.LOADING)
+	|| _current_state == States.LOADING
+	|| _current_state == States.MAP_CHANGED)
 
 func set_exploration_state() -> void:
 	if _can_set_exploration_state():

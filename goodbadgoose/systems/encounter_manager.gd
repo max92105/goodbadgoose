@@ -4,6 +4,15 @@ var step_count := 0
 var step_threshold := 9999
 var is_step_counter_enabled := false
 
+func _ready() -> void:
+	Globals.event_bus.game_state_changed.connect(_on_game_state_changed)
+
+func _on_game_state_changed(old_state, current_state) -> void:
+	if current_state == GameState.States.EXPLORATION:
+		match old_state:
+			GameState.States.VICTORY, GameState.States.DEFEAT, GameState.States.MAP_CHANGED:
+				_reset_counter()
+
 func bind_player_signals(player: Player) -> void:
 	if player:
 		player.stepped_to_tile.connect(_on_player_step)
@@ -14,7 +23,7 @@ func enable_step_counter():
 func disable_step_counter():
 	is_step_counter_enabled = false
 
-func reset_counter():
+func _reset_counter():
 	var region = Globals.map_manager.current_region
 	step_threshold = randi() % (region.max_steps - region.min_steps + 1) + region.min_steps if region else -1
 	step_count = 0
