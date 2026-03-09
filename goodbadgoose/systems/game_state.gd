@@ -13,8 +13,8 @@ enum States
 
 var _current_state: States = States.EXPLORATION
 
-signal game_state_changed(new_game_state: States)
 signal menu_state_setted()
+signal exploration_state_setted()
 
 func can_trigger_encounter() -> bool:
 	return not _current_state == States.LOADING and not _current_state == States.BATTLE
@@ -28,11 +28,10 @@ func _can_set_exploration_state() -> bool:
 	|| _current_state == States.MENU 
 	|| _current_state == States.LOADING)
 
-func set_exploration_state() -> bool:
+func set_exploration_state() -> void:
 	if _can_set_exploration_state():
 		_current_state = States.EXPLORATION
-		return true;
-	return false
+		emit_signal("exploration_state_setted")
 
 func _can_set_battle_state() -> bool:
 	return (_current_state == States.EXPLORATION)
@@ -67,7 +66,6 @@ func _can_set_menu_state() -> bool:
 func set_menu_state() :
 	if _can_set_menu_state():
 		_current_state = States.MENU
-		emit_signal("game_state_changed", _current_state)
 		emit_signal("menu_state_setted")
 	
 func _can_set_loading_state() -> bool:

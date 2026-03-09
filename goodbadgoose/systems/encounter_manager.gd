@@ -29,7 +29,7 @@ func _on_player_step(pos: Vector2):
 		trigger_encounter()
 
 func trigger_encounter():
-	if not Globals.game_manager.game_state.can_trigger_encounter():
+	if not Globals.game_manager._game_state.can_trigger_encounter():
 		print("[EncounterManager] Skipping encounter: game is busy")
 		return
 	

@@ -64,8 +64,8 @@ func _on_battle_complete(victory: bool, rewards: BattleReward) -> void:
 	if Globals.map_manager.player:
 		Globals.map_manager.player.visible = true
 	
-	# Return to exploration mode
-	Globals.game_manager.game_state.current_mode = GameState.Mode.EXPLORATION
+	# Return to exploration state
+	Globals.game_manager._game_state._current_state = GameState.States.EXPLORATION
 	Globals.game_manager.enter_exploration()
 
 func _show_background() -> void:
