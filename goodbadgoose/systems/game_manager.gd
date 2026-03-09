@@ -18,23 +18,30 @@ func _ready() -> void:
 	
 	change_gui_scene(SceneRegistry.TITLE_SCREEN)
 	
-	_game_state.menu_state_setted.connect(_on_menu_state_setted)
+	Globals.event_bus.game_state_changed.connect(_on_game_state_changed)
+	Globals.event_bus.close_game_menu.connect(_on_close_game_menu)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		_game_state.set_menu_state()
 
-func _on_menu_state_setted() -> void:
-	_open_game_menu()
+func _on_game_state_changed(old_state, current_state) -> void:
+	if current_state == GameState.States.MENU:
+		_open_game_menu()
+	
+	if old_state == GameState.States.MENU:
+		_close_game_menu()
 
 func _open_game_menu() -> void:
 		change_gui_scene(SceneRegistry.GAME_MENU)
 		get_tree().paused = true
 
-func close_game_menu() -> void:
+func _on_close_game_menu() -> void:
+	_game_state.set_exploration_state()
+
+func _close_game_menu() -> void:
 	clear_gui_scene(true)
 	get_tree().paused = false
-	_game_state._current_state = GameState.States.EXPLORATION
 
 func start_game() -> void:
 	Globals.map_manager.prepare_player()

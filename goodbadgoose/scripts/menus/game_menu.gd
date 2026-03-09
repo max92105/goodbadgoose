@@ -11,7 +11,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_on_resume_pressed()
 
 func _on_resume_pressed() -> void:
-	Globals.game_manager.close_game_menu()
+	emit_signal("close_game_menu")
 
 func _on_exit_button_pressed() -> void:
 	get_tree().quit()

@@ -1,6 +1,12 @@
 class_name EventBus
 extends Node
 
+# Game Menu
+signal close_game_menu()
+
+# Game States
+signal game_state_changed(old_state: GameState.States, current_state :  GameState.States)
+
 # Battle Events
 signal battle_started(battle_config: BattleConfig)
 signal battle_ended(victory: bool, rewards: BattleReward)
