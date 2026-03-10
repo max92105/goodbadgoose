@@ -13,10 +13,10 @@ func _ready():
 	print("[BattleScene] Starting battle")
 
 	# Hide map and player
-	if Globals.map_manager.current_map:
-		Globals.map_manager.current_map.visible = false
-	if Globals.map_manager.player:
-		Globals.map_manager.player.visible = false
+	if Globals.exploration_manager.current_map:
+		Globals.exploration_manager.current_map.visible = false
+	if Globals.exploration_manager.player:
+		Globals.exploration_manager.player.visible = false
 	
 	$Camera2D.make_current()
 	
@@ -59,10 +59,10 @@ func _on_battle_complete(victory: bool, rewards: BattleReward) -> void:
 		await _display_victory_screen(rewards)
 	
 	# Restore map visibility
-	if Globals.map_manager.current_map:
-		Globals.map_manager.current_map.visible = true
-	if Globals.map_manager.player:
-		Globals.map_manager.player.visible = true
+	if Globals.exploration_manager.current_map:
+		Globals.exploration_manager.current_map.visible = true
+	if Globals.exploration_manager.player:
+		Globals.exploration_manager.player.visible = true
 	
 	# Return to exploration state
 	Globals.game_manager._game_state._current_state = GameState.States.EXPLORATION

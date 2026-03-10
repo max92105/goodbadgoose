@@ -1,4 +1,4 @@
-class_name MapManager extends Node
+class_name ExplorationManager extends Node
 
 var current_map: Node = null
 var player: Node = null
@@ -6,7 +6,7 @@ var player: Node = null
 var current_region: RegionResource = null
 
 func _ready():
-	print("[MapManager] Ready")
+	print("[ExplorationManager] Ready")
 
 func enter_new_map(target_map_scene_path: String, spawn_point_name: String):
 	if not Globals.game_manager._game_state.can_trigger_map_transition():
@@ -51,9 +51,9 @@ func _cleanup_current_map():
 func _setup_region():
 	if current_map.has_meta("region"):
 		current_region = current_map.get_meta("region")
-		print("[MapManager] Loaded region from metadata: ", current_region.region_name if current_region else "None")
+		print("[ExplorationManager] Loaded region from metadata: ", current_region.region_name if current_region else "None")
 	else:
-		push_warning("[MapManager] No RegionResource found for map: " + current_map.name)
+		push_warning("[ExplorationManager] No RegionResource found for map: " + current_map.name)
 		current_region = null
 
 func _setup_player_at_spawn(spawn_point_name: String):

@@ -18,8 +18,9 @@ func _ready() -> void:
 	
 	change_gui_scene(SceneRegistry.TITLE_SCREEN)
 	
+	Globals.event_bus.start_new_game_pressed.connect(_on_start_new_game_pressed)
 	Globals.event_bus.game_state_changed.connect(_on_game_state_changed)
-	Globals.event_bus.close_game_menu.connect(_on_close_game_menu)
+	Globals.event_bus.resume_game_pressed.connect(_on_resume_game_pressed)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
@@ -32,20 +33,20 @@ func _on_game_state_changed(old_state, current_state) -> void:
 	if old_state == GameState.States.MENU:
 		_close_game_menu()
 
+func _on_start_new_game_pressed() -> void:
+	Globals.exploration_manager.prepare_player()
+	Globals.exploration_manager.enter_new_map(SceneRegistry.MAP1, "Start")
+
+func _on_resume_game_pressed() -> void:
+	_game_state.set_exploration_state()
+
 func _open_game_menu() -> void:
 		change_gui_scene(SceneRegistry.GAME_MENU)
 		get_tree().paused = true
 
-func _on_close_game_menu() -> void:
-	_game_state.set_exploration_state()
-
 func _close_game_menu() -> void:
 	clear_gui_scene(true)
 	get_tree().paused = false
-
-func start_game() -> void:
-	Globals.map_manager.prepare_player()
-	Globals.map_manager.enter_new_map(SceneRegistry.MAP1, "Start")
 
 func change_main_scene(new_scene: String) -> void:
 	clear_gui_scene(true)
@@ -70,7 +71,7 @@ func clear_gui_scene(delete: bool = true, keep_running: bool = false) -> void:
 	
 func enter_exploration() -> void:
 	clear_gui_scene()
-	Globals.map_manager.resume_map_after_battle()
+	Globals.exploration_manager.resume_map_after_battle()
 
 func add_child_to_main(node: Node) -> void:
 	main.add_child(node)

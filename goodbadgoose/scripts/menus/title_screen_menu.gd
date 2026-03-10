@@ -37,7 +37,7 @@ func attach_event(attach: bool) -> void:
 				action.disconnect("pressed", callback)
 		
 func new_game() -> void:
-	Globals.game_manager.start_game();
+	emit_signal("start_new_game_pressed")
 	
 func continue_game() -> void:
 	push_error("Not implemented")	

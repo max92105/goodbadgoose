@@ -11,7 +11,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_on_resume_pressed()
 
 func _on_resume_pressed() -> void:
-	emit_signal("close_game_menu")
+	emit_signal("resume_game_pressed")
 
 func _on_exit_button_pressed() -> void:
 	get_tree().quit()

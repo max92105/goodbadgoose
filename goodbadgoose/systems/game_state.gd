@@ -3,6 +3,7 @@ extends Node
 
 enum States 
 { 
+	NONE,
 	EXPLORATION, 
 	BATTLE, 
 	VICTORY, 
@@ -12,7 +13,7 @@ enum States
 	MAP_CHANGED
 }
 
-var _current_state: States = States.EXPLORATION
+var _current_state: States = States.NONE
 
 func can_trigger_encounter() -> bool:
 	return not _current_state == States.LOADING and not _current_state == States.BATTLE
@@ -26,7 +27,8 @@ func _change_state(new_state : States) -> void:
 	Globals.event_bus.game_state_changed.emit(old_state, new_state)
 
 func _can_set_exploration_state() -> bool:
-	return (_current_state == States.VICTORY 
+	return ( _current_state == States.NONE 
+	|| _current_state == States.VICTORY 
 	|| _current_state == States.DEFEAT 
 	|| _current_state == States.MENU 
 	|| _current_state == States.LOADING

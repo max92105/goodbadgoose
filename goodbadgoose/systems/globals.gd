@@ -3,13 +3,14 @@ extends Node
 var is_initialized : bool = false
 
 var game_manager : GameManager = null : set = set_game_manager
-var event_bus : EventBus = null
 
 func set_game_manager(value: GameManager) -> void:
 	if game_manager == null:
 		game_manager = value
 
-var map_manager : MapManager
+var event_bus : EventBus = null
+
+var exploration_manager : ExplorationManager
 var encounter_manager : EncounterManager
 var battle_manager : BattleManager
 var party_manager : PartyManager
@@ -21,7 +22,7 @@ func init_managers() -> bool:
 	if(!is_initialized):
 		event_bus = EventBus.new()	
 
-		map_manager = MapManager.new()
+		exploration_manager = ExplorationManager.new()
 		encounter_manager = EncounterManager.new()
 		battle_manager = BattleManager.new()
 		party_manager = PartyManager.new()

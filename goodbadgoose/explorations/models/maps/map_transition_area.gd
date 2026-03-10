@@ -14,7 +14,7 @@ func _on_body_entered(body):
 		call_deferred("trigger_transition")
 		
 func trigger_transition():
-	Globals.map_manager.enter_new_map(target_map_path, spawn_point)
+	Globals.exploration_manager.enter_new_map(target_map_path, spawn_point)
 
 func enable():
 	self.monitoring = true
