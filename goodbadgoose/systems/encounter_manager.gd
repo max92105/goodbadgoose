@@ -24,7 +24,7 @@ func disable_step_counter():
 	is_step_counter_enabled = false
 
 func _reset_counter():
-	var region = Globals.map_manager.current_region
+	var region = Globals.exploration_manager.current_region
 	step_threshold = randi() % (region.max_steps - region.min_steps + 1) + region.min_steps if region else -1
 	step_count = 0
 	print("[EncounterManager] New threshold:", step_threshold)
@@ -42,7 +42,7 @@ func trigger_encounter():
 		print("[EncounterManager] Skipping encounter: game is busy")
 		return
 	
-	var region = Globals.map_manager.current_region
+	var region = Globals.exploration_manager.current_region
 	if not region or not region.encounter_enabled:
 		print("[EncounterManager] Encounters disabled for this region")
 		return
@@ -55,7 +55,7 @@ func trigger_encounter():
 	print("[EncounterManager] Encounter triggered!")
 	disable_step_counter()
 	
-	Globals.map_manager.player.disable_camera()
+	Globals.exploration_manager.player.disable_camera()
 	
 	var battle_data = _create_battle_data(encounter, region)
 	Globals.battle_manager.initialize(battle_data)
